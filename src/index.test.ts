@@ -201,7 +201,7 @@ describe("Versioning Changelog", function () {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/master%0D${versionPrefix}1.0.0
+[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
 [1.0.0]: https://bitbucket.org/nstringham/update-changelog-version/commits/tag/${versionPrefix}1.0.0
 
         `.trim(),
@@ -223,7 +223,7 @@ describe("Versioning Changelog", function () {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/master%0D${versionPrefix}2.0.0
+[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}2.0.0
 [2.0.0]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/${versionPrefix}2.0.0%0D${versionPrefix}1.0.0
 [1.0.0]: https://bitbucket.org/nstringham/update-changelog-version/commits/tag/${versionPrefix}1.0.0
         `.trim(),

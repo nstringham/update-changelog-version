@@ -70,7 +70,7 @@ export class Bitbucket implements Remote {
   }
 
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl {
-    compare ??= "master";
+    compare ??= "HEAD";
 
     if (base === null) {
       return `https://bitbucket.org/${this.workspace}/${this.repo}/commits/tag/${compare}`;

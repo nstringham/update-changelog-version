@@ -65,7 +65,7 @@ function bitbucketUris(data: string, newVersion: string, prefix: string): UriRes
   let previousLink: string;
 
   // Try get previous version and remote from unreleased tag if it exists
-  const match = /\[Unreleased\]: (.*)\/branches\/compare\/master%0D(.*)/g.exec(data);
+  const match = /\[Unreleased\]: (.*)\/branches\/compare\/HEAD%0D(.*)/g.exec(data);
 
   if (match) {
     remote = Bitbucket.fromUrl(match[1]);

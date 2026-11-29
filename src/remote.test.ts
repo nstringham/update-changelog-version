@@ -223,10 +223,10 @@ describe("Bitbucket", () => {
       );
     });
 
-    it("should compare to master when compare is null", () => {
+    it("should compare to HEAD when compare is null", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
       expect(bitbucket.getChangesUrl("v1.0.0", null)).toBe(
-        "https://bitbucket.org/nstringham/update-changelog-version/branches/compare/master%0Dv1.0.0",
+        "https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0Dv1.0.0",
       );
     });
 
