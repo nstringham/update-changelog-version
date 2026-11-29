@@ -59,8 +59,8 @@ Will return success (`0`) and update `CHANGELOG.md` to:
 
 - Reticulated the splines
 
-[Unreleased]: <GitHub URL>/compare/v2.0.0...HEAD
-[2.0.0]: <GitHub URL>/compare/v1.0.0...v2.0.0
+[Unreleased]: <GitHub URL>/compare/v2.0.0..HEAD
+[2.0.0]: <GitHub URL>/compare/v1.0.0..v2.0.0
 [1.0.0]: <GitHub URL>/tree/v1.0.0
 ```
 
