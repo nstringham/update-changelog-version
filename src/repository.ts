@@ -56,7 +56,7 @@ export class GitHub implements Repository {
       return `https://github.com/${this.owner}/${this.repo}/tree/${compare}`;
     }
 
-    return `https://github.com/${this.owner}/${this.repo}/compare/${base}...${compare}`;
+    return `https://github.com/${this.owner}/${this.repo}/compare/${base}..${compare}`;
   }
 
   parseChangesUrl(url: string): { base: string | null; compare: string | null } {
@@ -70,7 +70,7 @@ export class GitHub implements Repository {
     const match =
       subRepositoryLocation.match(/^\/?$/) ??
       subRepositoryLocation.match(/^\/tree\/(?<compare>.+)\/?$/) ??
-      subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
+      subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.?(?<compare>.+)$/);
 
     if (match === null) {
       throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
@@ -170,7 +170,7 @@ export class GitLab implements Repository {
       return `https://gitlab.com/${this.namespace}/${this.project}/-/tree/${compare}`;
     }
 
-    return `https://gitlab.com/${this.namespace}/${this.project}/-/compare/${base}...${compare}`;
+    return `https://gitlab.com/${this.namespace}/${this.project}/-/compare/${base}..${compare}`;
   }
 
   parseChangesUrl(url: string): { base: string | null; compare: string | null } {
@@ -184,7 +184,7 @@ export class GitLab implements Repository {
     const match =
       subRepositoryLocation.match(/^\/?$/) ??
       subRepositoryLocation.match(/^\/-\/tree\/(?<compare>.+)\/?$/) ??
-      subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
+      subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.?(?<compare>.+)$/);
 
     if (match === null) {
       throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
