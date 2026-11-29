@@ -296,6 +296,11 @@ describe("GitLab", () => {
       expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
     });
 
+    it("should throw error on failure", () => {
+      const gitUrl = "https://gitlab.com/nstringham.git";
+      expect(() => GitLab.fromUrl(gitUrl)).toThrow("Invalid GitLab URL");
+    });
+
     it("should parse nested namespaces in ssh url", () => {
       const gitUrl = "git@gitlab.com:gitlab-org/gitlab-services/design.gitlab.com.git";
       expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe(
