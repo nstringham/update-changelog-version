@@ -30,7 +30,6 @@ type RepositoryVersionUrls = {
 function getRepositoryVersionUrls(data: string, newVersion: string, prefix: string): RepositoryVersionUrls {
   let repository: Repository | undefined;
   let previousVersion: string | null;
-  let previousLink: string;
 
   // Try get previous version and remote from unreleased tag if it exists
   const match = data.match(/\[Unreleased\]: (?<url>https:\/\/\S+)/);
@@ -43,11 +42,9 @@ function getRepositoryVersionUrls(data: string, newVersion: string, prefix: stri
 
   repository ??= parseRepositoryUrl(gitRemote(process.cwd()));
 
-  previousLink = "[" + newVersion + "]: " + repository.getChangesUrl(previousVersion, prefix + newVersion);
-
   return {
     unreleased: "[Unreleased]: " + repository.getChangesUrl(prefix + newVersion, null),
-    previous: previousLink,
+    previous: "[" + newVersion + "]: " + repository.getChangesUrl(previousVersion, prefix + newVersion),
   };
 }
 
