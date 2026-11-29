@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Bitbucket, GitHub, GitLab } from "./repository.js";
+import { Bitbucket, GitHub, GitLab, parseRepositoryUrl } from "./repository.js";
 
 describe("GitHub", () => {
   describe("fromUrl", () => {
@@ -349,5 +349,31 @@ describe("GitLab", () => {
         "https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...v1.0.1",
       );
     });
+  });
+});
+
+describe("parseRepositoryUrl", () => {
+  it("should parse GitHub URLs", () => {
+    const url = "https://github.com/nstringham/update-changelog-version";
+    expect(parseRepositoryUrl(url).getRepositoryUrl()).toBe(url);
+  });
+
+  it("should parse Bitbucket URLs", () => {
+    const url = "https://bitbucket.org/nstringham/update-changelog-version";
+    expect(parseRepositoryUrl(url).getRepositoryUrl()).toBe(url);
+  });
+
+  it("should parse GitLab URLs", () => {
+    const url = "https://gitlab.com/nstringham/update-changelog-version";
+    expect(parseRepositoryUrl(url).getRepositoryUrl()).toBe(url);
+  });
+
+  it("should throw for invalid URLs", () => {
+    expect(() => parseRepositoryUrl("https://example.com/owner/repo")).toThrow("Invalid repository URL");
+  });
+
+  it("should not absorb unexpected errors", () => {
+    // @ts-expect-error Intentionally passing invalid argument
+    expect(() => parseRepositoryUrl(undefined)).toThrow("Cannot read properties of undefined");
   });
 });

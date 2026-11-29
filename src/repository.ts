@@ -14,6 +14,8 @@ export interface Repository {
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl;
 }
 
+export class InvalidRepositoryUrlError extends Error {}
+
 export class GitHub implements Repository {
   readonly owner: string;
   readonly repo: string;
@@ -27,7 +29,7 @@ export class GitHub implements Repository {
     const normalizedUrl = url.replace(/\.git\/?(?:#.*)?$/, "");
     const match = normalizedUrl?.match(/github\.com(?::[0-9]+)?(?:\/|:\/?)(?<owner>[^/]+)\/(?<repo>[^/]+)/);
     if (match?.groups?.owner === undefined || match?.groups?.repo === undefined) {
-      throw new Error(`Invalid GitHub URL: ${url}`);
+      throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url}`);
     }
     return new GitHub(match.groups.owner, match.groups.repo);
   }
@@ -60,7 +62,7 @@ export class Bitbucket implements Repository {
     const normalizedUrl = url.replace(/\.git\/?(?:#.*)?$/, "");
     const match = normalizedUrl?.match(/bitbucket\.org(?::[0-9]+)?(?:\/|:\/?)(?<workspace>[^/]+)\/(?<repo>[^/]+)/);
     if (match?.groups?.workspace === undefined || match?.groups?.repo === undefined) {
-      throw new Error(`Invalid Bitbucket URL: ${url}`);
+      throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url}`);
     }
     return new Bitbucket(match.groups.workspace, match.groups.repo);
   }
@@ -95,7 +97,7 @@ export class GitLab implements Repository {
       /gitlab\.com(?::[0-9]+)?(?:\/|:\/?)(?<namespace>[^/-][^/]*(?:\/[^/-][^/]*)*)\/(?<project>[^/-][^/]*)/,
     );
     if (match?.groups?.namespace === undefined || match?.groups?.project === undefined) {
-      throw new Error(`Invalid GitLab URL: ${url}`);
+      throw new InvalidRepositoryUrlError(`Invalid GitLab URL: ${url}`);
     }
     return new GitLab(match.groups.namespace, match.groups.project);
   }
@@ -113,4 +115,30 @@ export class GitLab implements Repository {
 
     return `https://gitlab.com/${this.namespace}/${this.project}/-/compare/${base}...${compare}`;
   }
+}
+
+export interface RepositoryUrlParser {
+  /**
+   * Builds a repository instance from a repository URL.
+   * @returns A repository instance for the given URL if it is valid for the given repository host.
+   * @throws {InvalidRepositoryUrlError} If the URL is not valid for the given repository host.
+   */
+  fromUrl(url: string): Repository;
+}
+
+export const repositoryUrlParsers: RepositoryUrlParser[] = [GitHub, Bitbucket, GitLab];
+
+export function parseRepositoryUrl(url: string): Repository {
+  for (const parser of repositoryUrlParsers) {
+    try {
+      return parser.fromUrl(url);
+    } catch (error) {
+      if (error instanceof InvalidRepositoryUrlError) {
+        continue;
+      } else {
+        throw error;
+      }
+    }
+  }
+  throw new InvalidRepositoryUrlError(`Invalid repository URL: ${url}`);
 }
