@@ -5,10 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [Unreleased][]
+
+Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-changelog)
 
 ### Added
 
 - pnpm support
 - typescript
 - automatic remote repository detection
+
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/dc0dacc1df1a5e7b43b79b68bf33052f34e8417c..HEAD
