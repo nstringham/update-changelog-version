@@ -105,6 +105,12 @@ export class GitLab implements Remote {
   }
 
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl {
-    throw new Error("Method not implemented.");
+    compare ??= "HEAD";
+
+    if (base === null) {
+      return `https://gitlab.com/${this.namespace}/${this.project}/-/tree/${compare}`;
+    }
+
+    return `https://gitlab.com/${this.namespace}/${this.project}/-/compare/${base}...${compare}`;
   }
 }

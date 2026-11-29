@@ -322,4 +322,27 @@ describe("GitLab", () => {
       );
     });
   });
+
+  describe("getChangesUrl", () => {
+    it("should return a tree url when the base is null", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(gitlab.getChangesUrl(null, "v1.0.0")).toBe(
+        "https://gitlab.com/nstringham/update-changelog-version/-/tree/v1.0.0",
+      );
+    });
+
+    it("should compare to HEAD when compare is null", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(gitlab.getChangesUrl("v1.0.0", null)).toBe(
+        "https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...HEAD",
+      );
+    });
+
+    it("should compare compare to base when both base and compare are not null", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(gitlab.getChangesUrl("v1.0.0", "v1.0.1")).toBe(
+        "https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...v1.0.1",
+      );
+    });
+  });
 });
