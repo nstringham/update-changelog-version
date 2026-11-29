@@ -67,23 +67,18 @@ export class GitHub implements Repository {
 
     const subRepositoryLocation = url.slice(baseUrl.length);
 
-    const treeMatch = subRepositoryLocation.match(/^\/tree\/(?<compare>.+)\/?$/);
-    if (treeMatch) {
-      return {
-        base: null,
-        compare: treeMatch.groups!.compare,
-      };
+    const match =
+      subRepositoryLocation.match(/^\/tree\/(?<compare>.+)\/?$/) ??
+      subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
+
+    if (match === null) {
+      throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
     }
 
-    const compareMatch = subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
-    if (compareMatch !== null) {
-      return {
-        base: compareMatch.groups!.base,
-        compare: compareMatch.groups!.compare === "HEAD" ? null : compareMatch.groups!.compare,
-      };
-    }
-
-    throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
+    return {
+      base: match.groups!.base ?? null,
+      compare: match.groups!.compare === "HEAD" ? null : match.groups!.compare,
+    };
   }
 }
 
@@ -127,23 +122,18 @@ export class Bitbucket implements Repository {
 
     const subRepositoryLocation = url.slice(baseUrl.length);
 
-    const srcMatch = subRepositoryLocation.match(/^\/src\/(?<compare>.+)\/?$/);
-    if (srcMatch !== null) {
-      return {
-        base: null,
-        compare: srcMatch.groups!.compare,
-      };
+    const match =
+      subRepositoryLocation.match(/^\/src\/(?<compare>.+)\/?$/) ??
+      subRepositoryLocation.match(/^\/branches\/compare\/(?<compare>.+)%0D(?<base>.+)$/);
+
+    if (match == null) {
+      throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
     }
 
-    const compareMatch = subRepositoryLocation.match(/^\/branches\/compare\/(?<compare>.+)%0D(?<base>.+)$/);
-    if (compareMatch !== null) {
-      return {
-        base: compareMatch.groups!.base,
-        compare: compareMatch.groups!.compare === "HEAD" ? null : compareMatch.groups!.compare,
-      };
-    }
-
-    throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
+    return {
+      base: match.groups!.base ?? null,
+      compare: match.groups!.compare === "HEAD" ? null : match.groups!.compare,
+    };
   }
 }
 
@@ -189,23 +179,18 @@ export class GitLab implements Repository {
 
     const subRepositoryLocation = url.slice(baseUrl.length);
 
-    const treeMatch = subRepositoryLocation.match(/^\/-\/tree\/(?<compare>.+)\/?$/);
-    if (treeMatch !== null) {
-      return {
-        base: null,
-        compare: treeMatch.groups!.compare,
-      };
+    const match =
+      subRepositoryLocation.match(/^\/-\/tree\/(?<compare>.+)\/?$/) ??
+      subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
+
+    if (match === null) {
+      throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
     }
 
-    const compareMatch = subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
-    if (compareMatch !== null) {
-      return {
-        base: compareMatch.groups!.base,
-        compare: compareMatch.groups!.compare === "HEAD" ? null : compareMatch.groups!.compare,
-      };
-    }
-
-    throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
+    return {
+      base: match.groups!.base ?? null,
+      compare: match.groups!.compare === "HEAD" ? null : match.groups!.compare,
+    };
   }
 }
 
