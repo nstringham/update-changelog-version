@@ -1,6 +1,30 @@
 import { describe, it, expect } from "vitest";
 import { Bitbucket, GitHub, GitLab, parseRepositoryUrl } from "./repository.js";
 
+describe("Repository", () => {
+  describe("parseChangesUrl", () => {
+    it("should be the inverse of getChangesUrl", () => {
+      const changeUrls = [
+        "https://github.com/nstringham/google-calendar-event-fetcher/tree/v0.0.1",
+        "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.1.0...v0.2.0",
+        "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.3.0...HEAD",
+        "https://bitbucket.org/fargo3d/public/src/1.3/",
+        "https://bitbucket.org/fargo3d/public/branches/compare/2.0%0D1.3",
+        "https://bitbucket.org/fargo3d/public/branches/compare/HEAD%0D2.0",
+        "https://gitlab.com/inkscape/inkscape/-/tree/INKSCAPE_1_0",
+        "https://gitlab.com/inkscape/inkscape/-/compare/INKSCAPE_1_0_2...INKSCAPE_1_2_1",
+        "https://gitlab.com/inkscape/inkscape/-/compare/INKSCAPE_1_4_4...HEAD",
+      ];
+
+      for (const changeUrl of changeUrls) {
+        const repository = parseRepositoryUrl(changeUrl);
+        const { base, compare } = repository.parseChangesUrl(changeUrl);
+        expect(repository.getChangesUrl(base, compare)).toBe(changeUrl);
+      }
+    });
+  });
+});
+
 describe("GitHub", () => {
   describe("fromUrl", () => {
     it("should support git://*", () => {
@@ -109,6 +133,36 @@ describe("GitHub", () => {
       expect(github.getChangesUrl("v1.0.0", "v1.0.1")).toBe(
         "https://github.com/nstringham/update-changelog-version/compare/v1.0.0...v1.0.1",
       );
+    });
+  });
+
+  describe("parseChangesUrl", () => {
+    it("should parse a tree url into a compare with no base", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/v1.0.0")).toEqual({
+        base: null,
+        compare: "v1.0.0",
+      });
+    });
+
+    it("should parse a compare url where the compare is HEAD", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(
+        github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/compare/v1.0.0...HEAD"),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: null,
+      });
+    });
+
+    it("should parse a compare url where the compare is not HEAD", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(
+        github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/compare/v1.0.0...v1.0.1"),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: "v1.0.1",
+      });
     });
   });
 });
@@ -237,6 +291,42 @@ describe("Bitbucket", () => {
       );
     });
   });
+
+  describe("parseChangesUrl", () => {
+    it("should parse a tag url into a compare with no base", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(
+        bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/commits/tag/v1.0.0"),
+      ).toEqual({
+        base: null,
+        compare: "v1.0.0",
+      });
+    });
+
+    it("should parse a compare url where the compare is HEAD", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(
+        bitbucket.parseChangesUrl(
+          "https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0Dv1.0.0",
+        ),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: null,
+      });
+    });
+
+    it("should parse a compare url where the compare is not HEAD", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(
+        bitbucket.parseChangesUrl(
+          "https://bitbucket.org/nstringham/update-changelog-version/branches/compare/v1.0.1%0Dv1.0.0",
+        ),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: "v1.0.1",
+      });
+    });
+  });
 });
 
 describe("GitLab", () => {
@@ -348,6 +438,36 @@ describe("GitLab", () => {
       expect(gitlab.getChangesUrl("v1.0.0", "v1.0.1")).toBe(
         "https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...v1.0.1",
       );
+    });
+  });
+
+  describe("parseChangesUrl", () => {
+    it("should parse a tree url into a compare with no base", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/v1.0.0")).toEqual({
+        base: null,
+        compare: "v1.0.0",
+      });
+    });
+
+    it("should parse a compare url where the compare is HEAD", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(
+        gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...HEAD"),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: null,
+      });
+    });
+
+    it("should parse a compare url where the compare is not HEAD", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(
+        gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...v1.0.1"),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: "v1.0.1",
+      });
     });
   });
 });

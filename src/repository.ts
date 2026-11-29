@@ -7,11 +7,19 @@ export interface Repository {
   getRepositoryUrl(): BrowserUrl;
 
   /**
-   * Gets the url of a webpage comparing two git versions
+   * Gets the URL of a webpage comparing two git versions
    * @param base the tag at the start of the changes to display or null to display all changes before the compare
    * @param compare the tag at the end of the changes to display or null to display all changes after the base
    */
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl;
+
+  /**
+   * Parses the URL of a webpage comparing two git versions.
+   * This is the inverse of {@link getChangesUrl}.
+   * @param url the URL of the webpage to parse
+   * @returns the base and compare tags, or null for an unspecified tag
+   */
+  parseChangesUrl(url: string): { base: string | null; compare: string | null };
 }
 
 export class InvalidRepositoryUrlError extends Error {}
@@ -47,6 +55,10 @@ export class GitHub implements Repository {
 
     return `https://github.com/${this.owner}/${this.repo}/compare/${base}...${compare}`;
   }
+
+  parseChangesUrl(url: string): { base: string | null; compare: string | null } {
+    throw new Error("Method not implemented.");
+  }
 }
 
 export class Bitbucket implements Repository {
@@ -79,6 +91,10 @@ export class Bitbucket implements Repository {
     }
 
     return `https://bitbucket.org/${this.workspace}/${this.repo}/branches/compare/${compare}%0D${base}`;
+  }
+
+  parseChangesUrl(url: string): { base: string | null; compare: string | null } {
+    throw new Error("Method not implemented.");
   }
 }
 
@@ -114,6 +130,10 @@ export class GitLab implements Repository {
     }
 
     return `https://gitlab.com/${this.namespace}/${this.project}/-/compare/${base}...${compare}`;
+  }
+
+  parseChangesUrl(url: string): { base: string | null; compare: string | null } {
+    throw new Error("Method not implemented.");
   }
 }
 
