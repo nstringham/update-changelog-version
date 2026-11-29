@@ -52,7 +52,7 @@ export class GitHub implements Repository {
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl {
     compare ??= "HEAD";
 
-    if (base === null) {
+    if (base == null) {
       return `https://github.com/${this.owner}/${this.repo}/tree/${compare}`;
     }
 
@@ -112,7 +112,7 @@ export class Bitbucket implements Repository {
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl {
     compare ??= "HEAD";
 
-    if (base === null) {
+    if (base == null) {
       return `https://bitbucket.org/${this.workspace}/${this.repo}/src/${compare}`;
     }
 
@@ -174,7 +174,7 @@ export class GitLab implements Repository {
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl {
     compare ??= "HEAD";
 
-    if (base === null) {
+    if (base == null) {
       return `https://gitlab.com/${this.namespace}/${this.project}/-/tree/${compare}`;
     }
 
