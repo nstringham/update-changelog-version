@@ -32,9 +32,6 @@
     "version": "./lib/cli.js CHANGELOG.md && git add CHANGELOG.md",
     "prepack": "pnpm run build"
   },
-  "dependencies": {
-    "giturl": "^1.0.0"
-  },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "@vitest/coverage-v8": "^5.1.0",

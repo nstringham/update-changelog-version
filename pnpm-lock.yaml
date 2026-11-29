@@ -206,10 +206,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      giturl:
-        specifier: ^1.0.0
-        version: 1.0.0
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -844,10 +840,6 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  giturl@1.0.0:
-    resolution: {integrity: sha512-xwXgqGaS7vF+1Eoy7r4HIk8B4LOfFluikltEpQfhHsYsUV8BuQ3u7NN3di/bIx/BGyGZWo+o9JSXI51cFDzYIg==}
-    engines: {node: '>= 0.10.0'}
-
   js-tokens@10.0.0:
     resolution: {integrity: sha512-lM/UBzQmfJRo9ABXbPWemivdCW8V2G8FHaHdypQaIy523snUjog0W71ayWXTjiR+ixeMyVHN2XcpnTd/liPg/Q==}
 
@@ -1448,8 +1440,6 @@ snapshots:
 
   fsevents@2.3.3:
     optional: true
-
-  giturl@1.0.0: {}
 
   js-tokens@10.0.0: {}
 

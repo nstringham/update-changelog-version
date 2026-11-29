@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 
-// @ts-expect-error - Dependency lacks type definitions
-import { parse as gitlabUrlFromGit } from "giturl";
 import gitRemote from "./git-remote.js";
 import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { formatDate } from "./format-date.js";
-import { Bitbucket, GitHub } from "./remote.js";
+import { Bitbucket, GitHub, GitLab } from "./remote.js";
 
 /**
  * Replaces the "Unreleased" heading with a new version heading including the date.
@@ -94,30 +92,26 @@ function bitbucketUris(data: string, newVersion: string, prefix: string): UriRes
  * @returns The GitLab URLs for the unreleased and previous versions
  */
 function gitlabUris(data: string, newVersion: string, prefix: string): UriResult {
-  let remoteUrl: string | undefined;
+  let remoteUrl: GitLab | undefined;
   let previousVersion: string | undefined;
   let previousLink: string;
 
   // Try get previous version and remote from unreleased tag if it exists
-  const match = /\[Unreleased\]: (.*)\/compare\/master...(.*)/g.exec(data);
+  const match = /\[Unreleased\]: (.*)\/compare\/(.*)...HEAD/g.exec(data);
 
   if (match) {
-    remoteUrl = match[1];
+    remoteUrl = GitLab.fromUrl(match[1]);
     previousVersion = match[2];
   }
 
   if (!remoteUrl) {
-    remoteUrl = gitlabUrlFromGit(gitRemote(process.cwd()));
+    remoteUrl = GitLab.fromUrl(gitRemote(process.cwd()));
   }
 
-  if (previousVersion) {
-    previousLink = "[" + newVersion + "]: " + remoteUrl + "/compare/" + prefix + newVersion + "..." + previousVersion;
-  } else {
-    previousLink = "[" + newVersion + "]: " + remoteUrl + "/tags/" + prefix + newVersion;
-  }
+  previousLink = "[" + newVersion + "]: " + remoteUrl.getChangesUrl(previousVersion ?? null, prefix + newVersion);
 
   return {
-    unreleased: "[Unreleased]: " + remoteUrl + "/compare/master..." + prefix + newVersion,
+    unreleased: "[Unreleased]: " + remoteUrl.getChangesUrl(prefix + newVersion, null),
     previous: previousLink,
   };
 }
