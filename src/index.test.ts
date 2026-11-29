@@ -113,13 +113,14 @@ describe("Versioning Changelog", function () {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: http://gitlab.com/nstringham/update-changelog-version/compare/master...${versionPrefix}1.0.0
-[1.0.0]: http://gitlab.com/nstringham/update-changelog-version/tags/${versionPrefix}1.0.0
+[Unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0...HEAD
+[1.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/tree/${versionPrefix}1.0.0
         `.trim(),
       );
     });
 
     it("Correctly updates old unreleased sections with gitlab urls", async () => {
+      vi.mocked(gitRemote).mockReturnValue("git@gitlab.com:nstringham/update-changelog-version.git");
       const data = await versionChangelog(
         `
 # Changelog
@@ -130,8 +131,8 @@ describe("Versioning Changelog", function () {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: http://gitlab.com/nstringham/update-changelog-version/compare/master...${versionPrefix}1.0.0
-[1.0.0]: http://gitlab.com/nstringham/update-changelog-version/tags/${versionPrefix}1.0.0
+[Unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0...HEAD
+[1.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/tree/${versionPrefix}1.0.0
         `.trim(),
         {
           version: "2.0.0",
@@ -151,9 +152,9 @@ describe("Versioning Changelog", function () {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: http://gitlab.com/nstringham/update-changelog-version/compare/master...${versionPrefix}2.0.0
-[2.0.0]: http://gitlab.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0...${versionPrefix}1.0.0
-[1.0.0]: http://gitlab.com/nstringham/update-changelog-version/tags/${versionPrefix}1.0.0
+[Unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}2.0.0...HEAD
+[2.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0...${versionPrefix}2.0.0
+[1.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/tree/${versionPrefix}1.0.0
         `.trim(),
       );
     });
@@ -184,13 +185,14 @@ describe("Versioning Changelog", function () {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/master%0D${versionPrefix}1.0.0
+[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
 [1.0.0]: https://bitbucket.org/nstringham/update-changelog-version/commits/tag/${versionPrefix}1.0.0
         `.trim(),
       );
     });
 
     it("Correctly updates old unreleased sections with bitbucket urls", async () => {
+      vi.mocked(gitRemote).mockReturnValue("git@bitbucket.org:nstringham/update-changelog-version.git");
       const data = await versionChangelog(
         `
 # Changelog
