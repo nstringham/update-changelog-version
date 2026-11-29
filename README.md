@@ -81,17 +81,10 @@ keeping in style with http://keepachangelog.com:
 
 Where `<version number>` is the more recently previous release of this module.
 
-## Options
+## CLI Syntax
 
-The cli takes two optional parameters:
-
-- the changelog filename
-- the remote code repository (`github`, `gitlab`, or `bitbucket` - used to
-  generate URL's for versions). Default: `github`
+The cli takes one optional parameter: the relative or absolute path to the changelog filename. If it is omitted, `CHANGELOG.md` in the current working directory will be used.
 
 ```
-update-changelog-version [filename] [--remote=bitbucket|gitlab|github]
+npx update-changelog-version [filename]
 ```
-
-`filename` can be a path relative to the current working directory,
-or an absolute path.
