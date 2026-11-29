@@ -8,20 +8,13 @@ import { readPackageFile } from "./package-metadata.js";
 
 const packageMetadata = await readPackageFile(process.cwd());
 
-const { values, positionals } = parseArgs({
+const { positionals } = parseArgs({
   args: process.argv.slice(2),
   allowPositionals: true,
-  options: { remote: { type: "string" } },
+  options: {},
 });
 
-const validRemotes = ["bitbucket", "github", "gitlab"] as const;
-
-function isValidRemote(remote: unknown): remote is (typeof validRemotes)[number] {
-  return typeof remote === "string" && (validRemotes as readonly string[]).includes(remote);
-}
-
 const fileName = resolve(positionals[0] ?? "CHANGELOG.md");
-const remote = isValidRemote(values.remote) ? values.remote : "github";
 
 // Grab the current version of the package.
 // When run as part of the `"version"` script
@@ -31,6 +24,6 @@ const version = packageMetadata.version;
 
 const changelog = await readFile(fileName, "utf8");
 
-const updatedChangelog = await versionChangelog(changelog, { version: version, remote: remote });
+const updatedChangelog = await versionChangelog(changelog, { version: version });
 
 await writeFile(fileName, updatedChangelog, "utf8");
