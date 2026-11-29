@@ -67,7 +67,7 @@ export class GitHub implements Repository {
 
     const subRepositoryLocation = url.slice(baseUrl.length);
 
-    const treeMatch = subRepositoryLocation.match(/^\/tree\/(?<compare>[^/]+)$/);
+    const treeMatch = subRepositoryLocation.match(/^\/tree\/(?<compare>[^/]+)\/?$/);
     if (treeMatch?.groups?.compare) {
       return {
         base: null,
@@ -113,7 +113,7 @@ export class Bitbucket implements Repository {
     compare ??= "HEAD";
 
     if (base === null) {
-      return `https://bitbucket.org/${this.workspace}/${this.repo}/commits/tag/${compare}`;
+      return `https://bitbucket.org/${this.workspace}/${this.repo}/src/${compare}`;
     }
 
     return `https://bitbucket.org/${this.workspace}/${this.repo}/branches/compare/${compare}%0D${base}`;
@@ -127,11 +127,11 @@ export class Bitbucket implements Repository {
 
     const subRepositoryLocation = url.slice(baseUrl.length);
 
-    const tagMatch = subRepositoryLocation.match(/^\/commits\/tag\/(?<compare>[^/]+)$/);
-    if (tagMatch?.groups?.compare) {
+    const srcMatch = subRepositoryLocation.match(/^\/src\/(?<compare>[^/]+)\/?$/);
+    if (srcMatch?.groups?.compare) {
       return {
         base: null,
-        compare: tagMatch.groups.compare,
+        compare: srcMatch.groups.compare,
       };
     }
 
@@ -189,7 +189,7 @@ export class GitLab implements Repository {
 
     const subRepositoryLocation = url.slice(baseUrl.length);
 
-    const treeMatch = subRepositoryLocation.match(/^\/-\/tree\/(?<compare>[^/]+)$/);
+    const treeMatch = subRepositoryLocation.match(/^\/-\/tree\/(?<compare>[^/]+)\/?$/);
     if (treeMatch?.groups?.compare) {
       return {
         base: null,

@@ -8,7 +8,7 @@ describe("Repository", () => {
         "https://github.com/nstringham/google-calendar-event-fetcher/tree/v0.0.1",
         "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.1.0...v0.2.0",
         "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.3.0...HEAD",
-        "https://bitbucket.org/fargo3d/public/commits/tag/1.3",
+        "https://bitbucket.org/fargo3d/public/src/1.3",
         "https://bitbucket.org/fargo3d/public/branches/compare/2.0%0D1.3",
         "https://bitbucket.org/fargo3d/public/branches/compare/HEAD%0D2.0",
         "https://gitlab.com/inkscape/inkscape/-/tree/INKSCAPE_1_0",
@@ -273,7 +273,7 @@ describe("Bitbucket", () => {
     it("should return a tag url when the base is null", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
       expect(bitbucket.getChangesUrl(null, "v1.0.0")).toBe(
-        "https://bitbucket.org/nstringham/update-changelog-version/commits/tag/v1.0.0",
+        "https://bitbucket.org/nstringham/update-changelog-version/src/v1.0.0",
       );
     });
 
@@ -295,12 +295,12 @@ describe("Bitbucket", () => {
   describe("parseChangesUrl", () => {
     it("should parse a tag url into a compare with no base", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
-      expect(
-        bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/commits/tag/v1.0.0"),
-      ).toEqual({
-        base: null,
-        compare: "v1.0.0",
-      });
+      expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/v1.0.0")).toEqual(
+        {
+          base: null,
+          compare: "v1.0.0",
+        },
+      );
     });
 
     it("should parse a compare url where the compare is HEAD", () => {
