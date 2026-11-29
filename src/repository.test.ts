@@ -165,6 +165,16 @@ describe("GitHub", () => {
       });
     });
 
+    it("should parse a tree url where the ref contains a slash", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(
+        github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/release/v1.0.0"),
+      ).toEqual({
+        base: null,
+        compare: "release/v1.0.0",
+      });
+    });
+
     it("should throw an error when the URL does not belong to the repository", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
       expect(() => github.parseChangesUrl("https://github.com/other/repo/tree/v1.0.0")).toThrow(
@@ -341,6 +351,16 @@ describe("Bitbucket", () => {
       });
     });
 
+    it("should parse a tag url where the ref contains a slash", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(
+        bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/release/v1.0.0"),
+      ).toEqual({
+        base: null,
+        compare: "release/v1.0.0",
+      });
+    });
+
     it("should throw an error when the URL does not belong to the repository", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
       expect(() => bitbucket.parseChangesUrl("https://bitbucket.org/other/repo/src/v1.0.0")).toThrow(
@@ -495,6 +515,16 @@ describe("GitLab", () => {
       ).toEqual({
         base: "v1.0.0",
         compare: "v1.0.1",
+      });
+    });
+
+    it("should parse a tree url where the ref contains a slash", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(
+        gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/release/v1.0.0"),
+      ).toEqual({
+        base: null,
+        compare: "release/v1.0.0",
       });
     });
 
