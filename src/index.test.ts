@@ -49,6 +49,36 @@ describe("Versioning Changelog", function () {
     );
   });
 
+  it("Correctly adds a new version when existing unreleased section does not contain a version number", async () => {
+    const data = await versionChangelog(
+      `
+# Changelog
+
+## [Unreleased][]
+- Foo
+
+[Unreleased]: https://github.com/nstringham/update-changelog-version/
+      `.trim(),
+      {
+        version: "1.0.0",
+      },
+    );
+
+    expect(data).toBe(
+      `
+# Changelog
+
+## [Unreleased][]
+
+## [1.0.0][] - ${todayDate}
+- Foo
+
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0...HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
+      `.trim(),
+    );
+  });
+
   it("Correctly updates old unreleased sections", async () => {
     const data = await versionChangelog(
       `

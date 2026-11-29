@@ -68,6 +68,7 @@ export class GitHub implements Repository {
     const subRepositoryLocation = url.slice(baseUrl.length);
 
     const match =
+      subRepositoryLocation.match(/^\/?$/) ??
       subRepositoryLocation.match(/^\/tree\/(?<compare>.+)\/?$/) ??
       subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
 
@@ -76,8 +77,8 @@ export class GitHub implements Repository {
     }
 
     return {
-      base: match.groups!.base ?? null,
-      compare: match.groups!.compare === "HEAD" ? null : match.groups!.compare,
+      base: match.groups?.base ?? null,
+      compare: match.groups?.compare === "HEAD" ? null : (match.groups?.compare ?? null),
     };
   }
 }
@@ -123,6 +124,7 @@ export class Bitbucket implements Repository {
     const subRepositoryLocation = url.slice(baseUrl.length);
 
     const match =
+      subRepositoryLocation.match(/^\/?$/) ??
       subRepositoryLocation.match(/^\/src\/(?<compare>.+)\/?$/) ??
       subRepositoryLocation.match(/^\/branches\/compare\/(?<compare>.+)%0D(?<base>.+)$/);
 
@@ -131,8 +133,8 @@ export class Bitbucket implements Repository {
     }
 
     return {
-      base: match.groups!.base ?? null,
-      compare: match.groups!.compare === "HEAD" ? null : match.groups!.compare,
+      base: match.groups?.base ?? null,
+      compare: match.groups?.compare === "HEAD" ? null : (match.groups?.compare ?? null),
     };
   }
 }
@@ -180,6 +182,7 @@ export class GitLab implements Repository {
     const subRepositoryLocation = url.slice(baseUrl.length);
 
     const match =
+      subRepositoryLocation.match(/^\/?$/) ??
       subRepositoryLocation.match(/^\/-\/tree\/(?<compare>.+)\/?$/) ??
       subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
 
@@ -188,8 +191,8 @@ export class GitLab implements Repository {
     }
 
     return {
-      base: match.groups!.base ?? null,
-      compare: match.groups!.compare === "HEAD" ? null : match.groups!.compare,
+      base: match.groups?.base ?? null,
+      compare: match.groups?.compare === "HEAD" ? null : (match.groups?.compare ?? null),
     };
   }
 }

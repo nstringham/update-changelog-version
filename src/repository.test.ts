@@ -140,6 +140,14 @@ describe("GitHub", () => {
   });
 
   describe("parseChangesUrl", () => {
+    it("should parse a base url as no base and no compare", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version")).toEqual({
+        base: null,
+        compare: null,
+      });
+    });
+
     it("should parse a tree url into a compare with no base", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
       expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/v1.0.0")).toEqual({
@@ -328,6 +336,14 @@ describe("Bitbucket", () => {
   });
 
   describe("parseChangesUrl", () => {
+    it("should parse a base url as no base and no compare", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version")).toEqual({
+        base: null,
+        compare: null,
+      });
+    });
+
     it("should parse a src url into a compare with no base", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
       expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/v1.0.0")).toEqual(
@@ -509,6 +525,14 @@ describe("GitLab", () => {
   });
 
   describe("parseChangesUrl", () => {
+    it("should parse a base url as no base and no compare", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version")).toEqual({
+        base: null,
+        compare: null,
+      });
+    });
+
     it("should parse a tree url into a compare with no base", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
       expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/v1.0.0")).toEqual({
