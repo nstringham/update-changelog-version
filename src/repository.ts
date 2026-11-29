@@ -18,9 +18,12 @@ export interface Repository {
    * This is the inverse of {@link getChangesUrl}.
    * @param url the URL of the webpage to parse
    * @returns the base and compare tags, or null for an unspecified tag
+   * @throws {InvalidChangesUrlError} if the URL is not a valid changes URL for this repository
    */
   parseChangesUrl(url: string): { base: string | null; compare: string | null };
 }
+
+export class InvalidChangesUrlError extends Error {}
 
 export class InvalidRepositoryUrlError extends Error {}
 
@@ -57,7 +60,30 @@ export class GitHub implements Repository {
   }
 
   parseChangesUrl(url: string): { base: string | null; compare: string | null } {
-    throw new Error("Method not implemented.");
+    const baseUrl = this.getRepositoryUrl();
+    if (!url.startsWith(baseUrl)) {
+      throw new InvalidChangesUrlError(`${url} is not the same repository as ${baseUrl}`);
+    }
+
+    const subRepositoryLocation = url.slice(baseUrl.length);
+
+    const treeMatch = subRepositoryLocation.match(/^\/tree\/(?<compare>[^/]+)$/);
+    if (treeMatch?.groups?.compare) {
+      return {
+        base: null,
+        compare: treeMatch.groups.compare,
+      };
+    }
+
+    const compareMatch = subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
+    if (compareMatch?.groups?.base && compareMatch?.groups?.compare) {
+      return {
+        base: compareMatch.groups.base,
+        compare: compareMatch.groups.compare === "HEAD" ? null : compareMatch.groups.compare,
+      };
+    }
+
+    throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
   }
 }
 
@@ -94,7 +120,30 @@ export class Bitbucket implements Repository {
   }
 
   parseChangesUrl(url: string): { base: string | null; compare: string | null } {
-    throw new Error("Method not implemented.");
+    const baseUrl = this.getRepositoryUrl();
+    if (!url.startsWith(baseUrl)) {
+      throw new InvalidChangesUrlError(`${url} is not the same repository as ${baseUrl}`);
+    }
+
+    const subRepositoryLocation = url.slice(baseUrl.length);
+
+    const tagMatch = subRepositoryLocation.match(/^\/commits\/tag\/(?<compare>[^/]+)$/);
+    if (tagMatch?.groups?.compare) {
+      return {
+        base: null,
+        compare: tagMatch.groups.compare,
+      };
+    }
+
+    const compareMatch = subRepositoryLocation.match(/^\/branches\/compare\/(?<compare>.+)%0D(?<base>.+)$/);
+    if (compareMatch?.groups?.base && compareMatch?.groups?.compare) {
+      return {
+        base: compareMatch.groups.base,
+        compare: compareMatch.groups.compare === "HEAD" ? null : compareMatch.groups.compare,
+      };
+    }
+
+    throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
   }
 }
 
@@ -133,7 +182,30 @@ export class GitLab implements Repository {
   }
 
   parseChangesUrl(url: string): { base: string | null; compare: string | null } {
-    throw new Error("Method not implemented.");
+    const baseUrl = this.getRepositoryUrl();
+    if (!url.startsWith(baseUrl)) {
+      throw new InvalidChangesUrlError(`${url} is not the same repository as ${baseUrl}`);
+    }
+
+    const subRepositoryLocation = url.slice(baseUrl.length);
+
+    const treeMatch = subRepositoryLocation.match(/^\/-\/tree\/(?<compare>[^/]+)$/);
+    if (treeMatch?.groups?.compare) {
+      return {
+        base: null,
+        compare: treeMatch.groups.compare,
+      };
+    }
+
+    const compareMatch = subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
+    if (compareMatch?.groups?.base && compareMatch?.groups?.compare) {
+      return {
+        base: compareMatch.groups.base,
+        compare: compareMatch.groups.compare === "HEAD" ? null : compareMatch.groups.compare,
+      };
+    }
+
+    throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
   }
 }
 

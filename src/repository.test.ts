@@ -8,7 +8,7 @@ describe("Repository", () => {
         "https://github.com/nstringham/google-calendar-event-fetcher/tree/v0.0.1",
         "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.1.0...v0.2.0",
         "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.3.0...HEAD",
-        "https://bitbucket.org/fargo3d/public/src/1.3/",
+        "https://bitbucket.org/fargo3d/public/commits/tag/1.3",
         "https://bitbucket.org/fargo3d/public/branches/compare/2.0%0D1.3",
         "https://bitbucket.org/fargo3d/public/branches/compare/HEAD%0D2.0",
         "https://gitlab.com/inkscape/inkscape/-/tree/INKSCAPE_1_0",
