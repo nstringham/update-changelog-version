@@ -184,6 +184,16 @@ describe("GitHub", () => {
       });
     });
 
+    it("should parse a legacy three-dot compare url", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(
+        github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/compare/v1.0.0...HEAD"),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: null,
+      });
+    });
+
     it("should parse a tree url where the ref contains a slash", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
       expect(
@@ -566,6 +576,16 @@ describe("GitLab", () => {
       ).toEqual({
         base: "v1.0.0",
         compare: "v1.0.1",
+      });
+    });
+
+    it("should parse a legacy three-dot compare url", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(
+        gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...HEAD"),
+      ).toEqual({
+        base: "v1.0.0",
+        compare: null,
       });
     });
 

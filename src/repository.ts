@@ -70,7 +70,7 @@ export class GitHub implements Repository {
     const match =
       subRepositoryLocation.match(/^\/?$/) ??
       subRepositoryLocation.match(/^\/tree\/(?<compare>.+)\/?$/) ??
-      subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.?(?<compare>.+)$/);
+      subRepositoryLocation.match(/^\/compare\/(?<base>.+?)\.\.\.?(?<compare>.+)$/);
 
     if (match === null) {
       throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
@@ -184,7 +184,7 @@ export class GitLab implements Repository {
     const match =
       subRepositoryLocation.match(/^\/?$/) ??
       subRepositoryLocation.match(/^\/-\/tree\/(?<compare>.+)\/?$/) ??
-      subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.?(?<compare>.+)$/);
+      subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+?)\.\.\.?(?<compare>.+)$/);
 
     if (match === null) {
       throw new InvalidChangesUrlError(`Invalid changes url: ${url}`);
