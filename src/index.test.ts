@@ -100,7 +100,6 @@ describe("Versioning Changelog", function () {
         `.trim(),
         {
           version: "1.0.0",
-          remote: "gitlab",
         },
       );
 
@@ -136,7 +135,6 @@ describe("Versioning Changelog", function () {
         `.trim(),
         {
           version: "2.0.0",
-          remote: "gitlab",
         },
       );
 
@@ -172,7 +170,6 @@ describe("Versioning Changelog", function () {
         `.trim(),
         {
           version: "1.0.0",
-          remote: "bitbucket",
         },
       );
 
@@ -209,7 +206,6 @@ describe("Versioning Changelog", function () {
         `.trim(),
         {
           version: "2.0.0",
-          remote: "bitbucket",
         },
       );
 
