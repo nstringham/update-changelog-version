@@ -164,6 +164,20 @@ describe("GitHub", () => {
         compare: "v1.0.1",
       });
     });
+
+    it("should throw an error when the URL does not belong to the repository", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(() => github.parseChangesUrl("https://github.com/other/repo/tree/v1.0.0")).toThrow(
+        "is not the same repository as",
+      );
+    });
+
+    it("should throw an error when the URL is not a tree or compare URL", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(() => github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/releases")).toThrow(
+        "Invalid changes url:",
+      );
+    });
   });
 });
 
@@ -326,6 +340,20 @@ describe("Bitbucket", () => {
         compare: "v1.0.1",
       });
     });
+
+    it("should throw an error when the URL does not belong to the repository", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(() => bitbucket.parseChangesUrl("https://bitbucket.org/other/repo/src/v1.0.0")).toThrow(
+        "is not the same repository as",
+      );
+    });
+
+    it("should throw an error when the URL is not a src or compare URL", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(() =>
+        bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/pipelines"),
+      ).toThrow("Invalid changes url:");
+    });
   });
 });
 
@@ -468,6 +496,20 @@ describe("GitLab", () => {
         base: "v1.0.0",
         compare: "v1.0.1",
       });
+    });
+
+    it("should throw an error when the URL does not belong to the repository", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(() => gitlab.parseChangesUrl("https://gitlab.com/other/repo/-/tree/v1.0.0")).toThrow(
+        "is not the same repository as",
+      );
+    });
+
+    it("should throw an error when the URL is not a tree or compare URL", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(() => gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/issues")).toThrow(
+        "Invalid changes url:",
+      );
     });
   });
 });
