@@ -3,7 +3,7 @@
 import gitRemote from "./git-remote.js";
 import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { formatDate } from "./format-date.js";
-import { Bitbucket, GitHub, GitLab } from "./remote.js";
+import { Bitbucket, GitHub, GitLab } from "./repository.js";
 
 /**
  * Replaces the "Unreleased" heading with a new version heading including the date.
@@ -15,7 +15,7 @@ function insertHeading(data: string, versionString: string): string {
   return data.replace(/(## \[Unreleased\].*)/g, "$1\n\n## [" + versionString + "][] - " + formatDate(new Date()));
 }
 
-type UriResult = {
+type RepositoryVersionUrls = {
   unreleased: string;
   previous: string;
 };
@@ -27,8 +27,8 @@ type UriResult = {
  * @param prefix The version prefix
  * @returns The GitHub URLs for the unreleased and previous versions
  */
-function githubUris(data: string, newVersion: string, prefix: string): UriResult {
-  let remote: GitHub | undefined;
+function getGithubVersionUrls(data: string, newVersion: string, prefix: string): RepositoryVersionUrls {
+  let repository: GitHub | undefined;
   let previousVersion: string | undefined;
   let previousLink: string;
 
@@ -36,18 +36,18 @@ function githubUris(data: string, newVersion: string, prefix: string): UriResult
   const match = /\[Unreleased\]: (.*)\/compare\/(.*)\.\.\.HEAD/g.exec(data);
 
   if (match) {
-    remote = GitHub.fromUrl(match[1]);
+    repository = GitHub.fromUrl(match[1]);
     previousVersion = match[2];
   }
 
-  if (!remote) {
-    remote = GitHub.fromUrl(gitRemote(process.cwd()));
+  if (!repository) {
+    repository = GitHub.fromUrl(gitRemote(process.cwd()));
   }
 
-  previousLink = "[" + newVersion + "]: " + remote.getChangesUrl(previousVersion ?? null, prefix + newVersion);
+  previousLink = "[" + newVersion + "]: " + repository.getChangesUrl(previousVersion ?? null, prefix + newVersion);
 
   return {
-    unreleased: "[Unreleased]: " + remote.getChangesUrl(prefix + newVersion, null),
+    unreleased: "[Unreleased]: " + repository.getChangesUrl(prefix + newVersion, null),
     previous: previousLink,
   };
 }
@@ -59,8 +59,8 @@ function githubUris(data: string, newVersion: string, prefix: string): UriResult
  * @param prefix The version prefix
  * @returns The Bitbucket URLs for the unreleased and previous versions
  */
-function bitbucketUris(data: string, newVersion: string, prefix: string): UriResult {
-  let remote: Bitbucket | undefined;
+function getBitbucketVersionUrls(data: string, newVersion: string, prefix: string): RepositoryVersionUrls {
+  let repository: Bitbucket | undefined;
   let previousVersion: string | undefined;
   let previousLink: string;
 
@@ -68,18 +68,18 @@ function bitbucketUris(data: string, newVersion: string, prefix: string): UriRes
   const match = /\[Unreleased\]: (.*)\/branches\/compare\/HEAD%0D(.*)/g.exec(data);
 
   if (match) {
-    remote = Bitbucket.fromUrl(match[1]);
+    repository = Bitbucket.fromUrl(match[1]);
     previousVersion = match[2];
   }
 
-  if (!remote) {
-    remote = Bitbucket.fromUrl(gitRemote(process.cwd()));
+  if (!repository) {
+    repository = Bitbucket.fromUrl(gitRemote(process.cwd()));
   }
 
-  previousLink = "[" + newVersion + "]: " + remote.getChangesUrl(previousVersion ?? null, prefix + newVersion);
+  previousLink = "[" + newVersion + "]: " + repository.getChangesUrl(previousVersion ?? null, prefix + newVersion);
 
   return {
-    unreleased: "[Unreleased]: " + remote.getChangesUrl(prefix + newVersion, null),
+    unreleased: "[Unreleased]: " + repository.getChangesUrl(prefix + newVersion, null),
     previous: previousLink,
   };
 }
@@ -91,8 +91,8 @@ function bitbucketUris(data: string, newVersion: string, prefix: string): UriRes
  * @param prefix The version prefix
  * @returns The GitLab URLs for the unreleased and previous versions
  */
-function gitlabUris(data: string, newVersion: string, prefix: string): UriResult {
-  let remoteUrl: GitLab | undefined;
+function getGitlabVersionUrls(data: string, newVersion: string, prefix: string): RepositoryVersionUrls {
+  let repository: GitLab | undefined;
   let previousVersion: string | undefined;
   let previousLink: string;
 
@@ -100,26 +100,26 @@ function gitlabUris(data: string, newVersion: string, prefix: string): UriResult
   const match = /\[Unreleased\]: (.*)\/compare\/(.*)...HEAD/g.exec(data);
 
   if (match) {
-    remoteUrl = GitLab.fromUrl(match[1]);
+    repository = GitLab.fromUrl(match[1]);
     previousVersion = match[2];
   }
 
-  if (!remoteUrl) {
-    remoteUrl = GitLab.fromUrl(gitRemote(process.cwd()));
+  if (!repository) {
+    repository = GitLab.fromUrl(gitRemote(process.cwd()));
   }
 
-  previousLink = "[" + newVersion + "]: " + remoteUrl.getChangesUrl(previousVersion ?? null, prefix + newVersion);
+  previousLink = "[" + newVersion + "]: " + repository.getChangesUrl(previousVersion ?? null, prefix + newVersion);
 
   return {
-    unreleased: "[Unreleased]: " + remoteUrl.getChangesUrl(prefix + newVersion, null),
+    unreleased: "[Unreleased]: " + repository.getChangesUrl(prefix + newVersion, null),
     previous: previousLink,
   };
 }
 
 const UriFunctions = {
-  github: githubUris,
-  gitlab: gitlabUris,
-  bitbucket: bitbucketUris,
+  github: getGithubVersionUrls,
+  bitbucket: getBitbucketVersionUrls,
+  gitlab: getGitlabVersionUrls,
 } as const;
 
 type Remote = keyof typeof UriFunctions;

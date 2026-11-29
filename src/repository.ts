@@ -1,6 +1,6 @@
 export type BrowserUrl = `https://${string}`;
 
-export interface Remote {
+export interface Repository {
   /**
    * Gets the URL of a website to view the repository
    */
@@ -14,7 +14,7 @@ export interface Remote {
   getChangesUrl(base: string | null, compare: string | null): BrowserUrl;
 }
 
-export class GitHub implements Remote {
+export class GitHub implements Repository {
   readonly owner: string;
   readonly repo: string;
 
@@ -47,7 +47,7 @@ export class GitHub implements Remote {
   }
 }
 
-export class Bitbucket implements Remote {
+export class Bitbucket implements Repository {
   readonly workspace: string;
   readonly repo: string;
 
@@ -80,7 +80,7 @@ export class Bitbucket implements Remote {
   }
 }
 
-export class GitLab implements Remote {
+export class GitLab implements Repository {
   readonly namespace: string;
   readonly project: string;
 

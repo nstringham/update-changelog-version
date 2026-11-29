@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Bitbucket, GitHub, GitLab } from "./remote.js";
+import { Bitbucket, GitHub, GitLab } from "./repository.js";
 
 describe("GitHub", () => {
   describe("fromUrl", () => {
