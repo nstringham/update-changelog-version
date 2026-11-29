@@ -79,3 +79,32 @@ export class Bitbucket implements Remote {
     return `https://bitbucket.org/${this.workspace}/${this.repo}/branches/compare/${compare}%0D${base}`;
   }
 }
+
+export class GitLab implements Remote {
+  readonly namespace: string;
+  readonly project: string;
+
+  constructor(group: string, project: string) {
+    this.namespace = group;
+    this.project = project;
+  }
+
+  static fromUrl(url: string): GitLab {
+    const normalizedUrl = url.replace(/\.git\/?(?:#.*)?$/, "");
+    const match = normalizedUrl?.match(
+      /gitlab\.com(?::[0-9]+)?(?:\/|:\/?)(?<namespace>[^/-][^/]*(?:\/[^/-][^/]*)*)\/(?<project>[^/-][^/]*)/,
+    );
+    if (match?.groups?.namespace === undefined || match?.groups?.project === undefined) {
+      throw new Error(`Invalid GitLab URL: ${url}`);
+    }
+    return new GitLab(match.groups.namespace, match.groups.project);
+  }
+
+  getRepositoryUrl(): BrowserUrl {
+    return `https://gitlab.com/${this.namespace}/${this.project}`;
+  }
+
+  getChangesUrl(base: string | null, compare: string | null): BrowserUrl {
+    throw new Error("Method not implemented.");
+  }
+}

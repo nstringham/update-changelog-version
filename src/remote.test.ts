@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Bitbucket, GitHub } from "./remote.js";
+import { Bitbucket, GitHub, GitLab } from "./remote.js";
 
 describe("GitHub", () => {
   describe("fromUrl", () => {
@@ -234,6 +234,91 @@ describe("Bitbucket", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
       expect(bitbucket.getChangesUrl("v1.0.0", "v1.0.1")).toBe(
         "https://bitbucket.org/nstringham/update-changelog-version/branches/compare/v1.0.1%0Dv1.0.0",
+      );
+    });
+  });
+});
+
+describe("GitLab", () => {
+  describe("fromUrl", () => {
+    it("should parse git://gitlab.com/*", () => {
+      const gitUrl = "git://gitlab.com/gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse git@gitlab.com:*", () => {
+      const gitUrl = "git@gitlab.com:gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse https://gitlab.com/*", () => {
+      const gitUrl = "https://gitlab.com/gitlab-org/gitlab-vscode-extension";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse http://gitlab.com/*", () => {
+      const gitUrl = "http://gitlab.com/gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse git+https://gitlab.com/*", () => {
+      const gitUrl = "git+https://gitlab.com/gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse url without protocol", () => {
+      const gitUrl = "gitlab.com/gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse https://username@gitlab.com/*", () => {
+      const gitUrl = "https://username@gitlab.com/gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse git@gitlab.com:*", () => {
+      const gitUrl = "git@gitlab.com:gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse gitlab.com:*", () => {
+      const gitUrl = "gitlab.com:gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse git@gitlab.com:*", () => {
+      const gitUrl = "git@gitlab.com:gitlab-org/gitlab-vscode-extension";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse git@gitlab.com:*", () => {
+      const gitUrl = "git@gitlab.com:gitlab-org/gitlab-vscode-extension.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse nested namespaces in ssh url", () => {
+      const gitUrl = "git@gitlab.com:gitlab-org/gitlab-services/design.gitlab.com.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe(
+        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
+      );
+    });
+
+    it("should parse nested namespaces in https url", () => {
+      const gitUrl = "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com.git";
+      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe(
+        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
+      );
+    });
+
+    it("should parse web url", () => {
+      const url = "https://gitlab.com/gitlab-org/gitlab-vscode-extension";
+      expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should parse nested namespaces in web url", () => {
+      const url = "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com/-/environments";
+      expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe(
+        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
       );
     });
   });
