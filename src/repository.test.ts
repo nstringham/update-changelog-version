@@ -5,12 +5,15 @@ describe("Repository", () => {
   describe("parseChangesUrl", () => {
     it("should be the inverse of getChangesUrl", () => {
       const changeUrls = [
+        "https://github.com/nstringham/google-calendar-event-fetcher/tree/HEAD",
         "https://github.com/nstringham/google-calendar-event-fetcher/tree/v0.0.1",
         "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.1.0...v0.2.0",
         "https://github.com/nstringham/google-calendar-event-fetcher/compare/v0.3.0...HEAD",
+        "https://bitbucket.org/fargo3d/public/src/HEAD",
         "https://bitbucket.org/fargo3d/public/src/1.3",
         "https://bitbucket.org/fargo3d/public/branches/compare/2.0%0D1.3",
         "https://bitbucket.org/fargo3d/public/branches/compare/HEAD%0D2.0",
+        "https://gitlab.com/inkscape/inkscape/-/tree/HEAD",
         "https://gitlab.com/inkscape/inkscape/-/tree/INKSCAPE_1_0",
         "https://gitlab.com/inkscape/inkscape/-/compare/INKSCAPE_1_0_2...INKSCAPE_1_2_1",
         "https://gitlab.com/inkscape/inkscape/-/compare/INKSCAPE_1_4_4...HEAD",
@@ -142,6 +145,14 @@ describe("GitHub", () => {
       expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/v1.0.0")).toEqual({
         base: null,
         compare: "v1.0.0",
+      });
+    });
+
+    it("should parse a tree url of HEAD into no base and no compare", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/HEAD")).toEqual({
+        base: null,
+        compare: null,
       });
     });
 
@@ -317,7 +328,7 @@ describe("Bitbucket", () => {
   });
 
   describe("parseChangesUrl", () => {
-    it("should parse a tag url into a compare with no base", () => {
+    it("should parse a src url into a compare with no base", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
       expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/v1.0.0")).toEqual(
         {
@@ -325,6 +336,14 @@ describe("Bitbucket", () => {
           compare: "v1.0.0",
         },
       );
+    });
+
+    it("should parse a src url of HEAD into no base and no compare", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/HEAD")).toEqual({
+        base: null,
+        compare: null,
+      });
     });
 
     it("should parse a compare url where the compare is HEAD", () => {
@@ -495,6 +514,14 @@ describe("GitLab", () => {
       expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/v1.0.0")).toEqual({
         base: null,
         compare: "v1.0.0",
+      });
+    });
+
+    it("should parse a tree url of HEAD into no base and no compare", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/HEAD")).toEqual({
+        base: null,
+        compare: null,
       });
     });
 
