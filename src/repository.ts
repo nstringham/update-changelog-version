@@ -39,10 +39,10 @@ export class GitHub implements Repository {
   static fromUrl(url: string): GitHub {
     const normalizedUrl = url.replace(/\.git\/?(?:#.*)?$/, "");
     const match = normalizedUrl?.match(/github\.com(?::[0-9]+)?(?:\/|:\/?)(?<owner>[^/]+)\/(?<repo>[^/]+)/);
-    if (match?.groups?.owner === undefined || match?.groups?.repo === undefined) {
+    if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url}`);
     }
-    return new GitHub(match.groups.owner, match.groups.repo);
+    return new GitHub(match.groups!.owner, match.groups!.repo);
   }
 
   getRepositoryUrl(): BrowserUrl {
@@ -68,18 +68,18 @@ export class GitHub implements Repository {
     const subRepositoryLocation = url.slice(baseUrl.length);
 
     const treeMatch = subRepositoryLocation.match(/^\/tree\/(?<compare>[^/]+)\/?$/);
-    if (treeMatch?.groups?.compare) {
+    if (treeMatch) {
       return {
         base: null,
-        compare: treeMatch.groups.compare,
+        compare: treeMatch.groups!.compare,
       };
     }
 
     const compareMatch = subRepositoryLocation.match(/^\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
-    if (compareMatch?.groups?.base && compareMatch?.groups?.compare) {
+    if (compareMatch !== null) {
       return {
-        base: compareMatch.groups.base,
-        compare: compareMatch.groups.compare === "HEAD" ? null : compareMatch.groups.compare,
+        base: compareMatch.groups!.base,
+        compare: compareMatch.groups!.compare === "HEAD" ? null : compareMatch.groups!.compare,
       };
     }
 
@@ -99,10 +99,10 @@ export class Bitbucket implements Repository {
   static fromUrl(url: string): Bitbucket {
     const normalizedUrl = url.replace(/\.git\/?(?:#.*)?$/, "");
     const match = normalizedUrl?.match(/bitbucket\.org(?::[0-9]+)?(?:\/|:\/?)(?<workspace>[^/]+)\/(?<repo>[^/]+)/);
-    if (match?.groups?.workspace === undefined || match?.groups?.repo === undefined) {
+    if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url}`);
     }
-    return new Bitbucket(match.groups.workspace, match.groups.repo);
+    return new Bitbucket(match.groups!.workspace, match.groups!.repo);
   }
 
   getRepositoryUrl(): BrowserUrl {
@@ -128,18 +128,18 @@ export class Bitbucket implements Repository {
     const subRepositoryLocation = url.slice(baseUrl.length);
 
     const srcMatch = subRepositoryLocation.match(/^\/src\/(?<compare>[^/]+)\/?$/);
-    if (srcMatch?.groups?.compare) {
+    if (srcMatch !== null) {
       return {
         base: null,
-        compare: srcMatch.groups.compare,
+        compare: srcMatch.groups!.compare,
       };
     }
 
     const compareMatch = subRepositoryLocation.match(/^\/branches\/compare\/(?<compare>.+)%0D(?<base>.+)$/);
-    if (compareMatch?.groups?.base && compareMatch?.groups?.compare) {
+    if (compareMatch !== null) {
       return {
-        base: compareMatch.groups.base,
-        compare: compareMatch.groups.compare === "HEAD" ? null : compareMatch.groups.compare,
+        base: compareMatch.groups!.base,
+        compare: compareMatch.groups!.compare === "HEAD" ? null : compareMatch.groups!.compare,
       };
     }
 
@@ -161,10 +161,10 @@ export class GitLab implements Repository {
     const match = normalizedUrl?.match(
       /gitlab\.com(?::[0-9]+)?(?:\/|:\/?)(?<namespace>[^/-][^/]*(?:\/[^/-][^/]*)*)\/(?<project>[^/-][^/]*)/,
     );
-    if (match?.groups?.namespace === undefined || match?.groups?.project === undefined) {
+    if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid GitLab URL: ${url}`);
     }
-    return new GitLab(match.groups.namespace, match.groups.project);
+    return new GitLab(match.groups!.namespace, match.groups!.project);
   }
 
   getRepositoryUrl(): BrowserUrl {
@@ -190,18 +190,18 @@ export class GitLab implements Repository {
     const subRepositoryLocation = url.slice(baseUrl.length);
 
     const treeMatch = subRepositoryLocation.match(/^\/-\/tree\/(?<compare>[^/]+)\/?$/);
-    if (treeMatch?.groups?.compare) {
+    if (treeMatch !== null) {
       return {
         base: null,
-        compare: treeMatch.groups.compare,
+        compare: treeMatch.groups!.compare,
       };
     }
 
     const compareMatch = subRepositoryLocation.match(/^\/-\/compare\/(?<base>.+)\.\.\.(?<compare>.+)$/);
-    if (compareMatch?.groups?.base && compareMatch?.groups?.compare) {
+    if (compareMatch !== null) {
       return {
-        base: compareMatch.groups.base,
-        compare: compareMatch.groups.compare === "HEAD" ? null : compareMatch.groups.compare,
+        base: compareMatch.groups!.base,
+        compare: compareMatch.groups!.compare === "HEAD" ? null : compareMatch.groups!.compare,
       };
     }
 
