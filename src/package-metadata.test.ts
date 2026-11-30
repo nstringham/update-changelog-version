@@ -16,7 +16,7 @@ vi.mock(import("node:path"), async (importOriginal) => {
 
 describe("parsePackageMetadata", () => {
   it("should parse the version", () => {
-    expect(parsePackageMetadata({ version: "1.0.0" })).toEqual({
+    expect(parsePackageMetadata({ version: "1.0.0" })).toStrictEqual({
       version: "1.0.0",
     });
   });
@@ -27,7 +27,7 @@ describe("parsePackageMetadata", () => {
         version: "1.0.0",
         homepage: "https://github.com/nstringham/update-changelog-version#readme",
       }),
-    ).toEqual({
+    ).toStrictEqual({
       version: "1.0.0",
       homepage: "https://github.com/nstringham/update-changelog-version#readme",
     });
@@ -39,7 +39,7 @@ describe("parsePackageMetadata", () => {
         version: "1.0.0",
         repository: "git+https://github.com/nstringham/update-changelog-version.git",
       }),
-    ).toEqual({
+    ).toStrictEqual({
       version: "1.0.0",
       repository: "git+https://github.com/nstringham/update-changelog-version.git",
     });
@@ -54,7 +54,7 @@ describe("parsePackageMetadata", () => {
           url: "git+https://github.com/nstringham/update-changelog-version.git",
         },
       }),
-    ).toEqual({
+    ).toStrictEqual({
       version: "1.0.0",
       repository: "git+https://github.com/nstringham/update-changelog-version.git",
     });
@@ -66,7 +66,7 @@ describe("parsePackageMetadata", () => {
         version: "1.0.0",
         packageManager: "pnpm@9.0.0",
       }),
-    ).toEqual({
+    ).toStrictEqual({
       version: "1.0.0",
       packageManager: "pnpm",
     });
@@ -83,7 +83,7 @@ describe("parsePackageMetadata", () => {
           },
         },
       }),
-    ).toEqual({
+    ).toStrictEqual({
       version: "1.0.0",
       packageManager: "pnpm",
     });
@@ -101,7 +101,7 @@ describe("parsePackageMetadata", () => {
           },
         },
       }),
-    ).toEqual({
+    ).toStrictEqual({
       version: "1.0.0",
       packageManager: "yarn",
     });
@@ -109,7 +109,7 @@ describe("parsePackageMetadata", () => {
 
   it("should parse this packages package.json", () => {
     const packageJson = require("../package.json");
-    expect(parsePackageMetadata(packageJson)).toEqual({
+    expect(parsePackageMetadata(packageJson)).toStrictEqual({
       version: packageJson.version,
       homepage: "https://github.com/nstringham/update-changelog-version#readme",
       repository: "git+https://github.com/nstringham/update-changelog-version.git",
@@ -166,7 +166,7 @@ describe("parsePackageMetadata", () => {
   it("allows devEngines without a packageManager", () => {
     expect(
       parsePackageMetadata({ version: "1.0.0", devEngines: { runtime: { name: "node", version: ">=26" } } }),
-    ).toEqual({ version: "1.0.0" });
+    ).toStrictEqual({ version: "1.0.0" });
   });
 });
 
@@ -177,7 +177,7 @@ describe("readPackageFile", () => {
 
   it("should read package.json in the directory", async () => {
     vi.mocked(readFile).mockResolvedValue('{ "version": "1.0.0" }');
-    await expect(readPackageFile("cwd")).resolves.toEqual({ version: "1.0.0" });
+    await expect(readPackageFile("cwd")).resolves.toStrictEqual({ version: "1.0.0" });
   });
 
   it("should not read package.json a second time in the same directory", async () => {

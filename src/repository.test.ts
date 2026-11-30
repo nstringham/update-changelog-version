@@ -142,7 +142,7 @@ describe("GitHub", () => {
   describe("parseChangesUrl", () => {
     it("should parse a base url as no base and no compare", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
-      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version")).toEqual({
+      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version")).toStrictEqual({
         base: null,
         compare: null,
       });
@@ -150,7 +150,9 @@ describe("GitHub", () => {
 
     it("should parse a tree url into a compare with no base", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
-      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/v1.0.0")).toEqual({
+      expect(
+        github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/v1.0.0"),
+      ).toStrictEqual({
         base: null,
         compare: "v1.0.0",
       });
@@ -158,7 +160,7 @@ describe("GitHub", () => {
 
     it("should parse a tree url of HEAD into no base and no compare", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
-      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/HEAD")).toEqual({
+      expect(github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/HEAD")).toStrictEqual({
         base: null,
         compare: null,
       });
@@ -168,7 +170,7 @@ describe("GitHub", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
       expect(
         github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD"),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: null,
       });
@@ -178,7 +180,7 @@ describe("GitHub", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
       expect(
         github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/compare/v1.0.0..v1.0.1"),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: "v1.0.1",
       });
@@ -188,7 +190,7 @@ describe("GitHub", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
       expect(
         github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/compare/v1.0.0...HEAD"),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: null,
       });
@@ -198,7 +200,7 @@ describe("GitHub", () => {
       const github = new GitHub("nstringham", "update-changelog-version");
       expect(
         github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/tree/release/v1.0.0"),
-      ).toEqual({
+      ).toStrictEqual({
         base: null,
         compare: "release/v1.0.0",
       });
@@ -348,7 +350,7 @@ describe("Bitbucket", () => {
   describe("parseChangesUrl", () => {
     it("should parse a base url as no base and no compare", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
-      expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version")).toEqual({
+      expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version")).toStrictEqual({
         base: null,
         compare: null,
       });
@@ -356,17 +358,19 @@ describe("Bitbucket", () => {
 
     it("should parse a src url into a compare with no base", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
-      expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/v1.0.0")).toEqual(
-        {
-          base: null,
-          compare: "v1.0.0",
-        },
-      );
+      expect(
+        bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/v1.0.0"),
+      ).toStrictEqual({
+        base: null,
+        compare: "v1.0.0",
+      });
     });
 
     it("should parse a src url of HEAD into no base and no compare", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
-      expect(bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/HEAD")).toEqual({
+      expect(
+        bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/HEAD"),
+      ).toStrictEqual({
         base: null,
         compare: null,
       });
@@ -378,7 +382,7 @@ describe("Bitbucket", () => {
         bitbucket.parseChangesUrl(
           "https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0Dv1.0.0",
         ),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: null,
       });
@@ -390,7 +394,7 @@ describe("Bitbucket", () => {
         bitbucket.parseChangesUrl(
           "https://bitbucket.org/nstringham/update-changelog-version/branches/compare/v1.0.1%0Dv1.0.0",
         ),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: "v1.0.1",
       });
@@ -400,7 +404,7 @@ describe("Bitbucket", () => {
       const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
       expect(
         bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/src/release/v1.0.0"),
-      ).toEqual({
+      ).toStrictEqual({
         base: null,
         compare: "release/v1.0.0",
       });
@@ -537,7 +541,7 @@ describe("GitLab", () => {
   describe("parseChangesUrl", () => {
     it("should parse a base url as no base and no compare", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
-      expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version")).toEqual({
+      expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version")).toStrictEqual({
         base: null,
         compare: null,
       });
@@ -545,7 +549,9 @@ describe("GitLab", () => {
 
     it("should parse a tree url into a compare with no base", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
-      expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/v1.0.0")).toEqual({
+      expect(
+        gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/v1.0.0"),
+      ).toStrictEqual({
         base: null,
         compare: "v1.0.0",
       });
@@ -553,7 +559,9 @@ describe("GitLab", () => {
 
     it("should parse a tree url of HEAD into no base and no compare", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
-      expect(gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/HEAD")).toEqual({
+      expect(
+        gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/HEAD"),
+      ).toStrictEqual({
         base: null,
         compare: null,
       });
@@ -563,7 +571,7 @@ describe("GitLab", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
       expect(
         gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0..HEAD"),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: null,
       });
@@ -573,7 +581,7 @@ describe("GitLab", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
       expect(
         gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0..v1.0.1"),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: "v1.0.1",
       });
@@ -583,7 +591,7 @@ describe("GitLab", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
       expect(
         gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/compare/v1.0.0...HEAD"),
-      ).toEqual({
+      ).toStrictEqual({
         base: "v1.0.0",
         compare: null,
       });
@@ -593,7 +601,7 @@ describe("GitLab", () => {
       const gitlab = new GitLab("nstringham", "update-changelog-version");
       expect(
         gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/tree/release/v1.0.0"),
-      ).toEqual({
+      ).toStrictEqual({
         base: null,
         compare: "release/v1.0.0",
       });
