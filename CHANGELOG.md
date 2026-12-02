@@ -19,4 +19,4 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 
 - use precise comparisons urls for GitHub and BitBucket
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/dc0dacc1df1a5e7b43b79b68bf33052f34e8417c..HEAD
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v0.0.0..HEAD
