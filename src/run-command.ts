@@ -2,6 +2,7 @@ import { execSync } from "node:child_process";
 
 /**
  * Run a shell command synchronously and return the result
+ * @remarks The command will be run on cmd.exe on Windows and sh on Unix so avoid using % $ and \`
  * @param command The shell command to run
  * @param cwd The working directory to run the command in
  * @returns The result of the command
