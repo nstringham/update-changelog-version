@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { readFile, writeFile } from "node:fs/promises";
-import versionChangelog from "./index.js";
+import updateChangelogVersion from "./index.js";
 import { parseArgs } from "node:util";
 import { resolve } from "node:path";
 import { readPackageFile } from "./package-metadata.js";
@@ -24,6 +24,6 @@ const version = packageMetadata.version;
 
 const changelog = await readFile(fileName, "utf8");
 
-const updatedChangelog = await versionChangelog(changelog, { version: version });
+const updatedChangelog = await updateChangelogVersion(changelog, { version: version });
 
 await writeFile(fileName, updatedChangelog, "utf8");

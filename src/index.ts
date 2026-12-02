@@ -72,7 +72,7 @@ async function updateCompareUri(data: string, versionString: string): Promise<st
  * @param version The version and remote repository type
  * @return the modified changelog markdown
  */
-export default async function versionChangelog(data: string, { version }: { version: string }): Promise<string> {
+export default async function updateChangelogVersion(data: string, { version }: { version: string }): Promise<string> {
   // Add the heading for the new version number
   data = insertHeading(data, version);
 

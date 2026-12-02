@@ -5,7 +5,7 @@ import gitRemote from "./git-remote.js";
 
 vi.mock(import("./git-remote.js"), () => ({ default: vi.fn() }));
 
-import versionChangelog from "./index.js";
+import updateChangelogVersion from "./index.js";
 
 const todayDate = formatDate(new Date());
 
@@ -22,7 +22,7 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly adds a new version", async () => {
-    const data = await versionChangelog(
+    const data = await updateChangelogVersion(
       `
 # Changelog
 
@@ -50,7 +50,7 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly adds a new version when existing unreleased section does not contain a version number", async () => {
-    const data = await versionChangelog(
+    const data = await updateChangelogVersion(
       `
 # Changelog
 
@@ -80,7 +80,7 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly updates old unreleased sections", async () => {
-    const data = await versionChangelog(
+    const data = await updateChangelogVersion(
       `
 # Changelog
 
@@ -121,7 +121,7 @@ describe("Versioning Changelog", function () {
   describe("gitlab", function () {
     it("Correctly adds a new gitlab version", async () => {
       vi.mocked(gitRemote).mockReturnValue("git@gitlab.com:nstringham/update-changelog-version.git");
-      const data = await versionChangelog(
+      const data = await updateChangelogVersion(
         `
 # Changelog
 
@@ -150,7 +150,7 @@ describe("Versioning Changelog", function () {
 
     it("Correctly updates old unreleased sections with gitlab urls", async () => {
       vi.mocked(gitRemote).mockReturnValue("git@gitlab.com:nstringham/update-changelog-version.git");
-      const data = await versionChangelog(
+      const data = await updateChangelogVersion(
         `
 # Changelog
 
@@ -191,7 +191,7 @@ describe("Versioning Changelog", function () {
   describe("bitbucket", function () {
     it("Correctly adds a new bitbucket version", async () => {
       vi.mocked(gitRemote).mockReturnValue("git@bitbucket.org:nstringham/update-changelog-version.git");
-      const data = await versionChangelog(
+      const data = await updateChangelogVersion(
         `
 # Changelog
 
@@ -220,7 +220,7 @@ describe("Versioning Changelog", function () {
 
     it("Correctly updates old unreleased sections with bitbucket urls", async () => {
       vi.mocked(gitRemote).mockReturnValue("git@bitbucket.org:nstringham/update-changelog-version.git");
-      const data = await versionChangelog(
+      const data = await updateChangelogVersion(
         `
 # Changelog
 
@@ -260,7 +260,7 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly handles empty Unreleased section", async () => {
-    const data = await versionChangelog(
+    const data = await updateChangelogVersion(
       `
 # Changelog
 
@@ -286,7 +286,7 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly skips old versions for links", async () => {
-    const data = await versionChangelog(
+    const data = await updateChangelogVersion(
       `
 # Changelog
 
