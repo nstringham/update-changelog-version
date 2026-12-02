@@ -24,23 +24,23 @@ describe("isGitUrl", () => {
 });
 
 describe("gitRemote", () => {
-  it("should get remote.origin.url from the git config", () => {
-    vi.mocked(runCommand).mockReturnValue("https://github.com/user/repo.git");
+  it("should get remote.origin.url from the git config", async () => {
+    vi.mocked(runCommand).mockResolvedValue("https://github.com/user/repo.git");
 
-    expect(gitRemote("cwd")).toBe("https://github.com/user/repo.git");
+    expect(await gitRemote("cwd")).toBe("https://github.com/user/repo.git");
 
     expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("git config --get remote.origin.url", "cwd");
   });
 
-  it("should throw an error if no remote is configured", () => {
-    vi.mocked(runCommand).mockReturnValue("");
+  it("should throw an error if no remote is configured", async () => {
+    vi.mocked(runCommand).mockResolvedValue("");
 
-    expect(() => gitRemote("cwd")).toThrow();
+    await expect(gitRemote("cwd")).rejects.toThrow();
   });
 
-  it("should throw an error if the remote URL is invalid", () => {
-    vi.mocked(runCommand).mockReturnValue("invalid-url");
+  it("should throw an error if the remote URL is invalid", async () => {
+    vi.mocked(runCommand).mockResolvedValue("invalid-url");
 
-    expect(() => gitRemote("cwd")).toThrow();
+    await expect(gitRemote("cwd")).rejects.toThrow();
   });
 });

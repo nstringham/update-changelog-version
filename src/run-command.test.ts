@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { runCommand as runCommandSync } from "./run-command.js";
-
-// Temporary async wrapper so these tests already use the async API.
-const runCommand = async (command: string, cwd: string) => runCommandSync(command, cwd);
+import { runCommand } from "./run-command.js";
 
 /**
  * Run node with an inline script.

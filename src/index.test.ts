@@ -14,7 +14,7 @@ const versionPrefix = "v";
 describe("Versioning Changelog", function () {
   beforeEach(() => {
     vi.mocked(gitRemote).mockClear();
-    vi.mocked(gitRemote).mockReturnValue("git@github.com:nstringham/update-changelog-version.git");
+    vi.mocked(gitRemote).mockResolvedValue("git@github.com:nstringham/update-changelog-version.git");
   });
 
   it.skip("Handles a non-git repo correctly", () => {
@@ -120,7 +120,7 @@ describe("Versioning Changelog", function () {
 
   describe("gitlab", function () {
     it("Correctly adds a new gitlab version", async () => {
-      vi.mocked(gitRemote).mockReturnValue("git@gitlab.com:nstringham/update-changelog-version.git");
+      vi.mocked(gitRemote).mockResolvedValue("git@gitlab.com:nstringham/update-changelog-version.git");
       const data = await updateChangelogVersion(
         `
 # Changelog
@@ -149,7 +149,7 @@ describe("Versioning Changelog", function () {
     });
 
     it("Correctly updates old unreleased sections with gitlab urls", async () => {
-      vi.mocked(gitRemote).mockReturnValue("git@gitlab.com:nstringham/update-changelog-version.git");
+      vi.mocked(gitRemote).mockResolvedValue("git@gitlab.com:nstringham/update-changelog-version.git");
       const data = await updateChangelogVersion(
         `
 # Changelog
@@ -190,7 +190,7 @@ describe("Versioning Changelog", function () {
 
   describe("bitbucket", function () {
     it("Correctly adds a new bitbucket version", async () => {
-      vi.mocked(gitRemote).mockReturnValue("git@bitbucket.org:nstringham/update-changelog-version.git");
+      vi.mocked(gitRemote).mockResolvedValue("git@bitbucket.org:nstringham/update-changelog-version.git");
       const data = await updateChangelogVersion(
         `
 # Changelog
@@ -219,7 +219,7 @@ describe("Versioning Changelog", function () {
     });
 
     it("Correctly updates old unreleased sections with bitbucket urls", async () => {
-      vi.mocked(gitRemote).mockReturnValue("git@bitbucket.org:nstringham/update-changelog-version.git");
+      vi.mocked(gitRemote).mockResolvedValue("git@bitbucket.org:nstringham/update-changelog-version.git");
       const data = await updateChangelogVersion(
         `
 # Changelog
