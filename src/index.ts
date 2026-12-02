@@ -27,7 +27,11 @@ type RepositoryVersionUrls = {
  * @param prefix The version prefix
  * @returns The repository URLs for the unreleased and previous versions
  */
-function getRepositoryVersionUrls(data: string, newVersion: string, prefix: string): RepositoryVersionUrls {
+async function getRepositoryVersionUrls(
+  data: string,
+  newVersion: string,
+  prefix: string,
+): Promise<RepositoryVersionUrls> {
   let repository: Repository | undefined;
   let previousVersion: string | null;
 
@@ -40,7 +44,7 @@ function getRepositoryVersionUrls(data: string, newVersion: string, prefix: stri
     previousVersion = null;
   }
 
-  repository ??= parseRepositoryUrl(gitRemote(process.cwd()));
+  repository ??= parseRepositoryUrl(await gitRemote(process.cwd()));
 
   return {
     unreleased: "[Unreleased]: " + repository.getChangesUrl(prefix + newVersion, null),
@@ -56,8 +60,8 @@ function getRepositoryVersionUrls(data: string, newVersion: string, prefix: stri
  */
 async function updateCompareUri(data: string, versionString: string): Promise<string> {
   const packageManager = await detectPackageManager(process.cwd());
-  const prefix = getVersionPrefix(packageManager, process.cwd());
-  const uris = getRepositoryVersionUrls(data, versionString, prefix);
+  const prefix = await getVersionPrefix(packageManager, process.cwd());
+  const uris = await getRepositoryVersionUrls(data, versionString, prefix);
 
   if (data.match(/\[Unreleased\]:/)) {
     return data.replace(/\[Unreleased\]:.*/, uris.unreleased + "\n" + uris.previous);

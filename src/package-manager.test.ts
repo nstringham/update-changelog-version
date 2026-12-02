@@ -86,35 +86,35 @@ describe("getVersionPrefix", () => {
     vi.mocked(runCommand).mockReset();
   });
 
-  it("passes through the output of npm config get tag-version-prefix", () => {
-    vi.mocked(runCommand).mockReturnValue("version-");
-    expect(getVersionPrefix("npm", "cwd")).toBe("version-");
+  it("passes through the output of npm config get tag-version-prefix", async () => {
+    vi.mocked(runCommand).mockResolvedValue("version-");
+    expect(await getVersionPrefix("npm", "cwd")).toBe("version-");
     expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("npm config get tag-version-prefix", "cwd");
   });
 
-  it("passes through the output of yarn config get version-tag-prefix", () => {
-    vi.mocked(runCommand).mockReturnValue("version-");
-    expect(getVersionPrefix("yarn", "cwd")).toBe("version-");
+  it("passes through the output of yarn config get version-tag-prefix", async () => {
+    vi.mocked(runCommand).mockResolvedValue("version-");
+    expect(await getVersionPrefix("yarn", "cwd")).toBe("version-");
     expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("yarn config get version-tag-prefix", "cwd");
   });
 
-  it("passes through the output of pnpm config get tag-version-prefix", () => {
-    vi.mocked(runCommand).mockReturnValue("version-");
-    expect(getVersionPrefix("pnpm", "cwd")).toBe("version-");
+  it("passes through the output of pnpm config get tag-version-prefix", async () => {
+    vi.mocked(runCommand).mockResolvedValue("version-");
+    expect(await getVersionPrefix("pnpm", "cwd")).toBe("version-");
     expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("pnpm config get tag-version-prefix", "cwd");
   });
 
-  it("returns v if the command output is empty", () => {
-    vi.mocked(runCommand).mockReturnValue("");
-    expect(getVersionPrefix("npm", "cwd")).toBe("v");
-    expect(getVersionPrefix("yarn", "cwd")).toBe("v");
-    expect(getVersionPrefix("pnpm", "cwd")).toBe("v");
+  it("returns v if the command output is empty", async () => {
+    vi.mocked(runCommand).mockResolvedValue("");
+    expect(await getVersionPrefix("npm", "cwd")).toBe("v");
+    expect(await getVersionPrefix("yarn", "cwd")).toBe("v");
+    expect(await getVersionPrefix("pnpm", "cwd")).toBe("v");
   });
 
-  it("returns v if the command output is undefined", () => {
-    vi.mocked(runCommand).mockReturnValue("undefined");
-    expect(getVersionPrefix("npm", "cwd")).toBe("v");
-    expect(getVersionPrefix("yarn", "cwd")).toBe("v");
-    expect(getVersionPrefix("pnpm", "cwd")).toBe("v");
+  it("returns v if the command output is undefined", async () => {
+    vi.mocked(runCommand).mockResolvedValue("undefined");
+    expect(await getVersionPrefix("npm", "cwd")).toBe("v");
+    expect(await getVersionPrefix("yarn", "cwd")).toBe("v");
+    expect(await getVersionPrefix("pnpm", "cwd")).toBe("v");
   });
 });
