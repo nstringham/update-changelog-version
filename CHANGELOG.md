@@ -17,6 +17,6 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 
 ### Changed
 
-- use precise comparisons urls for GitHub and BitBucket
+- use precise comparisons URLs for GitHub and Gitlab
 
 [Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v0.0.0..HEAD
