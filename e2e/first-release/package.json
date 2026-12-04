@@ -1,0 +1,10 @@
+{
+  "name": "first-release",
+  "version": "1.0.0",
+  "scripts": {
+    "version": "update-changelog-version CHANGELOG.md"
+  },
+  "dependencies": {
+    "update-changelog-version": "file:../.."
+  }
+}
