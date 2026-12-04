@@ -12,6 +12,7 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 ### Added
 
 - pnpm support
+- yarn berry support
 - typescript
 - automatic remote repository detection
 

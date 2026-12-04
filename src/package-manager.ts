@@ -57,6 +57,14 @@ const VERSION_PREFIX_COMMANDS = {
 
 /** Gets the version prefix configured for a given package manger */
 export async function getVersionPrefix(packageManager: PackageManager, cwd: string): Promise<string> {
+  if (packageManager === "yarn") {
+    const version = await runCommand("yarn --version", cwd);
+    if (Number(version.split(".")[0]) >= 2) {
+      // Yarn Berry has no version-tag-prefix setting
+      return "v";
+    }
+  }
+
   const output = await runCommand(VERSION_PREFIX_COMMANDS[packageManager], cwd);
   if (output === "" || output === String(undefined)) {
     return "v";
