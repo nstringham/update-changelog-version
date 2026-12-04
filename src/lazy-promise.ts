@@ -8,8 +8,8 @@ export class LazyPromise<T> implements PromiseLike<T> {
 
   // oxlint-disable-next-line unicorn/no-thenable -- this is intentionally thenable
   then<TResult1 = T, TResult2 = never>(
-    resolve?: ((value: T) => TResult1 | PromiseLike<TResult1>) | null,
-    reject?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | null,
+    resolve?: ((value: T) => MaybePromise<TResult1>) | null,
+    reject?: ((reason: unknown) => MaybePromise<TResult2>) | null,
   ): PromiseLike<TResult1 | TResult2> {
     if ("work" in this.#state) {
       this.#state = { promise: this.#state.work() };
@@ -17,3 +17,5 @@ export class LazyPromise<T> implements PromiseLike<T> {
     return this.#state.promise.then(resolve, reject);
   }
 }
+
+export type MaybePromise<T> = PromiseLike<T> | T;
