@@ -34,7 +34,7 @@ describe("Versioning Changelog", function () {
       },
     );
 
-    expect(data).toBe(
+    expect(data.trim()).toBe(
       `
 # Changelog
 
@@ -64,7 +64,7 @@ describe("Versioning Changelog", function () {
       },
     );
 
-    expect(data).toBe(
+    expect(data.trim()).toBe(
       `
 # Changelog
 
@@ -99,7 +99,7 @@ describe("Versioning Changelog", function () {
       },
     );
 
-    expect(data).toBe(
+    expect(data.trim()).toBe(
       `
 # Changelog
 
@@ -133,7 +133,7 @@ describe("Versioning Changelog", function () {
         },
       );
 
-      expect(data).toBe(
+      expect(data.trim()).toBe(
         `
 # Changelog
 
@@ -168,7 +168,7 @@ describe("Versioning Changelog", function () {
         },
       );
 
-      expect(data).toBe(
+      expect(data.trim()).toBe(
         `
 # Changelog
 
@@ -203,7 +203,7 @@ describe("Versioning Changelog", function () {
         },
       );
 
-      expect(data).toBe(
+      expect(data.trim()).toBe(
         `
 # Changelog
 
@@ -239,7 +239,7 @@ describe("Versioning Changelog", function () {
         },
       );
 
-      expect(data).toBe(
+      expect(data.trim()).toBe(
         `
 # Changelog
 
@@ -271,7 +271,7 @@ describe("Versioning Changelog", function () {
       },
     );
 
-    expect(data).toBe(
+    expect(data.trim()).toBe(
       `
 # Changelog
 
@@ -301,7 +301,7 @@ describe("Versioning Changelog", function () {
       },
     );
 
-    expect(data).toBe(
+    expect(data.trim()).toBe(
       `
 # Changelog
 
@@ -316,6 +316,34 @@ describe("Versioning Changelog", function () {
 [Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0..HEAD
 [2.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}2.0.0
       `.trim(),
+    );
+  });
+
+  it("Correctly handles trailing newlines", async () => {
+    const data = await updateChangelogVersion(
+      `
+# Changelog
+
+## [Unreleased][]
+- Foo
+      `.trim() + "\n",
+      {
+        version: "1.0.0",
+      },
+    );
+
+    expect(data.trim() + "\n").toBe(
+      `
+# Changelog
+
+## [Unreleased][]
+
+## [1.0.0][] - ${todayDate}
+- Foo
+
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
+    `.trim() + "\n",
     );
   });
 });

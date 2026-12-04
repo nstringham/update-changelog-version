@@ -67,7 +67,11 @@ async function updateCompareUri(data: string, versionString: string): Promise<st
     return data.replace(/\[Unreleased\]:.*/, uris.unreleased + "\n" + uris.previous);
   }
 
-  return data + "\n\n" + uris.unreleased + "\n" + uris.previous;
+  if (!data.endsWith("\n")) {
+    data += "\n";
+  }
+
+  return data + "\n" + uris.unreleased + "\n" + uris.previous + "\n";
 }
 
 /**
