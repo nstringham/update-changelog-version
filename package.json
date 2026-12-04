@@ -36,6 +36,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
+    "@yarnpkg/cli-dist": "^4.19.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.92.0",
     "oxlint-tsgolint": "^7.0.2009",
