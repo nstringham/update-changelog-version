@@ -8,19 +8,19 @@ import { tmpdir } from "node:os";
 const updateChangelogVersion = join(import.meta.dirname, "..");
 
 describe("end to end", { tags: ["e2e"] }, async () => {
-  const sourceDirectory = join(import.meta.dirname, "../e2e");
+  const fixtureDirectory = join(import.meta.dirname, "../e2e/fixtures");
   let tempDirectory: string;
 
   beforeAll(async () => {
     tempDirectory = await mkdtemp(join(tmpdir(), "update-changelog-version-e2e-"));
-    await cp(sourceDirectory, tempDirectory, { recursive: true });
+    await cp(fixtureDirectory, tempDirectory, { recursive: true });
   });
 
   afterAll(async () => {
     await rm(tempDirectory, { recursive: true, force: true });
   });
 
-  const tests = (await readdir(sourceDirectory, { withFileTypes: true }))
+  const tests = (await readdir(fixtureDirectory, { withFileTypes: true }))
     .filter((dirent) => dirent.isDirectory())
     .map((dirent) => dirent.name);
 
