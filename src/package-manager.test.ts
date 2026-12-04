@@ -92,29 +92,42 @@ describe("getVersionPrefix", () => {
     expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("npm config get tag-version-prefix", "cwd");
   });
 
-  it("passes through the output of yarn config get version-tag-prefix", async () => {
-    vi.mocked(runCommand).mockResolvedValue("version-");
-    expect(await getVersionPrefix("yarn", "cwd")).toBe("version-");
-    expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("yarn config get version-tag-prefix", "cwd");
-  });
-
   it("passes through the output of pnpm config get tag-version-prefix", async () => {
     vi.mocked(runCommand).mockResolvedValue("version-");
     expect(await getVersionPrefix("pnpm", "cwd")).toBe("version-");
     expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("pnpm config get tag-version-prefix", "cwd");
   });
 
+  it("passes through the output of yarn config get version-tag-prefix", async () => {
+    vi.mocked(runCommand).mockResolvedValueOnce("1.25.0");
+    vi.mocked(runCommand).mockResolvedValue("version-");
+    expect(await getVersionPrefix("yarn", "cwd")).toBe("version-");
+    expect(vi.mocked(runCommand)).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(runCommand)).toHaveBeenNthCalledWith(1, "yarn --version", "cwd");
+    expect(vi.mocked(runCommand)).toHaveBeenNthCalledWith(2, "yarn config get version-tag-prefix", "cwd");
+  });
+
+  it("returns v if yarn berry is installed", async () => {
+    vi.mocked(runCommand).mockResolvedValueOnce("4.0.0");
+    expect(await getVersionPrefix("yarn", "cwd")).toBe("v");
+    expect(vi.mocked(runCommand)).toHaveBeenCalledExactlyOnceWith("yarn --version", "cwd");
+  });
+
   it("returns v if the command output is empty", async () => {
     vi.mocked(runCommand).mockResolvedValue("");
     expect(await getVersionPrefix("npm", "cwd")).toBe("v");
-    expect(await getVersionPrefix("yarn", "cwd")).toBe("v");
     expect(await getVersionPrefix("pnpm", "cwd")).toBe("v");
+
+    vi.mocked(runCommand).mockResolvedValueOnce("1.22.22");
+    expect(await getVersionPrefix("yarn", "cwd")).toBe("v");
   });
 
   it("returns v if the command output is undefined", async () => {
     vi.mocked(runCommand).mockResolvedValue("undefined");
     expect(await getVersionPrefix("npm", "cwd")).toBe("v");
-    expect(await getVersionPrefix("yarn", "cwd")).toBe("v");
     expect(await getVersionPrefix("pnpm", "cwd")).toBe("v");
+
+    vi.mocked(runCommand).mockResolvedValueOnce("1.22.22");
+    expect(await getVersionPrefix("yarn", "cwd")).toBe("v");
   });
 });
