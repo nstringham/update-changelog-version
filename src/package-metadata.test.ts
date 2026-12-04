@@ -179,17 +179,4 @@ describe("readPackageFile", () => {
     vi.mocked(readFile).mockResolvedValue('{ "version": "1.0.0" }');
     await expect(readPackageFile("cwd")).resolves.toStrictEqual({ version: "1.0.0" });
   });
-
-  it("should not read package.json a second time in the same directory", async () => {
-    vi.mocked(readFile).mockResolvedValue('{ "version": "1.0.0" }');
-
-    await readPackageFile("cwd1");
-    await readPackageFile("cwd2");
-    await readPackageFile("cwd2");
-    await readPackageFile("cwd1");
-
-    expect(readFile).toHaveBeenCalledTimes(2);
-    expect(readFile).toHaveBeenNthCalledWith(1, "cwd1/package.json", "utf8");
-    expect(readFile).toHaveBeenNthCalledWith(2, "cwd2/package.json", "utf8");
-  });
 });

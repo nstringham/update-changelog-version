@@ -1,96 +1,60 @@
-import { getOriginRemoteUrl } from "./git-remote.js";
-import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
-import { formatDate } from "./format-date.js";
-import { type Repository, parseRepositoryUrl } from "./repository.js";
+import { resolveOptions, type ResolvedOptions, type UpdateChangelogVersionOptions } from "./options.js";
+
+export type { UpdateChangelogVersionOptions } from "./options.js";
+export type { Repository, BrowserUrl, InvalidChangesUrlError } from "./repository.js";
+export type { PackageManager } from "./package-manager.js";
 
 /**
- * Replaces the "Unreleased" heading with a new version heading including the date.
- * @argument data The changelog markdown
- * @argument versionString The new version
+ * Replaces the "Unreleased" heading with a new version heading including the date and adds a new unreleased section.
+ * @argument changelog The changelog markdown
+ * @argument options The options object
  * @returns The updated changelog markdown
  */
-function insertHeading(data: string, versionString: string): string {
-  const lineEnding = data.includes("\r\n") ? "\r\n" : "\n";
-  return data.replace(
+function insertHeading(changelog: string, options: ResolvedOptions): string {
+  return changelog.replace(
     /(## \[Unreleased\].*)/g,
-    "$1" + lineEnding + lineEnding + "## [" + versionString + "][] - " + formatDate(new Date()),
+    `$1${options.lineEnding}${options.lineEnding}## [${options.newVersion}][] - ${options.date}`,
   );
 }
 
-type RepositoryVersionUrls = {
-  unreleased: string;
-  previous: string;
-};
-
 /**
- * Gets the repository URLs for the unreleased and previous versions.
- * @param data The changelog markdown
- * @param newVersion The new version
- * @param prefix The version prefix
- * @returns The repository URLs for the unreleased and previous versions
- */
-async function getRepositoryVersionUrls(
-  data: string,
-  newVersion: string,
-  prefix: string,
-): Promise<RepositoryVersionUrls> {
-  let repository: Repository | undefined;
-  let previousVersion: string | null;
-
-  // Try get previous version and remote from unreleased tag if it exists
-  const match = data.match(/\[Unreleased\]: (?<url>https:\/\/\S+)/);
-  if (match !== null) {
-    repository = parseRepositoryUrl(match.groups!.url);
-    previousVersion = repository.parseChangesUrl(match.groups!.url).base;
-  } else {
-    previousVersion = null;
-  }
-
-  repository ??= parseRepositoryUrl(await getOriginRemoteUrl(process.cwd()));
-
-  return {
-    unreleased: "[Unreleased]: " + repository.getChangesUrl(prefix + newVersion, null),
-    previous: "[" + newVersion + "]: " + repository.getChangesUrl(previousVersion, prefix + newVersion),
-  };
-}
-
-/**
- * Updates the urls of the changelog for the given version and remote repository
- * @param data The changelog markdown
- * @param versionString The new version
+ * Updates the compare URLs of the changelog. Adds a compare url for the new version and updates the Unreleased URL to show changes since the new version.
+ * @param changelog The changelog markdown
+ * @param options The options object
  * @returns The updated changelog markdown
  */
-async function updateCompareUri(data: string, versionString: string): Promise<string> {
-  const packageManager = await detectPackageManager(process.cwd());
-  const prefix = await getVersionPrefix(packageManager, process.cwd());
-  const uris = await getRepositoryVersionUrls(data, versionString, prefix);
+async function updateCompareUrls(changelog: string, options: ResolvedOptions): Promise<string> {
+  const { newVersion, newTag, previousTag, repository, lineEnding } = options;
 
-  const lineEnding = data.includes("\r\n") ? "\r\n" : "\n";
+  const unreleasedUrl = "[Unreleased]: " + repository.getChangesUrl(newTag, null);
+  const previousUrl = "[" + newVersion + "]: " + repository.getChangesUrl(previousTag, newTag);
 
-  if (data.match(/\[Unreleased\]:/)) {
-    return data.replace(/\[Unreleased\]:.*/, uris.unreleased + lineEnding + uris.previous);
+  if (changelog.match(/\[Unreleased\]:/)) {
+    return changelog.replace(/\[Unreleased\]:.*/, unreleasedUrl + lineEnding + previousUrl);
   }
 
-  if (!data.endsWith("\n")) {
-    data += lineEnding;
+  if (!changelog.endsWith("\n")) {
+    changelog += lineEnding;
   }
 
-  return data + lineEnding + uris.unreleased + lineEnding + uris.previous + lineEnding;
+  return changelog + lineEnding + unreleasedUrl + lineEnding + previousUrl + lineEnding;
 }
 
 /**
  * Update the changelog with the new version and remote repository URLs
- * @param data the changelog markdown
- * @param version The version and remote repository type
+ * @param changelog The changelog markdown
+ * @param options The options object
  * @return the modified changelog markdown
  */
-export default async function updateChangelogVersion(data: string, { version }: { version: string }): Promise<string> {
-  // Add the heading for the new version number
-  data = insertHeading(data, version);
+export default async function updateChangelogVersion(
+  changelog: string,
+  options: UpdateChangelogVersionOptions = {},
+): Promise<string> {
+  const resolvedOptions = await resolveOptions(changelog, options);
 
-  // Update the [Unreleased] URI
-  // and add the new version URI
-  data = await updateCompareUri(data, version);
+  changelog = insertHeading(changelog, resolvedOptions);
 
-  return data;
+  changelog = await updateCompareUrls(changelog, resolvedOptions);
+
+  return changelog;
 }

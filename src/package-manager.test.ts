@@ -48,6 +48,11 @@ describe("detectPackageManager", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it("does not read package file when package metadata is provided", async () => {
+    expect(await detectPackageManager("cwd", { version: "1.0.0", packageManager: "yarn" })).toBe("yarn");
+    expect(readPackageFile).not.toHaveBeenCalled();
+  });
+
   it("ignores unknown package managers", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
