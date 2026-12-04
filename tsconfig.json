@@ -2,6 +2,7 @@
   "compilerOptions": {
     "types": ["node"],
     "module": "nodenext",
+    "lib": ["esnext"],
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
 

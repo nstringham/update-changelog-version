@@ -2,10 +2,12 @@ import { beforeEach, describe, it, expect, vi } from "vitest";
 
 import { formatDate } from "./format-date.js";
 import { getOriginRemoteUrl } from "./git-remote.js";
+import { readPackageFile } from "./package-metadata.js";
+import updateChangelogVersion from "./index.js";
 
 vi.mock(import("./git-remote.js"), () => ({ getOriginRemoteUrl: vi.fn() }));
 
-import updateChangelogVersion from "./index.js";
+vi.mock(import("./package-metadata.js"), () => ({ readPackageFile: vi.fn() }));
 
 const todayDate = formatDate(new Date());
 
@@ -15,6 +17,8 @@ describe("Versioning Changelog", function () {
   beforeEach(() => {
     vi.mocked(getOriginRemoteUrl).mockClear();
     vi.mocked(getOriginRemoteUrl).mockResolvedValue("git@github.com:nstringham/update-changelog-version.git");
+    vi.mocked(readPackageFile).mockClear();
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.0.0" });
   });
 
   it.skip("Handles a non-git repo correctly", () => {
@@ -22,6 +26,8 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly adds a new version", async () => {
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.0.0" });
+
     const data = await updateChangelogVersion(
       `
 # Changelog
@@ -29,9 +35,6 @@ describe("Versioning Changelog", function () {
 ## [Unreleased][]
 - Foo
       `.trim(),
-      {
-        version: "1.0.0",
-      },
     );
 
     expect(data).toBe(
@@ -59,9 +62,6 @@ describe("Versioning Changelog", function () {
 
 [Unreleased]: https://github.com/nstringham/update-changelog-version/
       `.trim(),
-      {
-        version: "1.0.0",
-      },
     );
 
     expect(data).toBe(
@@ -80,6 +80,8 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly updates old unreleased sections", async () => {
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
+
     const data = await updateChangelogVersion(
       `
 # Changelog
@@ -94,9 +96,6 @@ describe("Versioning Changelog", function () {
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
 
       `.trim(),
-      {
-        version: "2.0.0",
-      },
     );
 
     expect(data).toBe(
@@ -128,9 +127,6 @@ describe("Versioning Changelog", function () {
 ## [Unreleased][]
 - Foo
         `.trim(),
-        {
-          version: "1.0.0",
-        },
       );
 
       expect(data).toBe(
@@ -149,6 +145,8 @@ describe("Versioning Changelog", function () {
     });
 
     it("Correctly updates old unreleased sections with gitlab urls", async () => {
+      vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
+
       vi.mocked(getOriginRemoteUrl).mockResolvedValue("git@gitlab.com:nstringham/update-changelog-version.git");
       const data = await updateChangelogVersion(
         `
@@ -163,9 +161,6 @@ describe("Versioning Changelog", function () {
 [Unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/tree/${versionPrefix}1.0.0
         `.trim(),
-        {
-          version: "2.0.0",
-        },
       );
 
       expect(data).toBe(
@@ -198,9 +193,6 @@ describe("Versioning Changelog", function () {
 ## [Unreleased][]
 - Foo
         `.trim(),
-        {
-          version: "1.0.0",
-        },
       );
 
       expect(data).toBe(
@@ -219,6 +211,8 @@ describe("Versioning Changelog", function () {
     });
 
     it("Correctly updates old unreleased sections with bitbucket urls", async () => {
+      vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
+
       vi.mocked(getOriginRemoteUrl).mockResolvedValue("git@bitbucket.org:nstringham/update-changelog-version.git");
       const data = await updateChangelogVersion(
         `
@@ -234,9 +228,6 @@ describe("Versioning Changelog", function () {
 [1.0.0]: https://bitbucket.org/nstringham/update-changelog-version/src/${versionPrefix}1.0.0
 
         `.trim(),
-        {
-          version: "2.0.0",
-        },
       );
 
       expect(data).toBe(
@@ -266,9 +257,6 @@ describe("Versioning Changelog", function () {
 
 ## [Unreleased][]
       `.trim(),
-      {
-        version: "1.0.0",
-      },
     );
 
     expect(data).toBe(
@@ -286,6 +274,8 @@ describe("Versioning Changelog", function () {
   });
 
   it("Correctly skips old versions for links", async () => {
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
+
     const data = await updateChangelogVersion(
       `
 # Changelog
@@ -296,9 +286,6 @@ describe("Versioning Changelog", function () {
 ## [1.0.0][] - 2016-10-10
 - Bar
       `.trim(),
-      {
-        version: "2.0.0",
-      },
     );
 
     expect(data).toBe(
