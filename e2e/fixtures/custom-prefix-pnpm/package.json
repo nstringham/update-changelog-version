@@ -1,0 +1,12 @@
+{
+  "name": "pnpm-custom-prefix",
+  "version": "1.0.0",
+  "scripts": {
+    "version": "update-changelog-version CHANGELOG.md"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm"
+    }
+  }
+}
