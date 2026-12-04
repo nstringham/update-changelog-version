@@ -17,7 +17,7 @@ export function isGitUrl(url: string): url is GitUrl {
  * @param cwd The directory to discover git remotes in
  * @returns The URL of the git remote origin
  */
-export default async function gitRemote(cwd: string): Promise<GitUrl> {
+export async function getOriginRemoteUrl(cwd: string): Promise<GitUrl> {
   const remoteUrl = await runCommand("git config --get remote.origin.url", cwd);
 
   if (!remoteUrl) {
