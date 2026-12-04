@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { detectPackageManager } from "./package-manager.js";
-import { runCommand } from "./run-command.js";
+import { detectPackageManager } from "../src/package-manager.js";
+import { runCommand } from "../src/run-command.js";
 import { tmpdir } from "node:os";
 
 const updateChangelogVersion = join(import.meta.dirname, "..");
 
-describe("end to end", { tags: ["e2e"] }, async () => {
-  const fixtureDirectory = join(import.meta.dirname, "../e2e/fixtures");
+describe("end to end", async () => {
+  const fixtureDirectory = join(import.meta.dirname, "fixtures");
   let tempDirectory: string;
 
   beforeAll(async () => {

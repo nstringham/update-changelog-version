@@ -2,8 +2,10 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["src/**/*.test.ts"],
-    tags: [{ name: "e2e", description: "End-to-end tests" }],
+    projects: [
+      { test: { name: "unit", include: ["src/**/*.test.ts"] } },
+      { test: { name: "e2e", include: ["e2e/**/*.test.ts"] } },
+    ],
     coverage: {
       provider: "v8",
       reportOnFailure: true,

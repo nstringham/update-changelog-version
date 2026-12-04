@@ -2,10 +2,9 @@
 coverage/
 e2e/
 src/
-**/*.test.*
 .editorconfig
 oxlint.config.ts
 pnpm-workspace.yaml
-tsconfig.json
+tsconfig*.json
 vitest.config.ts
 update-changelog-version-*.tgz
