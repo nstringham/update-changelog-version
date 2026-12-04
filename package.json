@@ -23,8 +23,9 @@
   "main": "lib/index.js",
   "scripts": {
     "build": "tsc",
-    "test": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "test": "vitest --tags-filter=\"not e2e\"",
+    "test:coverage": "vitest run --tags-filter=\"not e2e\" --coverage",
+    "test:e2e": "vitest run --tags-filter=\"e2e\" --slowTestThreshold=1000",
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",

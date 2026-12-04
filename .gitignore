@@ -9,3 +9,9 @@ node_modules
 
 # Vitest reports and artifacts
 .vitest
+
+# End-to-end test dependencies
+e2e/*/node_modules
+e2e/*/package-lock.json
+e2e/*/yarn.lock
+e2e/*/pnpm-lock.yaml

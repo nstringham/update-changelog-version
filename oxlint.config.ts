@@ -14,5 +14,6 @@ export default defineConfig({
     "no-var": "warn",
     "unicorn/prefer-node-protocol": "warn",
     "unicorn/text-encoding-identifier-case": "warn",
+    "typescript/switch-exhaustiveness-check": "warn",
   },
 });
