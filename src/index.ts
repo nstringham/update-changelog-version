@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import gitRemote from "./git-remote.js";
+import { getOriginRemoteUrl } from "./git-remote.js";
 import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { formatDate } from "./format-date.js";
 import { type Repository, parseRepositoryUrl } from "./repository.js";
@@ -44,7 +44,7 @@ async function getRepositoryVersionUrls(
     previousVersion = null;
   }
 
-  repository ??= parseRepositoryUrl(await gitRemote(process.cwd()));
+  repository ??= parseRepositoryUrl(await getOriginRemoteUrl(process.cwd()));
 
   return {
     unreleased: "[Unreleased]: " + repository.getChangesUrl(prefix + newVersion, null),
