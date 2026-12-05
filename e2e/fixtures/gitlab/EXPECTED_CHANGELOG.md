@@ -2,7 +2,7 @@
 
 ## [Unreleased][]
 
-## [2.0.0][] - 2026-12-04
+## [2.0.0][] - {today}
 
 - These aren’t the droids you’re looking for
 

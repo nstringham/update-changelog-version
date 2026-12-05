@@ -28,6 +28,7 @@ describe("end to end", async () => {
     await runCommand(`git remote add origin https://github.com/e2e/${test}.git`, cwd);
 
     const expected = await readFile(join(cwd, "EXPECTED_CHANGELOG.md"), "utf8");
+    const expectedToday = expected.replaceAll("{today}", Temporal.Now.plainDateISO().toString());
 
     switch (await detectPackageManager(cwd)) {
       case "npm":
@@ -46,6 +47,6 @@ describe("end to end", async () => {
 
     const actual = await readFile(join(cwd, "CHANGELOG.md"), "utf8");
 
-    expect(actual).toBe(expected);
+    expect(actual).toBe(expectedToday);
   });
 });
