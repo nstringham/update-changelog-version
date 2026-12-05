@@ -32,8 +32,7 @@ describe("end to end", async () => {
 
     const expected = await readFile(join(cwd, "EXPECTED_CHANGELOG.md"), "utf8");
 
-    const packageManager = await detectPackageManager(cwd);
-    switch (packageManager) {
+    switch (await detectPackageManager(cwd)) {
       case "npm":
         await runCommand(`npm install --save-dev "${updateChangelogVersion}"`, cwd);
         await runCommand("npm run version", cwd);
