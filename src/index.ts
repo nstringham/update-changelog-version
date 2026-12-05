@@ -12,7 +12,11 @@ import { type Repository, parseRepositoryUrl } from "./repository.js";
  * @returns The updated changelog markdown
  */
 function insertHeading(data: string, versionString: string): string {
-  return data.replace(/(## \[Unreleased\].*)/g, "$1\n\n## [" + versionString + "][] - " + formatDate(new Date()));
+  const lineEnding = data.includes("\r\n") ? "\r\n" : "\n";
+  return data.replace(
+    /(## \[Unreleased\].*)/g,
+    "$1" + lineEnding + lineEnding + "## [" + versionString + "][] - " + formatDate(new Date()),
+  );
 }
 
 type RepositoryVersionUrls = {
@@ -63,15 +67,17 @@ async function updateCompareUri(data: string, versionString: string): Promise<st
   const prefix = await getVersionPrefix(packageManager, process.cwd());
   const uris = await getRepositoryVersionUrls(data, versionString, prefix);
 
+  const lineEnding = data.includes("\r\n") ? "\r\n" : "\n";
+
   if (data.match(/\[Unreleased\]:/)) {
-    return data.replace(/\[Unreleased\]:.*/, uris.unreleased + "\n" + uris.previous);
+    return data.replace(/\[Unreleased\]:.*/, uris.unreleased + lineEnding + uris.previous);
   }
 
   if (!data.endsWith("\n")) {
-    data += "\n";
+    data += lineEnding;
   }
 
-  return data + "\n" + uris.unreleased + "\n" + uris.previous + "\n";
+  return data + lineEnding + uris.unreleased + lineEnding + uris.previous + lineEnding;
 }
 
 /**
