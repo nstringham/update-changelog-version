@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
-import { join, posix } from "node:path";
+import { join } from "node:path";
 import { detectPackageManager } from "../src/package-manager.js";
 import { runCommand } from "../src/run-command.js";
 import { tmpdir } from "node:os";
 
-const updateChangelogVersion = "update-changelog-version@file:" + posix.join(import.meta.dirname, "..");
+const updateChangelogVersion = "update-changelog-version@file:" + join(import.meta.dirname, "..").replaceAll("\\", "/");
 
 describe("end to end", async () => {
   const fixtureDirectory = join(import.meta.dirname, "fixtures");
