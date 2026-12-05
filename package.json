@@ -31,7 +31,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "preversion": "pnpm run build",
-    "version": "./lib/cli.js CHANGELOG.md && git add CHANGELOG.md",
+    "version": "node ./lib/cli.js CHANGELOG.md && git add CHANGELOG.md",
     "prepack": "pnpm run build"
   },
   "devDependencies": {
