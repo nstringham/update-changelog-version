@@ -2,7 +2,7 @@
 
 ## [Unreleased][]
 
-## [1.0.0][] - 2026-12-04
+## [1.0.0][] - {today}
 
 - Reticulated the splines
 
