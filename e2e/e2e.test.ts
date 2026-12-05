@@ -20,10 +20,7 @@ describe("end to end", async () => {
     await rm(tempDirectory, { recursive: true, force: true });
   });
 
-  const tests = (await readdir(fixtureDirectory, { withFileTypes: true }))
-    .filter((dirent) => dirent.isDirectory())
-    .map((dirent) => dirent.name);
-
+  const tests = await readdir(fixtureDirectory);
   it.each(tests)("%s", async (test) => {
     const cwd = join(tempDirectory, test);
 
