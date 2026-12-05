@@ -87,5 +87,4 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm ci
-      - run: pnpm run build
       - run: pnpm run test:e2e
