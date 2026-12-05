@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 import gitRemote from "./git-remote.js";
 import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { formatDate } from "./format-date.js";
