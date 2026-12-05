@@ -15,6 +15,7 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 - yarn berry support
 - typescript
 - automatic remote repository detection
+- CRLF support
 
 ### Changed
 

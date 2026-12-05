@@ -346,4 +346,36 @@ describe("Versioning Changelog", function () {
     `.trim() + "\n",
     );
   });
+
+  it("Correctly handles CRLF line endings with trailing newline", async () => {
+    const data = await updateChangelogVersion(
+      `
+# Changelog
+
+## [Unreleased][]
+- Foo
+      `
+        .trim()
+        .replaceAll("\n", "\r\n") + "\r\n",
+      {
+        version: "1.0.0",
+      },
+    );
+
+    expect(data).toBe(
+      `
+# Changelog
+
+## [Unreleased][]
+
+## [1.0.0][] - ${todayDate}
+- Foo
+
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
+      `
+        .trim()
+        .replaceAll("\n", "\r\n") + "\r\n",
+    );
+  });
 });
