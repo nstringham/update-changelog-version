@@ -332,7 +332,7 @@ describe("Versioning Changelog", function () {
       },
     );
 
-    expect(data.trim() + "\n").toBe(
+    expect(data).toBe(
       `
 # Changelog
 
