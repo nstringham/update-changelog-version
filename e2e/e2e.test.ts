@@ -25,30 +25,30 @@ describe("end to end", async () => {
     .map((dirent) => dirent.name);
 
   it.each(tests)("%s", async (test) => {
-    const testDirectory = join(tempDirectory, test);
+    const cwd = join(tempDirectory, test);
 
-    await runCommand("git init", testDirectory);
-    await runCommand(`git remote add origin https://github.com/e2e/${test}.git`, testDirectory);
+    await runCommand("git init", cwd);
+    await runCommand(`git remote add origin https://github.com/e2e/${test}.git`, cwd);
 
-    const expected = await readFile(join(testDirectory, "EXPECTED_CHANGELOG.md"), "utf8");
+    const expected = await readFile(join(cwd, "EXPECTED_CHANGELOG.md"), "utf8");
 
-    const packageManager = await detectPackageManager(testDirectory);
+    const packageManager = await detectPackageManager(cwd);
     switch (packageManager) {
       case "npm":
-        await runCommand(`npm install --save-dev "${updateChangelogVersion}"`, testDirectory);
-        await runCommand("npm run version", testDirectory);
+        await runCommand(`npm install --save-dev "${updateChangelogVersion}"`, cwd);
+        await runCommand("npm run version", cwd);
         break;
       case "yarn":
-        await runCommand(`yarn add --dev "${updateChangelogVersion}"`, testDirectory);
-        await runCommand("yarn run version", testDirectory);
+        await runCommand(`yarn add --dev "${updateChangelogVersion}"`, cwd);
+        await runCommand("yarn run version", cwd);
         break;
       case "pnpm":
-        await runCommand(`pnpm add --save-dev "${updateChangelogVersion}"`, testDirectory);
-        await runCommand("pnpm run version", testDirectory);
+        await runCommand(`pnpm add --save-dev "${updateChangelogVersion}"`, cwd);
+        await runCommand("pnpm run version", cwd);
         break;
     }
 
-    const actual = await readFile(join(testDirectory, "CHANGELOG.md"), "utf8");
+    const actual = await readFile(join(cwd, "CHANGELOG.md"), "utf8");
 
     expect(actual).toBe(expected);
   });
