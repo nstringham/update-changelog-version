@@ -5,15 +5,19 @@ import { detectPackageManager } from "../src/package-manager.js";
 import { runCommand } from "../src/run-command.js";
 import { tmpdir } from "node:os";
 
-const updateChangelogVersion = "update-changelog-version@file:" + join(import.meta.dirname, "..").replaceAll("\\", "/");
+const projectRoot = join(import.meta.dirname, "..");
 
 describe("end to end", async () => {
   const fixtureDirectory = join(import.meta.dirname, "fixtures");
   let tempDirectory: string;
+  let packagedTarball: string;
 
   beforeAll(async () => {
     tempDirectory = await mkdtemp(join(tmpdir(), "update-changelog-version-e2e-"));
     await cp(fixtureDirectory, tempDirectory, { recursive: true });
+
+    packagedTarball = join(tempDirectory, "update-changelog-version.tgz").replaceAll("\\", "/");
+    await runCommand(`pnpm pack --out "${packagedTarball}"`, projectRoot);
   });
 
   afterAll(async () => {
@@ -32,15 +36,15 @@ describe("end to end", async () => {
 
     switch (await detectPackageManager(cwd)) {
       case "npm":
-        await runCommand(`npm install --save-dev "${updateChangelogVersion}"`, cwd);
+        await runCommand(`npm install --save-dev "${packagedTarball}"`, cwd);
         await runCommand("npm run version", cwd);
         break;
       case "yarn":
-        await runCommand(`yarn add --dev "${updateChangelogVersion}"`, cwd);
+        await runCommand(`yarn add --dev "update-changelog-version@file:${packagedTarball}"`, cwd);
         await runCommand("yarn run version", cwd);
         break;
       case "pnpm":
-        await runCommand(`pnpm add --save-dev "${updateChangelogVersion}"`, cwd);
+        await runCommand(`pnpm add --save-dev "${packagedTarball}"`, cwd);
         await runCommand("pnpm run version", cwd);
         break;
     }
