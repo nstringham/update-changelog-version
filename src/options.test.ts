@@ -59,7 +59,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("", {
       newVersion: "2.0.0",
       versionPrefix: "release-",
-      repositoryUrl: "https://github.com/other/repo",
+      repository: "https://github.com/other/repo",
     });
 
     expect(options).toStrictEqual({
@@ -98,43 +98,12 @@ describe("resolveOptions", () => {
     expect(getVersionPrefix).not.toHaveBeenCalled();
   });
 
-  it("rejects a repository object and URL that do not match", async () => {
-    await expect(
-      resolveOptions("", {
-        newVersion: "1.2.3",
-        newTag: "v1.2.3",
-        repository: new GitHub("example", "project"),
-        repositoryUrl: "https://github.com/other/repo",
-      }),
-    ).rejects.toThrow("repository and repositoryUrl must match if they are both specified");
-    expect(readPackageFile).not.toHaveBeenCalled();
-    expect(getOriginRemoteUrl).not.toHaveBeenCalled();
-    expect(detectPackageManager).not.toHaveBeenCalled();
-    expect(getVersionPrefix).not.toHaveBeenCalled();
-  });
-
-  it("accepts a repository object and matching URL", async () => {
-    const repository = new GitHub("example", "project");
-    const options = await resolveOptions("", {
-      newVersion: "1.2.3",
-      newTag: "v1.2.3",
-      repository,
-      repositoryUrl: "https://github.com/example/project",
-    });
-
-    expect(options.repository).toBe(repository);
-    expect(readPackageFile).not.toHaveBeenCalled();
-    expect(getOriginRemoteUrl).not.toHaveBeenCalled();
-    expect(detectPackageManager).not.toHaveBeenCalled();
-    expect(getVersionPrefix).not.toHaveBeenCalled();
-  });
-
   it("does not fall back to a changelog URL when a repository URL is provided", async () => {
     await expect(
       resolveOptions("[Unreleased]: https://github.com/example/project/compare/v1.0.0..HEAD", {
         newVersion: "1.2.3",
         newTag: "v1.2.3",
-        repositoryUrl: "https://github.com/other/repo",
+        repository: "https://github.com/other/repo",
       }),
     ).rejects.toThrow("is not the same repository as https://github.com/other/repo");
     expect(readPackageFile).not.toHaveBeenCalled();
@@ -261,7 +230,7 @@ describe("resolveOptions", () => {
         newVersion: "1.2.3",
         versionPrefix: "v",
         newTag: "release-1.2.3",
-        repositoryUrl: "https://github.com/example/project",
+        repository: "https://github.com/example/project",
       }),
     ).rejects.toThrow("newTag must match versionPrefix + newVersion if newTag and versionPrefix are both specified");
     expect(readPackageFile).not.toHaveBeenCalled();
@@ -275,7 +244,7 @@ describe("resolveOptions", () => {
       newVersion: "1.2.3",
       versionPrefix: "v",
       newTag: "v1.2.3",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
     });
 
     expect(options.newTag).toBe("v1.2.3");
@@ -289,7 +258,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("", {
       newVersion: "1.2.3",
       newTag: "custom-tag",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
     });
 
     expect(options.newTag).toBe("custom-tag");
@@ -303,7 +272,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("", {
       newVersion: "1.2.3",
       packageManager: "yarn",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
     });
 
     expect(options.newTag).toBe("v1.2.3");
@@ -317,7 +286,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("# Changelog\r\n\r\n## Unreleased", {
       newVersion: "1.2.3",
       newTag: "v1.2.3",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
     });
 
     expect(options.lineEnding).toBe("\r\n");
@@ -331,7 +300,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("# Changelog\r\n", {
       newVersion: "1.2.3",
       newTag: "v1.2.3",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
       lineEnding: "\n",
     });
 
@@ -346,7 +315,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("", {
       newVersion: "1.2.3",
       newTag: "v1.2.3",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
       date: "2026-05-06",
     });
 
@@ -361,7 +330,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("", {
       newVersion: "1.2.3",
       newTag: "v1.2.3",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
       date: new Date(2026, 4, 6, 12),
     });
 
@@ -376,7 +345,7 @@ describe("resolveOptions", () => {
     const options = await resolveOptions("", {
       newVersion: "1.2.3",
       newTag: "v1.2.3",
-      repositoryUrl: "https://github.com/example/project",
+      repository: "https://github.com/example/project",
       date: Temporal.PlainDate.from("2026-05-06"),
     });
 

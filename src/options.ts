@@ -25,11 +25,8 @@ export type UpdateChangelogVersionOptions = {
   /** The package manager to use for detecting the version prefix */
   packageManager?: PackageManager;
 
-  /** The URL of the repository to use for generating changelog comparison links */
-  repositoryUrl?: string;
-
-  /** A {@link Repository} object to use for generating changelog comparison links */
-  repository?: Repository;
+  /** A {@link Repository} object or repository URL to use for generating changelog comparison links */
+  repository?: string | Repository;
 
   /** The current date to use for the new version heading */
   date?: Date | Temporal.PlainDate | string;
@@ -91,18 +88,11 @@ async function getRepository(
   options: UpdateChangelogVersionOptions & { packageDirectory: string },
   packageMetadata: MaybePromise<PackageMetadata>,
 ): Promise<Repository> {
-  if (
-    options.repository !== undefined &&
-    options.repositoryUrl !== undefined &&
-    options.repositoryUrl !== options.repository.getRepositoryUrl()
-  ) {
-    throw new Error("repository and repositoryUrl must match if they are both specified");
-  }
-  if (options.repository !== undefined) {
+  if (typeof options.repository === "object" && options.repository !== null) {
     return options.repository;
   }
-  if (options.repositoryUrl !== undefined) {
-    return parseRepositoryUrl(options.repositoryUrl);
+  if (typeof options.repository === "string") {
+    return parseRepositoryUrl(options.repository);
   }
   if (previouslyUnreleasedUrl !== undefined) {
     return parseRepositoryUrl(previouslyUnreleasedUrl);
