@@ -114,6 +114,11 @@ describe("GitHub", () => {
       const url = "https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD";
       expect(GitHub.fromUrl(url).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
     });
+
+    it("should parse ignore url fragments", () => {
+      const url = "https://github.com/nstringham/update-changelog-version#readme";
+      expect(GitHub.fromUrl(url).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
+    });
   });
 
   describe("getChangesUrl", () => {
@@ -322,6 +327,13 @@ describe("Bitbucket", () => {
         "https://bitbucket.org/nstringham/update-changelog-version",
       );
     });
+
+    it("should parse ignore url fragments", () => {
+      const url = "https://bitbucket.org/nstringham/update-changelog-version#readme";
+      expect(Bitbucket.fromUrl(url).getRepositoryUrl()).toBe(
+        "https://bitbucket.org/nstringham/update-changelog-version",
+      );
+    });
   });
 
   describe("getChangesUrl", () => {
@@ -512,6 +524,11 @@ describe("GitLab", () => {
       expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe(
         "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
       );
+    });
+
+    it("should parse ignore url fragments", () => {
+      const url = "https://gitlab.com/gitlab-org/gitlab-vscode-extension/#troubleshooting";
+      expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
     });
   });
 
