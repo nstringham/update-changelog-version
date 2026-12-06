@@ -21,6 +21,7 @@
   "bin": "lib/cli.js",
   "type": "module",
   "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
     "test": "vitest --project unit",
