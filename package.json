@@ -18,7 +18,7 @@
     "type": "git",
     "url": "git+https://github.com/nstringham/update-changelog-version.git"
   },
-  "bin": "lib/cli.js",
+  "bin": "lib/bin.js",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -32,7 +32,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "preversion": "pnpm run build",
-    "version": "node ./lib/cli.js CHANGELOG.md && git add CHANGELOG.md",
+    "version": "node ./lib/bin.js CHANGELOG.md && git add CHANGELOG.md",
     "prepack": "pnpm run build"
   },
   "devDependencies": {
