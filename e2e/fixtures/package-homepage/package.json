@@ -1,0 +1,8 @@
+{
+  "name": "package-homepage",
+  "version": "1.0.0",
+  "homepage": "https://github.com/e2e/other-package#readme",
+  "scripts": {
+    "version": "update-changelog-version CHANGELOG.md"
+  }
+}
