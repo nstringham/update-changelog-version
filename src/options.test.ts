@@ -145,6 +145,27 @@ describe("resolveOptions", () => {
     expect(getVersionPrefix).not.toHaveBeenCalled();
   });
 
+  it("throws an error when package.json contains a repository shorthand", async () => {
+    const expectedErrorMessage = "Repository shorthands are not supported please run 'npm pkg fix' to normalize it";
+
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "user/repo" });
+    await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
+
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "github:user/repo" });
+    await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
+
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "bitbucket:user/repo" });
+    await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
+
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "gitlab:user/repo" });
+    await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
+
+    expect(readPackageFile).toHaveBeenCalledTimes(4);
+    expect(detectPackageManager).toHaveBeenCalledTimes(4);
+    expect(getVersionPrefix).toHaveBeenCalledTimes(4);
+    expect(getOriginRemoteUrl).not.toHaveBeenCalled();
+  });
+
   it("uses a valid package homepage when no repository is specified", async () => {
     vi.mocked(readPackageFile).mockResolvedValue({
       version: "1.2.3",
