@@ -73,17 +73,7 @@ export function parsePackageMetadata(packageJson: unknown): PackageMetadata {
   return packageMetadata;
 }
 
-const packageMetadataCache = new Map<string, Readonly<PackageMetadata>>();
-
-export async function readPackageFile(cwd: string): Promise<Readonly<PackageMetadata>> {
-  if (packageMetadataCache.has(cwd)) {
-    return packageMetadataCache.get(cwd)!;
-  }
-
+export async function readPackageFile(cwd: string): Promise<PackageMetadata> {
   const packageJson = await readFile(join(cwd, "package.json"), "utf8");
-
-  const metadata = parsePackageMetadata(JSON.parse(packageJson));
-
-  packageMetadataCache.set(cwd, metadata);
-  return metadata;
+  return parsePackageMetadata(JSON.parse(packageJson));
 }

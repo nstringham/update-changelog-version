@@ -1,11 +1,11 @@
 import { access } from "node:fs/promises";
 import { join } from "node:path";
 import { runCommand } from "./run-command.js";
-import { readPackageFile } from "./package-metadata.js";
+import { readPackageFile, type PackageMetadata } from "./package-metadata.js";
 
 const PACKAGE_MANAGERS = ["npm", "yarn", "pnpm"] as const;
 
-type PackageManager = (typeof PACKAGE_MANAGERS)[number];
+export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
 
 /** Checks if the given string is a valid package manager */
 export function isPackageManager(packageManager: string): packageManager is PackageManager {
@@ -30,8 +30,8 @@ async function exists(path: string): Promise<boolean> {
  * Detects which package manager is being used
  * @param cwd - The directory to check for the package manager
  */
-export async function detectPackageManager(cwd: string): Promise<PackageManager> {
-  const { packageManager } = await readPackageFile(cwd);
+export async function detectPackageManager(cwd: string, packageMetadata?: PackageMetadata): Promise<PackageManager> {
+  const { packageManager } = packageMetadata ?? (await readPackageFile(cwd));
   if (packageManager !== undefined) {
     if (isPackageManager(packageManager)) {
       return packageManager;
