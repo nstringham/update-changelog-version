@@ -27,6 +27,29 @@ export class InvalidChangesUrlError extends Error {}
 
 export class InvalidRepositoryUrlError extends Error {}
 
+function normalizeRepositoryUrl(url: string): string {
+  try {
+    const urlObject = new URL(url);
+    urlObject.hash = "";
+    urlObject.search = "";
+    url = urlObject.href;
+  } catch {
+    if (url.includes("#")) {
+      url = url.slice(0, url.lastIndexOf("#"));
+    }
+  }
+
+  if (url.endsWith("/")) {
+    url = url.slice(0, -1);
+  }
+
+  if (url.endsWith(".git")) {
+    url = url.slice(0, -4);
+  }
+
+  return url;
+}
+
 export class GitHub implements Repository {
   readonly owner: string;
   readonly repo: string;
@@ -37,7 +60,7 @@ export class GitHub implements Repository {
   }
 
   static fromUrl(url: string): GitHub {
-    const normalizedUrl = url.replace(/(?:\.git\/?)?(?:#.*)?$/, "");
+    const normalizedUrl = normalizeRepositoryUrl(url);
     const match = normalizedUrl.match(/github\.com(?::[0-9]+)?(?:\/|:\/?)(?<owner>[^/]+)\/(?<repo>[^/]+)/);
     if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url}`);
@@ -93,7 +116,7 @@ export class Bitbucket implements Repository {
   }
 
   static fromUrl(url: string): Bitbucket {
-    const normalizedUrl = url.replace(/(?:\.git\/?)?(?:#.*)?$/, "");
+    const normalizedUrl = normalizeRepositoryUrl(url);
     const match = normalizedUrl.match(/bitbucket\.org(?::[0-9]+)?(?:\/|:\/?)(?<workspace>[^/]+)\/(?<repo>[^/]+)/);
     if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url}`);
@@ -149,7 +172,7 @@ export class GitLab implements Repository {
   }
 
   static fromUrl(url: string): GitLab {
-    const normalizedUrl = url.replace(/(?:\.git\/?)?(?:#.*)?$/, "");
+    const normalizedUrl = normalizeRepositoryUrl(url);
     const match = normalizedUrl.match(
       /gitlab\.com(?::[0-9]+)?(?:\/|:\/?)(?<namespace>[^/-][^/]*(?:\/[^/-][^/]*)*)\/(?<project>[^/-][^/]*)/,
     );
