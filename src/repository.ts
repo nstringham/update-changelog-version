@@ -34,8 +34,9 @@ function normalizeRepositoryUrl(url: string): string {
     urlObject.search = "";
     url = urlObject.href;
   } catch {
-    if (url.includes("#")) {
-      url = url.slice(0, url.lastIndexOf("#"));
+    const fragmentStart = url.indexOf("#");
+    if (fragmentStart !== -1) {
+      url = url.slice(0, fragmentStart);
     }
   }
 
