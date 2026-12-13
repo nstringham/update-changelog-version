@@ -1,7 +1,7 @@
 import { resolveOptions, type ResolvedOptions, type UpdateChangelogVersionOptions } from "./options.js";
 
 export type { UpdateChangelogVersionOptions } from "./options.js";
-export type { Repository, BrowserUrl, InvalidChangesUrlError } from "./repository.js";
+export { type Repository, type BrowserUrl, InvalidChangesUrlError } from "./repository.js";
 export type { PackageManager } from "./package-manager.js";
 
 /**
