@@ -11,9 +11,11 @@ export type { PackageManager } from "./package-manager.js";
  * @returns The updated changelog markdown
  */
 function insertHeading(changelog: string, options: ResolvedOptions): string {
+  const { lineEnding, newVersion, date } = options;
+
   return changelog.replace(
     /(## \[Unreleased\].*)/g,
-    `$1${options.lineEnding}${options.lineEnding}## [${options.newVersion}][] - ${options.date}`,
+    () => `## [Unreleased][]${lineEnding}${lineEnding}## [${newVersion}][] - ${date}`,
   );
 }
 
@@ -30,7 +32,7 @@ async function updateCompareUrls(changelog: string, options: ResolvedOptions): P
   const previousUrl = "[" + newVersion + "]: " + repository.getChangesUrl(previousTag, newTag);
 
   if (changelog.match(/\[Unreleased\]:/)) {
-    return changelog.replace(/\[Unreleased\]:.*/, unreleasedUrl + lineEnding + previousUrl);
+    return changelog.replace(/\[Unreleased\]:.*/, () => unreleasedUrl + lineEnding + previousUrl);
   }
 
   if (!changelog.endsWith("\n")) {
