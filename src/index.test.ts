@@ -363,4 +363,43 @@ describe("Versioning Changelog", function () {
         .replaceAll("\n", "\r\n") + "\r\n",
     );
   });
+
+  it("Correctly handles tag names with dollar signs in them", async () => {
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
+
+    const data = await updateChangelogVersion(
+      `
+# Changelog
+
+## [Unreleased][]
+- Foo
+
+## [1.0.0][] - 2016-10-10
+- Bar
+
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/$&1.0.0
+
+      `.trim(),
+      { versionPrefix: "$&" },
+    );
+
+    expect(data.trim()).toBe(
+      `
+# Changelog
+
+## [Unreleased][]
+
+## [2.0.0][] - ${todayDate}
+- Foo
+
+## [1.0.0][] - 2016-10-10
+- Bar
+
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&2.0.0..HEAD
+[2.0.0]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..$&2.0.0
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/$&1.0.0
+      `.trim(),
+    );
+  });
 });
