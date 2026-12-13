@@ -119,6 +119,11 @@ describe("GitHub", () => {
       const url = "https://github.com/nstringham/update-changelog-version#readme";
       expect(GitHub.fromUrl(url).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
     });
+
+    it("should refuse to parse extremely long urls", () => {
+      const url = "https://github.com/" + "a".repeat(1000);
+      expect(() => GitHub.fromUrl(url)).toThrow("Repository URL must not be longer than 1000 characters");
+    });
   });
 
   describe("getChangesUrl", () => {
@@ -223,6 +228,12 @@ describe("GitHub", () => {
       expect(() => github.parseChangesUrl("https://github.com/nstringham/update-changelog-version/releases")).toThrow(
         "Invalid changes url:",
       );
+    });
+
+    it("should refuse to parse extremely long urls", () => {
+      const github = new GitHub("nstringham", "update-changelog-version");
+      const url = "https://github.com/nstringham/update-changelog-version/" + "a".repeat(1000);
+      expect(() => github.parseChangesUrl(url)).toThrow("Changes URL must not be longer than 1000 characters");
     });
   });
 });
@@ -334,6 +345,11 @@ describe("Bitbucket", () => {
         "https://bitbucket.org/nstringham/update-changelog-version",
       );
     });
+
+    it("should refuse to parse extremely long urls", () => {
+      const url = "https://bitbucket.org/" + "a".repeat(1000);
+      expect(() => Bitbucket.fromUrl(url)).toThrow("Repository URL must not be longer than 1000 characters");
+    });
   });
 
   describe("getChangesUrl", () => {
@@ -435,6 +451,12 @@ describe("Bitbucket", () => {
         bitbucket.parseChangesUrl("https://bitbucket.org/nstringham/update-changelog-version/pipelines"),
       ).toThrow("Invalid changes url:");
     });
+
+    it("should refuse to parse extremely long urls", () => {
+      const bitbucket = new Bitbucket("nstringham", "update-changelog-version");
+      const url = "https://bitbucket.org/nstringham/update-changelog-version/" + "a".repeat(1000);
+      expect(() => bitbucket.parseChangesUrl(url)).toThrow("Changes URL must not be longer than 1000 characters");
+    });
   });
 });
 
@@ -529,6 +551,11 @@ describe("GitLab", () => {
     it("should parse ignore url fragments", () => {
       const url = "https://gitlab.com/gitlab-org/gitlab-vscode-extension/#troubleshooting";
       expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+    });
+
+    it("should refuse to parse extremely long urls", () => {
+      const url = "https://gitlab.com/" + "a".repeat(1000);
+      expect(() => GitLab.fromUrl(url)).toThrow("Repository URL must not be longer than 1000 characters");
     });
   });
 
@@ -636,6 +663,12 @@ describe("GitLab", () => {
       expect(() => gitlab.parseChangesUrl("https://gitlab.com/nstringham/update-changelog-version/-/issues")).toThrow(
         "Invalid changes url:",
       );
+    });
+
+    it("should refuse to parse extremely long urls", () => {
+      const gitlab = new GitLab("nstringham", "update-changelog-version");
+      const url = "https://gitlab.com/nstringham/update-changelog-version/" + "a".repeat(1000);
+      expect(() => gitlab.parseChangesUrl(url)).toThrow("Changes URL must not be longer than 1000 characters");
     });
   });
 });

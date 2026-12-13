@@ -47,6 +47,10 @@ function normalizeRepositoryUrl(url: string): string {
     url = url.slice(0, -4);
   }
 
+  if (url.length > 1000) {
+    throw new InvalidRepositoryUrlError(`Repository URL must not be longer than 1000 characters`);
+  }
+
   return url;
 }
 
@@ -89,6 +93,10 @@ export class GitHub implements Repository {
     }
 
     const subRepositoryLocation = url.slice(baseUrl.length);
+
+    if (subRepositoryLocation.length > 1000) {
+      throw new InvalidChangesUrlError(`Changes URL must not be longer than 1000 characters`);
+    }
 
     const match =
       subRepositoryLocation.match(/^\/?$/) ??
@@ -145,6 +153,10 @@ export class Bitbucket implements Repository {
     }
 
     const subRepositoryLocation = url.slice(baseUrl.length);
+
+    if (subRepositoryLocation.length > 1000) {
+      throw new InvalidChangesUrlError(`Changes URL must not be longer than 1000 characters`);
+    }
 
     const match =
       subRepositoryLocation.match(/^\/?$/) ??
@@ -203,6 +215,10 @@ export class GitLab implements Repository {
     }
 
     const subRepositoryLocation = url.slice(baseUrl.length);
+
+    if (subRepositoryLocation.length > 1000) {
+      throw new InvalidChangesUrlError(`Changes URL must not be longer than 1000 characters`);
+    }
 
     const match =
       subRepositoryLocation.match(/^\/?$/) ??
