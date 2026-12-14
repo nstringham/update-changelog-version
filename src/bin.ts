@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import updateChangelogVersion from "./index.js";
 import { getHelpText, parseCliArguments } from "./cli.js";
-import { resolve } from "node:path";
 
 const options = parseCliArguments(process.argv.slice(2));
 
