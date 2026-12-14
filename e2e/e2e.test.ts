@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { detectPackageManager } from "../src/package-manager.js";
 import { runCommand } from "../src/run-command.js";
@@ -25,7 +25,7 @@ describe("end to end", async () => {
   });
 
   const tests = await readdir(fixtureDirectory);
-  it.each(tests)("%s", async (test) => {
+  it.each(tests)("should update the changelog version %s", async (test) => {
     const cwd = join(tempDirectory, test);
 
     await runCommand("git init", cwd);
@@ -52,5 +52,25 @@ describe("end to end", async () => {
     const actual = await readFile(join(cwd, "CHANGELOG.md"), "utf8");
 
     expect(actual).toBe(expectedToday);
+  });
+
+  it("should print the version number when --version is passed", async () => {
+    const cwd = join(tempDirectory, "version");
+    await mkdir(cwd);
+
+    await runCommand(`npm install --save-dev "${packagedTarball}"`, cwd);
+
+    const { version } = require("../package.json");
+
+    expect(await runCommand(`npx update-changelog-version --version`, cwd)).toBe(version);
+  });
+
+  it("should print the help menu when --help is passed", async () => {
+    const cwd = join(tempDirectory, "help");
+    await mkdir(cwd);
+
+    await runCommand(`npm install --save-dev "${packagedTarball}"`, cwd);
+
+    expect(await runCommand(`npx update-changelog-version --help`, cwd)).toContain("Usage");
   });
 });

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseCliArguments } from "./cli.js";
+import { getHelpText, parseCliArguments } from "./cli.js";
 
 describe("parseCliArguments", () => {
   it("should parse no arguments", () => {
@@ -45,6 +45,20 @@ describe("parseCliArguments", () => {
     });
   });
 
+  it("should parse full flag names", () => {
+    expect(parseCliArguments(["--help", "--version"])).toStrictEqual({
+      help: true,
+      version: true,
+    });
+  });
+
+  it("should parse short flag names", () => {
+    expect(parseCliArguments(["-h", "-v"])).toStrictEqual({
+      help: true,
+      version: true,
+    });
+  });
+
   it("should parse file name before a named argument", () => {
     expect(parseCliArguments(["CHANGELOG.md", "--new-version", "1.0.0"])).toStrictEqual({
       fileName: "CHANGELOG.md",
@@ -68,7 +82,7 @@ describe("parseCliArguments", () => {
   });
 
   it("should reject named arguments without a value", () => {
-    expect(() => parseCliArguments(["--version"])).toThrow();
+    expect(() => parseCliArguments(["--new-version"])).toThrow();
   });
 
   it("should transform LF and CRLF into \\n and \\n\\r", () => {
@@ -92,5 +106,21 @@ describe("parseCliArguments", () => {
 
   it("should reject invalid package managers", () => {
     expect(() => parseCliArguments(["--package-manager", "pip"])).toThrow();
+  });
+});
+
+describe("getHelpText", () => {
+  it("should contain example usage", () => {
+    const helpText = getHelpText();
+
+    expect(helpText).toContain("update-changelog-version [filename] [options]");
+  });
+
+  it("should not have any lines longer than 80 characters", () => {
+    const helpText = getHelpText();
+
+    for (const line of helpText.split("\n")) {
+      expect(line.length).toBeLessThanOrEqual(80);
+    }
   });
 });
