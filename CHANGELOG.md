@@ -17,6 +17,8 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 - automatic remote repository detection
 - CRLF support
 - CLI options
+  - `--help`
+  - `--version`
   - `--new-version`
   - `--version-prefix`
   - `--new-tag`
