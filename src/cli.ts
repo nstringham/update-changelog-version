@@ -150,7 +150,7 @@ export function parseCliArguments(argv: string[]): CliArguments {
   }
 
   const options: CliArguments = Object.fromEntries(
-    Object.entries(values).map(([key, value]) => {
+    Object.entries(values).map(([key, value]): [keyof CliArguments, CliArguments[keyof CliArguments]] => {
       const cliOption = cliOptions.find((option) => option.name === key);
       if (cliOption === undefined) {
         throw new Error(`Unknown option: --${key}`);
