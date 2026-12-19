@@ -48,7 +48,7 @@ export function displayError(error: unknown): void {
 
   console.error(styleText("red", error.message, { stream: process.stderr }));
 
-  if (error.cause) {
+  if (error.cause != null) {
     console.group();
     displayError(error.cause);
     console.groupEnd();
