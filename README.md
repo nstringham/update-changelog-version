@@ -99,7 +99,7 @@ update-changelog-version --help # Displays this help message
 #### `--version-prefix <prefix>`
 
 - **Description:** The prefix used for version tags in git
-- **Default:** Auto detected from package manager (typically "v")
+- **Default:** Auto-detected from package manager (typically "v")
 
 #### `--new-tag <prefix><major.minor.patch>`
 
@@ -119,12 +119,12 @@ update-changelog-version --help # Displays this help message
 #### `--package-manager <npm|yarn|pnpm>`
 
 - **Description:** The package manager to use
-- **Default:** Auto detected from package.json or lock files
+- **Default:** Auto-detected from package.json or lock files
 
 #### `--repository <url>`
 
 - **Description:** The URL of the public git repository used to view diffs between versions
-- **Default:** Auto detected from the changelog file, package.json, or git
+- **Default:** Auto-detected from the changelog file, package.json, or git
 
 #### `--date <date>`
 
@@ -134,4 +134,4 @@ update-changelog-version --help # Displays this help message
 #### `--line-ending <lf|crlf>`
 
 - **Description:** The line ending to use in the changelog file
-- **Default:** Auto detected from the changelog file
+- **Default:** Auto-detected from the changelog file
