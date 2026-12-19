@@ -1,0 +1,13 @@
+{
+  "name": "cli-options",
+  "version": "7.0.0",
+  "repository": "git@github.com:e2e/wrong-repo.git",
+  "scripts": {
+    "version": "update-changelog-version --new-version 2.0.0 --previous-tag r1.0.0 --package-directory subdirectory --package-manager pnpm --repository git@github.com:e2e/other-repo.git --date \"December 25, 2026\""
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "yarn"
+    }
+  }
+}
