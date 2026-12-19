@@ -81,10 +81,57 @@ keeping in style with http://keepachangelog.com:
 
 Where `<version number>` is the more recently previous release of this module.
 
-## CLI Syntax
+## CLI Usage
 
-The cli takes one optional parameter: the relative or absolute path to the changelog filename. If it is omitted, `CHANGELOG.md` in the current working directory will be used.
+```sh
+update-changelog-version [filename] [options] # Adds a new version to the specified changelog file with compare URLs
+update-changelog-version --version # Displays what version of update-changelog-version is installed
+update-changelog-version --help # Displays this help message
+```
 
-```
-npx update-changelog-version [filename]
-```
+### Options
+
+#### `--new-version <major.minor.patch>`
+
+- **Description:** The new version to set in the changelog
+- **Default:** The "version" field in package.json
+
+#### `--version-prefix <prefix>`
+
+- **Description:** The prefix used for version tags in git
+- **Default:** Auto detected from package manager (typically "v")
+
+#### `--new-tag <prefix><major.minor.patch>`
+
+- **Description:** The name of the git tag for the new version
+- **Default:** version-prefix + new-version
+
+#### `--previous-tag <prefix><major.minor.patch>`
+
+- **Description:** The name of the git tag for the version before the new one
+- **Default:** The tag from the compare URL for previously unreleased changes
+
+#### `--package-directory <directory>`
+
+- **Description:** The directory containing the package.json file
+- **Default:** The current working directory
+
+#### `--package-manager <npm|yarn|pnpm>`
+
+- **Description:** The package manager to use
+- **Default:** Auto detected from package.json or lock files
+
+#### `--repository <url>`
+
+- **Description:** The URL of the public git repository used to view diffs between versions
+- **Default:** Auto detected from package.json or the "origin" git remote
+
+#### `--date <date>`
+
+- **Description:** The date the new version is released
+- **Default:** The current date
+
+#### `--line-ending <lf|crlf>`
+
+- **Description:** The line ending to use in the changelog file
+- **Default:** Auto detected from the changelog file

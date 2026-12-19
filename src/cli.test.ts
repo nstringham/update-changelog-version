@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { getHelpText, parseCliArguments } from "./cli.js";
+import { cliOptions, getHelpText, parseCliArguments } from "./cli.js";
+import { readFile } from "node:fs/promises";
 
 describe("parseCliArguments", () => {
   it("should parse no arguments", () => {
@@ -123,4 +124,43 @@ describe("getHelpText", () => {
       expect(line.length).toBeLessThanOrEqual(80);
     }
   });
+
+  it("should document every command and option", () => {
+    const helpText = getHelpText();
+
+    for (const { name } of cliOptions) {
+      expect(helpText).toContain(`--${name}`);
+    }
+  });
 });
+
+describe("README.md", () => {
+  it("should document CLI usage", async () => {
+    const readme = await readFile("README.md", "utf8");
+    const usage = readme.substring(readme.indexOf("## CLI Usage"));
+    expect(usage).toBe(getHelpMarkdown());
+  });
+});
+
+function getHelpMarkdown(): string {
+  const commands = cliOptions.filter((option) => option.type === "command");
+  const options = cliOptions.filter((option) => option.type === "option");
+
+  return (
+    "## CLI Usage\n" +
+    "\n" +
+    "```sh\n" +
+    "update-changelog-version [filename] [options] # Adds a new version to the specified changelog file with compare URLs\n" +
+    commands.map(({ name, description }) => `update-changelog-version --${name} # ${description}\n`).join("") +
+    "```\n" +
+    "\n" +
+    "### Options\n" +
+    "\n" +
+    options
+      .map(
+        ({ name, placeholder, description, defaultDescription }) =>
+          `#### \`--${name} ${placeholder}\`\n\n- **Description:** ${description}\n- **Default:** ${defaultDescription}\n`,
+      )
+      .join("\n")
+  );
+}
