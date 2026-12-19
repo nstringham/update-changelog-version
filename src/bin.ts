@@ -5,23 +5,29 @@ import { resolve } from "node:path";
 import updateChangelogVersion from "./index.js";
 import { getHelpText, parseCliArguments } from "./cli.js";
 
-const options = parseCliArguments(process.argv.slice(2));
-
-if (options.help) {
-  console.log(getHelpText());
-  process.exit(0);
+if (import.meta.main) {
+  await main();
 }
 
-if (options.version) {
-  const { default: packageJson } = await import("../package.json", { with: { type: "json" } });
-  console.log(packageJson.version);
-  process.exit(0);
+async function main() {
+  const options = parseCliArguments(process.argv.slice(2));
+
+  if (options.help) {
+    console.log(getHelpText());
+    return;
+  }
+
+  if (options.version) {
+    const { default: packageJson } = await import("../package.json", { with: { type: "json" } });
+    console.log(packageJson.version);
+    return;
+  }
+
+  const fileName = resolve(options.fileName ?? "CHANGELOG.md");
+
+  const changelog = await readFile(fileName, "utf8");
+
+  const updatedChangelog = await updateChangelogVersion(changelog, options);
+
+  await writeFile(fileName, updatedChangelog, "utf8");
 }
-
-const fileName = resolve(options.fileName ?? "CHANGELOG.md");
-
-const changelog = await readFile(fileName, "utf8");
-
-const updatedChangelog = await updateChangelogVersion(changelog, options);
-
-await writeFile(fileName, updatedChangelog, "utf8");
