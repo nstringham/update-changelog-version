@@ -124,7 +124,7 @@ update-changelog-version --help # Displays this help message
 #### `--repository <url>`
 
 - **Description:** The URL of the public git repository used to view diffs between versions
-- **Default:** Auto detected from package.json or the "origin" git remote
+- **Default:** Auto detected from the changelog file, package.json, or git
 
 #### `--date <date>`
 

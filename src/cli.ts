@@ -94,7 +94,7 @@ export const cliOptions = [
     field: "repository",
     placeholder: "<url>",
     description: "The URL of the public git repository used to view diffs between versions",
-    defaultDescription: 'Auto detected from package.json or the "origin" git remote',
+    defaultDescription: "Auto detected from the changelog file, package.json, or git",
   },
   {
     type: "option",
