@@ -128,7 +128,7 @@ update-changelog-version --help # Displays this help message
 
 #### `--date <date>`
 
-- **Description:** The date the new version is released
+- **Description:** The date that the new version is released
 - **Default:** The current date
 
 #### `--line-ending <lf|crlf>`
