@@ -130,7 +130,7 @@ export type CliArguments = { fileName?: string } & {
       : string
     : Option extends CliCommand
       ? boolean
-      : never;
+      : unknown;
 };
 
 export function parseCliArguments(argv: string[]): CliArguments {
@@ -152,16 +152,19 @@ export function parseCliArguments(argv: string[]): CliArguments {
   const options: CliArguments = Object.fromEntries(
     Object.entries(values).map(([key, value]): [keyof CliArguments, CliArguments[keyof CliArguments]] => {
       const cliOption = cliOptions.find((option) => option.name === key);
+      // v8 ignore if -- this condition should be unreachable because parseArgs should only return configured options
       if (cliOption === undefined) {
         throw new Error(`Unknown option: --${key}`);
       }
 
       if (cliOption.type === "command") {
+        // v8 ignore if -- this condition should be unreachable because parseArgs was configured to return a boolean for commands
         if (typeof value !== "boolean") {
           throw new Error(`expected a boolean for ${key}`);
         }
         return [cliOption.field, value];
       } else {
+        // v8 ignore if -- this condition should be unreachable because parseArgs was configured to return a string for options
         if (typeof value !== "string") {
           throw new Error(`expected a string for ${key}`);
         }
