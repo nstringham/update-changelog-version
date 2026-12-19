@@ -3,6 +3,7 @@ import { cp, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { detectPackageManager } from "../src/package-manager.js";
 import { runCommand } from "../src/run-command.js";
+import { resolveOptions } from "../src/options.js";
 import { tmpdir } from "node:os";
 
 const projectRoot = join(import.meta.dirname, "..");
@@ -54,15 +55,15 @@ describe("end to end", async () => {
     expect(actual).toBe(expectedToday);
   });
 
-  it("should print the version number when --version is passed", async () => {
+  it("should print the version tag when --version is passed", async () => {
     const cwd = join(tempDirectory, "version");
     await mkdir(cwd);
 
     await runCommand(`npm install --save-dev "${packagedTarball}"`, cwd);
 
-    const { version } = require("../package.json");
+    const { previousTag } = await resolveOptions(await readFile(join(projectRoot, "CHANGELOG.md"), "utf8"), {});
 
-    expect(await runCommand(`npx update-changelog-version --version`, cwd)).toBe(version);
+    expect(await runCommand(`npx update-changelog-version --version`, cwd)).toBe(previousTag);
   });
 
   it("should print the help menu when --help is passed", async () => {

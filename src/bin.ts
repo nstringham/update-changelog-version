@@ -19,7 +19,7 @@ async function main() {
 
   if (options.version) {
     const { default: packageJson } = await import("../package.json", { with: { type: "json" } });
-    console.log(packageJson.version);
+    console.log("v" + packageJson.version);
     return;
   }
 
