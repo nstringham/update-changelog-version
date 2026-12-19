@@ -138,7 +138,7 @@ describe("README.md", () => {
   it("should document CLI usage", async () => {
     const readme = await readFile("README.md", "utf8");
     const usage = readme.substring(readme.indexOf("## CLI Usage"));
-    expect(usage).toBe(getHelpMarkdown());
+    expect(usage.replaceAll("\r\n", "\n")).toBe(getHelpMarkdown());
   });
 });
 
