@@ -64,7 +64,7 @@ Will return success (`0`) and update `CHANGELOG.md` to:
 [1.0.0]: <GitHub URL>/tree/v1.0.0
 ```
 
-See the [tests](test/test.js) for more usage examples.
+See the [end-to-end tests](/e2e/fixtures) for more usage examples.
 
 ## Changelog format
 
