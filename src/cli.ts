@@ -1,4 +1,4 @@
-import { parseArgs } from "node:util";
+import { parseArgs, styleText } from "node:util";
 import { isPackageManager } from "./package-manager.js";
 
 type CliOption = {
@@ -186,9 +186,9 @@ export function getHelpText(): string {
 
   return (
     "\n" +
-    "    Update Changelog Version\n" +
+    styleText(["bold", "underline"], "Update Changelog Version\n") +
     "\n" +
-    "Usage:\n" +
+    styleText("bold", "Usage:\n") +
     "\n" +
     "  update-changelog-version [filename] [options]\n        Adds a new version to the specified changelog file with compare URLs\n" +
     "\n" +
@@ -196,12 +196,12 @@ export function getHelpText(): string {
       .map(({ name, description }) => `  update-changelog-version --${name}\n        ${description}`)
       .join("\n\n") +
     "\n\n" +
-    "Options:\n" +
+    styleText("bold", "Options:\n") +
     "\n" +
     options
       .map(
         ({ name, placeholder, description, defaultDescription }) =>
-          `  --${name} ${placeholder}\n        ${description}\n        Default: ${defaultDescription}`,
+          `  --${name} ${styleText("dim", placeholder)}\n        ${description}\n        Default: ${defaultDescription}`,
       )
       .join("\n\n")
   );
