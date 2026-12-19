@@ -101,7 +101,7 @@ export const cliOptions = [
     name: "date",
     field: "date",
     placeholder: "<date>",
-    description: "The date the new version is released",
+    description: "The date that the new version is released",
     defaultDescription: "The current date",
   },
   {
