@@ -160,9 +160,18 @@ describe("resolveOptions", () => {
     vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "gitlab:user/repo" });
     await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
 
-    expect(readPackageFile).toHaveBeenCalledTimes(4);
-    expect(detectPackageManager).toHaveBeenCalledTimes(4);
-    expect(getVersionPrefix).toHaveBeenCalledTimes(4);
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "github:user/repo_with_underscores" });
+    await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
+
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "github:user/repo-with-hyphens" });
+    await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
+
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "github:user/repo.with.dots" });
+    await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
+
+    expect(readPackageFile).toHaveBeenCalledTimes(7);
+    expect(detectPackageManager).toHaveBeenCalledTimes(7);
+    expect(getVersionPrefix).toHaveBeenCalledTimes(7);
     expect(getOriginRemoteUrl).not.toHaveBeenCalled();
   });
 
