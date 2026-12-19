@@ -50,4 +50,11 @@ describe("runCommand", () => {
       "src",
     );
   });
+
+  it("should disable color output", async () => {
+    expect(await runCommand(node("console.log(process.stdout.isTTY)"), import.meta.dirname)).toBe("undefined");
+    expect(await runCommand(node("console.log(process.stderr.isTTY)"), import.meta.dirname)).toBe("undefined");
+    expect(await runCommand(node("console.log(process.env.NO_COLOR)"), import.meta.dirname)).toBe("1");
+    expect(await runCommand(node("console.log(process.env.FORCE_COLOR)"), import.meta.dirname)).toBe("0");
+  });
 });

@@ -13,7 +13,12 @@ const execAsync = promisify(exec);
  * @throws If the command fails
  */
 export async function runCommand(command: string, cwd: string): Promise<string> {
-  const promise = execAsync(command, { cwd, encoding: "utf8", windowsHide: true });
+  const promise = execAsync(command, {
+    cwd,
+    encoding: "utf8",
+    windowsHide: true,
+    env: { ...process.env, NO_COLOR: "1", FORCE_COLOR: "0" },
+  });
   // Close stdin straight away so commands don't wait for user input
   promise.child.stdin?.end();
   const { stdout } = await promise;
