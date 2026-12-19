@@ -48,7 +48,7 @@ export const cliOptions = [
     field: "versionPrefix",
     placeholder: "<prefix>",
     description: "The prefix used for version tags in git",
-    defaultDescription: 'Auto detected from package manager (typically "v")',
+    defaultDescription: 'Auto-detected from package manager (typically "v")',
   },
   {
     type: "option",
@@ -80,7 +80,7 @@ export const cliOptions = [
     field: "packageManager",
     placeholder: "<npm|yarn|pnpm>",
     description: "The package manager to use",
-    defaultDescription: "Auto detected from package.json or lock files",
+    defaultDescription: "Auto-detected from package.json or lock files",
     transform(value) {
       if (!isPackageManager(value)) {
         throw new Error(`Invalid package manager: ${value}`);
@@ -94,7 +94,7 @@ export const cliOptions = [
     field: "repository",
     placeholder: "<url>",
     description: "The URL of the public git repository used to view diffs between versions",
-    defaultDescription: "Auto detected from the changelog file, package.json, or git",
+    defaultDescription: "Auto-detected from the changelog file, package.json, or git",
   },
   {
     type: "option",
@@ -110,7 +110,7 @@ export const cliOptions = [
     field: "lineEnding",
     placeholder: "<lf|crlf>",
     description: "The line ending to use in the changelog file",
-    defaultDescription: "Auto detected from the changelog file",
+    defaultDescription: "Auto-detected from the changelog file",
     transform(value) {
       if (value.toLowerCase() === "lf" || value === "\n") {
         return "\n";
