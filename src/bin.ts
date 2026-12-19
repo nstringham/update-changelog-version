@@ -6,6 +6,7 @@ import { inspect, styleText } from "node:util";
 import updateChangelogVersion from "./index.js";
 import { getHelpText, parseCliArguments } from "./cli.js";
 
+// node:coverage ignore next -- This code is tested by the end to end tests
 if (import.meta.main) {
   try {
     await main();
@@ -15,6 +16,7 @@ if (import.meta.main) {
   }
 }
 
+// node:coverage ignore next -- This code is tested by the end to end tests
 async function main() {
   const options = parseCliArguments(process.argv.slice(2));
 
