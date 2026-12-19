@@ -1,6 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { cliOptions, getHelpText, parseCliArguments } from "./cli.js";
 import { readFile } from "node:fs/promises";
+
+vi.mock("node:util", async () => {
+  const originalModule = await vi.importActual("node:util");
+  return { ...originalModule, styleText: (style: string | string[], text: string) => text };
+});
 
 describe("parseCliArguments", () => {
   it("should parse no arguments", () => {
