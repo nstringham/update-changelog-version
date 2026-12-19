@@ -16,6 +16,7 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 - typescript
 - automatic remote repository detection
 - CRLF support
+- better changelog validation
 - CLI options
   - `--help`
   - `--version`

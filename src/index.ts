@@ -13,10 +13,15 @@ export type { PackageManager } from "./package-manager.js";
 function insertHeading(changelog: string, options: ResolvedOptions): string {
   const { lineEnding, newVersion, date } = options;
 
-  return changelog.replace(
-    /(## \[Unreleased\].*)/g,
-    () => `## [Unreleased][]${lineEnding}${lineEnding}## [${newVersion}][] - ${date}`,
-  );
+  const regex = /^## \[?Unreleased.*$/gm;
+
+  const matches = changelog.matchAll(regex);
+
+  if ([...matches].length !== 1) {
+    throw new Error('Changelog must contain exactly one "## [Unreleased][]" section');
+  }
+
+  return changelog.replace(regex, () => `## [Unreleased][]${lineEnding}${lineEnding}## [${newVersion}][] - ${date}`);
 }
 
 /**
