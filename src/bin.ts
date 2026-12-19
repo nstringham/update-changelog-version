@@ -2,11 +2,17 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { inspect, styleText } from "node:util";
 import updateChangelogVersion from "./index.js";
 import { getHelpText, parseCliArguments } from "./cli.js";
 
 if (import.meta.main) {
-  await main();
+  try {
+    await main();
+  } catch (error) {
+    displayError(error);
+    process.exit(1);
+  }
 }
 
 async function main() {
@@ -30,4 +36,19 @@ async function main() {
   const updatedChangelog = await updateChangelogVersion(changelog, options);
 
   await writeFile(fileName, updatedChangelog, "utf8");
+}
+
+export function displayError(error: unknown): void {
+  if (!(error instanceof Error)) {
+    console.error(styleText("red", "Unknown error: ", { stream: process.stderr }) + inspect(error));
+    return;
+  }
+
+  console.error(styleText("red", error.message, { stream: process.stderr }));
+
+  if (error.cause) {
+    console.group();
+    displayError(error.cause);
+    console.groupEnd();
+  }
 }
