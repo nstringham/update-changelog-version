@@ -69,7 +69,7 @@ See the [end-to-end tests](/e2e/fixtures) for more usage examples.
 ## Changelog format
 
 This tool assumes a particular format for your changelog,
-keeping in style with http://keepachangelog.com:
+keeping in style with https://keepachangelog.com:
 
 ```markdown
 <some intro text>
