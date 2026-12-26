@@ -35,7 +35,7 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
       `.trim(),
     );
@@ -44,9 +44,9 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - ${todayDate}
+## [1.0.0] - ${todayDate}
 - Foo
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
@@ -55,12 +55,12 @@ describe("Versioning Changelog", () => {
     );
   });
 
-  it("Correctly adds a new version when existing unreleased section does not contain a version number", async () => {
+  it("Correctly adds a new version when existing unreleased url does not contain a version number", async () => {
     const data = await updateChangelogVersion(
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/
@@ -71,9 +71,9 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - ${todayDate}
+## [1.0.0] - ${todayDate}
 - Foo
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
@@ -82,17 +82,17 @@ describe("Versioning Changelog", () => {
     );
   });
 
-  it("Correctly updates old unreleased sections", async () => {
+  it("Correctly updates old unreleased headings", async () => {
     vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
     const data = await updateChangelogVersion(
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
@@ -105,12 +105,12 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - ${todayDate}
+## [2.0.0] - ${todayDate}
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0..HEAD
@@ -129,7 +129,7 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
         `.trim(),
       );
@@ -138,9 +138,9 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - ${todayDate}
+## [1.0.0] - ${todayDate}
 - Foo
 
 [unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..HEAD
@@ -149,7 +149,7 @@ describe("Versioning Changelog", () => {
       );
     });
 
-    it("Correctly updates old unreleased sections with gitlab urls", async () => {
+    it("Correctly updates old unreleased headings with gitlab urls", async () => {
       vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
@@ -159,10 +159,10 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..HEAD
@@ -174,12 +174,12 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - ${todayDate}
+## [2.0.0] - ${todayDate}
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}2.0.0..HEAD
@@ -199,7 +199,7 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
         `.trim(),
       );
@@ -208,9 +208,9 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - ${todayDate}
+## [1.0.0] - ${todayDate}
 - Foo
 
 [unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
@@ -219,7 +219,7 @@ describe("Versioning Changelog", () => {
       );
     });
 
-    it("Correctly updates old unreleased sections with bitbucket urls", async () => {
+    it("Correctly updates old unreleased headings with bitbucket urls", async () => {
       vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
@@ -229,10 +229,10 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
@@ -245,12 +245,12 @@ describe("Versioning Changelog", () => {
         `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - ${todayDate}
+## [2.0.0] - ${todayDate}
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}2.0.0
@@ -266,7 +266,7 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
       `.trim(),
     );
 
@@ -274,9 +274,9 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - ${todayDate}
+## [1.0.0] - ${todayDate}
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
@@ -291,10 +291,10 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
       `.trim(),
     );
@@ -303,12 +303,12 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - ${todayDate}
+## [2.0.0] - ${todayDate}
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0..HEAD
@@ -324,7 +324,7 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
       `.trim() + "\n",
     );
@@ -333,9 +333,9 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - ${todayDate}
+## [1.0.0] - ${todayDate}
 - Foo
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
@@ -351,7 +351,7 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
       `
         .trim()
@@ -362,9 +362,9 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - ${todayDate}
+## [1.0.0] - ${todayDate}
 - Foo
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
@@ -382,10 +382,10 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..HEAD
@@ -399,12 +399,12 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - ${todayDate}
+## [2.0.0] - ${todayDate}
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&2.0.0..HEAD
@@ -421,10 +421,10 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [UNRELEASED]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
@@ -436,9 +436,46 @@ describe("Versioning Changelog", () => {
       `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - ${todayDate}
+## [2.0.0] - ${todayDate}
+- Foo
+
+## [1.0.0] - 2016-10-10
+- Bar
+
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/v2.0.0..HEAD
+[2.0.0]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..v2.0.0
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
+      `.trim(),
+    );
+  });
+
+  it("removes unnecessary `[]` from unreleased heading to match keepachangelog.com", async () => {
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
+
+    const changelog = await updateChangelogVersion(
+      `
+# Changelog
+
+## [Unreleased][]
+- Foo
+
+## [1.0.0][] - 2016-10-10
+- Bar
+
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
+    `.trim(),
+    );
+
+    expect(changelog.trim()).toBe(
+      `
+# Changelog
+
+## [Unreleased]
+
+## [2.0.0] - ${todayDate}
 - Foo
 
 ## [1.0.0][] - 2016-10-10
@@ -451,7 +488,7 @@ describe("Versioning Changelog", () => {
     );
   });
 
-  it("Fails if the changelog does not contain an Unreleased section", async () => {
+  it("Fails if the changelog does not contain an Unreleased heading", async () => {
     vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
     const changelog = `
@@ -460,7 +497,7 @@ describe("Versioning Changelog", () => {
 ## Not Released
 - Foo
 
-## [1.0.0][] - 2016-10-10
+## [1.0.0] - 2016-10-10
 - Bar
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
@@ -468,20 +505,20 @@ describe("Versioning Changelog", () => {
     `.trim();
 
     await expect(updateChangelogVersion(changelog)).rejects.toThrow(
-      'Changelog must contain exactly one "## [Unreleased][]" section',
+      'Changelog must contain exactly one "## [Unreleased]" heading',
     );
   });
 
-  it("Fails if the changelog has multiple Unreleased sections", async () => {
+  it("Fails if the changelog has multiple Unreleased headings", async () => {
     vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
     const changelog = `
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 - Foo
 
-## [Unreleased][]
+## [Unreleased]
 - Bar
 
 [unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
@@ -489,7 +526,7 @@ describe("Versioning Changelog", () => {
     `.trim();
 
     await expect(updateChangelogVersion(changelog)).rejects.toThrow(
-      'Changelog must contain exactly one "## [Unreleased][]" section',
+      'Changelog must contain exactly one "## [Unreleased]" heading',
     );
   });
 });

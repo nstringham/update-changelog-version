@@ -5,7 +5,7 @@ export { type Repository, type BrowserUrl, InvalidChangesUrlError } from "./repo
 export type { PackageManager } from "./package-manager.js";
 
 /**
- * Replaces the "Unreleased" heading with a new version heading including the date and adds a new unreleased section.
+ * Replaces the "Unreleased" heading with a new version heading including the date and adds a new unreleased heading.
  * @argument changelog The changelog markdown
  * @argument options The options object
  * @returns The updated changelog markdown
@@ -18,10 +18,10 @@ function insertHeading(changelog: string, options: ResolvedOptions): string {
   const matches = changelog.matchAll(regex);
 
   if ([...matches].length !== 1) {
-    throw new Error('Changelog must contain exactly one "## [Unreleased][]" section');
+    throw new Error('Changelog must contain exactly one "## [Unreleased]" heading');
   }
 
-  return changelog.replace(regex, () => `## [Unreleased][]${lineEnding}${lineEnding}## [${newVersion}][] - ${date}`);
+  return changelog.replace(regex, () => `## [Unreleased]${lineEnding}${lineEnding}## [${newVersion}] - ${date}`);
 }
 
 /**

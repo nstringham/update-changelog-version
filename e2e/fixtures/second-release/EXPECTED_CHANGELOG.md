@@ -1,12 +1,12 @@
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - {today}
+## [2.0.0] - {today}
 
 - These aren’t the droids you’re looking for
 
-## [1.0.0][] - 2026-12-04
+## [1.0.0] - 2026-12-04
 
 - Reticulated the splines
 
