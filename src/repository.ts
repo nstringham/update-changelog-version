@@ -54,7 +54,7 @@ export class GitHub implements Repository {
   }
 
   static hostMatches(url: GitUrl): boolean {
-    return url.hostname.endsWith("github.com");
+    return url.hostname === "github.com" || url.hostname === "ssh.github.com" || url.hostname === "www.github.com";
   }
 
   static fromUrl(url: GitUrl): GitHub {
@@ -121,7 +121,11 @@ export class Bitbucket implements Repository {
   }
 
   static hostMatches(url: GitUrl): boolean {
-    return url.hostname.endsWith("bitbucket.org");
+    return (
+      url.hostname === "bitbucket.org" ||
+      url.hostname === "www.bitbucket.org" ||
+      url.hostname === "altssh.bitbucket.org"
+    );
   }
 
   static fromUrl(url: GitUrl): Bitbucket {
@@ -188,7 +192,7 @@ export class GitLab implements Repository {
   }
 
   static hostMatches(url: GitUrl): boolean {
-    return url.hostname.endsWith("gitlab.com");
+    return url.hostname === "gitlab.com" || url.hostname === "www.gitlab.com" || url.hostname === "altssh.gitlab.com";
   }
 
   static fromUrl(url: GitUrl): GitLab {
