@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased][]
 
+## [1.0.0][] - 2026-12-26
+
 Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-changelog)
 
 ### Added
@@ -34,4 +36,5 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 
 - use precise comparisons URLs for GitHub and Gitlab
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v0.0.0..HEAD
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/compare/v0.0.0..v1.0.0
