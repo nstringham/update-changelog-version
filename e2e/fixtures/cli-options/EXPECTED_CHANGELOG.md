@@ -1,8 +1,8 @@
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - December 25, 2026
+## [2.0.0] - December 25, 2026
 
 - Reticulated the splines
 

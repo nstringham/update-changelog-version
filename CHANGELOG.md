@@ -5,18 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased][]
+## [Unreleased]
 
 ### Changed
 
 - `update-changelog-version` now throws an error if the new version matches the previous version
+- remove `[]` at the end of version heading to match Keep a Changelog
 - use lowercase for `[unreleased]` url to match Keep a Changelog
 
 ### Fixed
 
 - make unreleased link detection case-insensitive
 
-## [1.0.0][] - 2026-12-26
+## [1.0.0] - 2026-12-26
 
 Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-changelog)
 

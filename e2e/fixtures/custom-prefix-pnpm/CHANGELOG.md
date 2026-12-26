@@ -1,5 +1,5 @@
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
 - Reticulated the splines

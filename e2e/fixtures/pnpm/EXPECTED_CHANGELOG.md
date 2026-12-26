@@ -1,8 +1,8 @@
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [1.0.0][] - {today}
+## [1.0.0] - {today}
 
 - Reticulated the splines
 

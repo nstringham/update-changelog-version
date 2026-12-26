@@ -29,11 +29,11 @@ Given the following `./CHANGELOG.md`
 ```md
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
 - These aren’t the droids you’re looking for
 
-## [1.0.0][] - 2016-10-11
+## [1.0.0] - 2016-10-11
 
 - Reticulated the splines
 
@@ -61,13 +61,13 @@ Will return success (`0`) and update `CHANGELOG.md` to:
 ```md
 # Changelog
 
-## [Unreleased][]
+## [Unreleased]
 
-## [2.0.0][] - <today's date>
+## [2.0.0] - <today's date>
 
 - These aren’t the droids you’re looking for
 
-## [1.0.0][] - 2016-10-11
+## [1.0.0] - 2016-10-11
 
 - Reticulated the splines
 
@@ -85,9 +85,9 @@ keeping in style with https://keepachangelog.com:
 
 ```markdown
 <some intro text>
-## [Unreleased][]
+## [Unreleased]
 <unreleased notes>
-## [<version number>][]
+## [<version number>]
 <release notes>
 ```
 
