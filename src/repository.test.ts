@@ -66,6 +66,11 @@ describe("GitHub", () => {
       expect(() => GitHub.fromUrl(gitUrl)).toThrow("Invalid GitHub URL");
     });
 
+    it("should throw error for non-github URLs", () => {
+      const gitUrl = parseGitUrl("https://gitlab.com/nstringham/update-changelog-version");
+      expect(() => GitHub.fromUrl(gitUrl)).toThrow("Invalid GitHub URL");
+    });
+
     it("should parse git@github.com:bcoe/thumbd.git", () => {
       const gitUrl = parseGitUrl("git@github.com:bcoe/thumbd.git");
       expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/bcoe/thumbd");
@@ -278,6 +283,11 @@ describe("Bitbucket", () => {
 
     it("should throw error on failure", () => {
       const gitUrl = parseGitUrl("git://bitbucket.org/alex-e-leon/.git");
+      expect(() => Bitbucket.fromUrl(gitUrl)).toThrow("Invalid Bitbucket URL");
+    });
+
+    it("should throw error for non-bitbucket URLs", () => {
+      const gitUrl = parseGitUrl("https://github.com/nstringham/update-changelog-version");
       expect(() => Bitbucket.fromUrl(gitUrl)).toThrow("Invalid Bitbucket URL");
     });
 
@@ -505,6 +515,11 @@ describe("GitLab", () => {
 
     it("should throw error on failure", () => {
       const gitUrl = parseGitUrl("https://gitlab.com/nstringham.git");
+      expect(() => GitLab.fromUrl(gitUrl)).toThrow("Invalid GitLab URL");
+    });
+
+    it("should throw error for non-gitlab URLs", () => {
+      const gitUrl = parseGitUrl("https://github.com/nstringham/update-changelog-version");
       expect(() => GitLab.fromUrl(gitUrl)).toThrow("Invalid GitLab URL");
     });
 

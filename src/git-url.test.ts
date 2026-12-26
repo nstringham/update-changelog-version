@@ -22,6 +22,11 @@ describe("parseGitUrl", () => {
     expect(url).toStrictEqual(new URL("ssh://git@github.com/user/repo.git"));
   });
 
+  it("should allow SCP style URLs without a username", () => {
+    const url = parseGitUrl("github.com:user/repo.git");
+    expect(url).toStrictEqual(new URL("ssh://github.com/user/repo.git"));
+  });
+
   it("should allow SCP style URLs with leading slashes", () => {
     const url = parseGitUrl("git@github.com:/user/repo.git");
     expect(url).toStrictEqual(new URL("ssh://git@github.com/user/repo.git"));
@@ -53,5 +58,13 @@ describe("parseGitUrl", () => {
 
   it("should not allow URLs without a protocol", () => {
     expect(() => parseGitUrl("github.com/user/repo.git")).toThrow();
+  });
+
+  it("should not allow URLs with a plus in the protocol", () => {
+    expect(() => parseGitUrl("get+https://github.com/user/repo.git")).toThrow();
+  });
+
+  it("should not allow URLs starting with a colon", () => {
+    expect(() => parseGitUrl(":user/repo.git")).toThrow();
   });
 });
