@@ -331,8 +331,8 @@ describe("Bitbucket", () => {
       expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://bitbucket.org/123team/project");
     });
 
-    it("should parse git@ssh.bitbucket.org:nstringham/update-changelog-version.git", () => {
-      const gitUrl = parseGitUrl("git@ssh.bitbucket.org:nstringham/update-changelog-version.git");
+    it("should parse git@altssh.bitbucket.org:nstringham/update-changelog-version.git", () => {
+      const gitUrl = parseGitUrl("git@altssh.bitbucket.org:nstringham/update-changelog-version.git");
       expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
         "https://bitbucket.org/nstringham/update-changelog-version",
       );
