@@ -1,5 +1,13 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { parseGitUrl } from "./git-url.js";
+
+vi.mock(import("node:url"), async (importOriginal) => {
+  const originalModule = await importOriginal();
+  return {
+    ...originalModule,
+    pathToFileURL: (path, options) => originalModule.pathToFileURL(path, { ...options, windows: false }),
+  };
+});
 
 describe("parseGitUrl", () => {
   it("should allow URLs to use the git protocol", () => {
