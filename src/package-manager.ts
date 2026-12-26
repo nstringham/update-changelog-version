@@ -31,6 +31,16 @@ async function exists(path: string): Promise<boolean> {
  * @param cwd - The directory to check for the package manager
  */
 export async function detectPackageManager(cwd: string, packageMetadata?: PackageMetadata): Promise<PackageManager> {
+  if (process.env.npm_config_user_agent) {
+    const match = process.env.npm_config_user_agent.match(/^(\w+)/);
+    if (match != null) {
+      const packageManager = match[1];
+      if (isPackageManager(packageManager)) {
+        return packageManager;
+      }
+    }
+  }
+
   const { packageManager } = packageMetadata ?? (await readPackageFile(cwd));
   if (packageManager !== undefined) {
     if (isPackageManager(packageManager)) {

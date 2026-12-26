@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, expect, vi } from "vitest";
+import { describe, it, beforeEach, expect, vi, afterEach } from "vitest";
 import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { access } from "node:fs/promises";
 import { readPackageFile } from "./package-metadata.js";
@@ -26,12 +26,46 @@ vi.mock(import("./run-command.js"), () => ({
 
 describe("detectPackageManager", () => {
   beforeEach(() => {
+    vi.stubEnv("npm_config_user_agent", undefined);
     vi.mocked(readPackageFile).mockReset().mockResolvedValue({ version: "1.0.0" });
     vi.mocked(access).mockReset().mockRejectedValue(new Error("File does not exist"));
   });
 
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("defaults to npm", async () => {
     expect(await detectPackageManager("cwd")).toBe("npm");
+  });
+
+  it("uses npm_config_user_agent to detect package manager", async () => {
+    vi.stubEnv("npm_config_user_agent", "npm/10.7.0 node/v22.1.0 darwin arm64 workspaces/false");
+    expect(await detectPackageManager("cwd")).toBe("npm");
+
+    vi.stubEnv("npm_config_user_agent", "pnpm/11.4.0 npm/? node/v22.1.0 darwin arm64");
+    expect(await detectPackageManager("cwd")).toBe("pnpm");
+
+    vi.stubEnv("npm_config_user_agent", "yarn/1.22.22 npm/? node/v22.1.0 linux x64");
+    expect(await detectPackageManager("cwd")).toBe("yarn");
+
+    expect(readPackageFile).not.toHaveBeenCalled();
+  });
+
+  it("ignores invalid npm_config_user_agent", async () => {
+    vi.stubEnv("npm_config_user_agent", "");
+    expect(await detectPackageManager("cwd")).toBe("npm");
+
+    vi.stubEnv("npm_config_user_agent", " this UA string starts with a space");
+    expect(await detectPackageManager("cwd")).toBe("npm");
+
+    vi.stubEnv("npm_config_user_agent", "bun/1.1.14 npm/? node/v22.0.0 darwin arm64");
+    expect(await detectPackageManager("cwd")).toBe("npm");
+
+    vi.stubEnv("npm_config_user_agent", "deno/2.1.0 npm/? node/v22.0.0 linux x64");
+    expect(await detectPackageManager("cwd")).toBe("npm");
+
+    expect(readPackageFile).toHaveBeenCalledTimes(4);
   });
 
   it("uses packageManager from package file", async () => {

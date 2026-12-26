@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -14,6 +14,8 @@ describe("end to end", async () => {
   let packagedTarball: string;
 
   beforeAll(async () => {
+    vi.stubEnv("npm_config_user_agent", undefined);
+
     tempDirectory = await mkdtemp(join(tmpdir(), "update-changelog-version-e2e-"));
     await cp(fixtureDirectory, tempDirectory, { recursive: true });
 
@@ -23,6 +25,8 @@ describe("end to end", async () => {
 
   afterAll(async () => {
     await rm(tempDirectory, { recursive: true, force: true });
+
+    vi.unstubAllEnvs();
   });
 
   const tests = await readdir(fixtureDirectory);

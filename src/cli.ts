@@ -80,7 +80,7 @@ export const cliOptions = [
     field: "packageManager",
     placeholder: "<npm|yarn|pnpm>",
     description: "The package manager to use",
-    defaultDescription: "Auto-detected from package.json or lock files",
+    defaultDescription: "Auto-detected from user agent, package.json, or lock files",
     transform(value) {
       if (!isPackageManager(value)) {
         throw new Error(`Invalid package manager: ${value}`);
