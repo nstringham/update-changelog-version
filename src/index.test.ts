@@ -14,7 +14,7 @@ const todayDate = formatDate(new Date());
 
 const versionPrefix = "v";
 
-describe("Versioning Changelog", function () {
+describe("Versioning Changelog", () => {
   beforeEach(() => {
     vi.mocked(getOriginRemoteUrl).mockClear();
     vi.mocked(getOriginRemoteUrl).mockResolvedValue(
@@ -120,7 +120,7 @@ describe("Versioning Changelog", function () {
     );
   });
 
-  describe("gitlab", function () {
+  describe("gitlab", () => {
     it("Correctly adds a new gitlab version", async () => {
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
         parseGitUrl("git@gitlab.com:nstringham/update-changelog-version.git"),
@@ -190,7 +190,7 @@ describe("Versioning Changelog", function () {
     });
   });
 
-  describe("bitbucket", function () {
+  describe("bitbucket", () => {
     it("Correctly adds a new bitbucket version", async () => {
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
         parseGitUrl("git@bitbucket.org:nstringham/update-changelog-version.git"),
