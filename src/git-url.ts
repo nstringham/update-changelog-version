@@ -1,3 +1,5 @@
+import { pathToFileURL } from "node:url";
+
 export const GIT_PROTOCOLS = ["git:", "ssh:", "http:", "https:", "file:"] as const;
 export type GitProtocol = (typeof GIT_PROTOCOLS)[number];
 
@@ -53,7 +55,7 @@ function normalizeScpUrl(url: string): string {
 
 function normalizeFileUrl(url: string): string {
   if (url.startsWith("/")) {
-    return `file://${url}`;
+    return pathToFileURL(url).href;
   }
   return url;
 }
