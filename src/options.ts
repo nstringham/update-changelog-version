@@ -56,7 +56,7 @@ export async function resolveOptions(
 ): Promise<ResolvedOptions> {
   let { previousTag, packageDirectory, date, lineEnding } = options;
 
-  const previouslyUnreleasedUrl = changelog.match(/\[Unreleased\]: (?<url>https:\/\/\S+)/)?.groups!.url;
+  const previouslyUnreleasedUrl = changelog.match(/\[unreleased\]: (?<url>https:\/\/\S+)/i)?.groups!.url;
 
   packageDirectory ??= process.cwd();
 

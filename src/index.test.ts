@@ -49,7 +49,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
       `.trim(),
     );
@@ -63,7 +63,7 @@ describe("Versioning Changelog", () => {
 ## [Unreleased][]
 - Foo
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/
+[unreleased]: https://github.com/nstringham/update-changelog-version/
       `.trim(),
     );
 
@@ -76,7 +76,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
       `.trim(),
     );
@@ -95,7 +95,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
 
       `.trim(),
@@ -113,7 +113,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0..HEAD
 [2.0.0]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..${versionPrefix}2.0.0
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
       `.trim(),
@@ -143,7 +143,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/tree/${versionPrefix}1.0.0
         `.trim(),
       );
@@ -165,7 +165,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/tree/${versionPrefix}1.0.0
         `.trim(),
       );
@@ -182,7 +182,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}2.0.0..HEAD
+[unreleased]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}2.0.0..HEAD
 [2.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/compare/${versionPrefix}1.0.0..${versionPrefix}2.0.0
 [1.0.0]: https://gitlab.com/nstringham/update-changelog-version/-/tree/${versionPrefix}1.0.0
         `.trim(),
@@ -213,7 +213,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
+[unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
 [1.0.0]: https://bitbucket.org/nstringham/update-changelog-version/src/${versionPrefix}1.0.0
         `.trim(),
       );
@@ -235,7 +235,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
+[unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}1.0.0
 [1.0.0]: https://bitbucket.org/nstringham/update-changelog-version/src/${versionPrefix}1.0.0
 
         `.trim(),
@@ -253,7 +253,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}2.0.0
+[unreleased]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/HEAD%0D${versionPrefix}2.0.0
 [2.0.0]: https://bitbucket.org/nstringham/update-changelog-version/branches/compare/${versionPrefix}2.0.0%0D${versionPrefix}1.0.0
 [1.0.0]: https://bitbucket.org/nstringham/update-changelog-version/src/${versionPrefix}1.0.0
         `.trim(),
@@ -278,7 +278,7 @@ describe("Versioning Changelog", () => {
 
 ## [1.0.0][] - ${todayDate}
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
       `.trim(),
     );
@@ -311,7 +311,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}2.0.0..HEAD
 [2.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}2.0.0
       `.trim(),
     );
@@ -338,7 +338,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
     `.trim() + "\n",
     );
@@ -367,7 +367,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - ${todayDate}
 - Foo
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/${versionPrefix}1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/${versionPrefix}1.0.0
       `
         .trim()
@@ -388,7 +388,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/$&1.0.0
 
       `.trim(),
@@ -407,9 +407,46 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&2.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&2.0.0..HEAD
 [2.0.0]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..$&2.0.0
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/$&1.0.0
+      `.trim(),
+    );
+  });
+
+  it("Converts unreleased link to lowercase to match keepachangelog.com", async () => {
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
+
+    const changelog = await updateChangelogVersion(
+      `
+# Changelog
+
+## [Unreleased][]
+- Foo
+
+## [1.0.0][] - 2016-10-10
+- Bar
+
+[UNRELEASED]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
+    `.trim(),
+    );
+
+    expect(changelog.trim()).toBe(
+      `
+# Changelog
+
+## [Unreleased][]
+
+## [2.0.0][] - ${todayDate}
+- Foo
+
+## [1.0.0][] - 2016-10-10
+- Bar
+
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/v2.0.0..HEAD
+[2.0.0]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..v2.0.0
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
       `.trim(),
     );
   });
@@ -426,7 +463,7 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
     `.trim();
 
@@ -447,7 +484,7 @@ describe("Versioning Changelog", () => {
 ## [Unreleased][]
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
     `.trim();
 
