@@ -39,7 +39,7 @@ function normalizeScpUrl(url: string): string {
   const beforeColon = url.substring(0, firstColonIndex);
   const afterColon = url.substring(firstColonIndex + 1);
 
-  if (afterColon.startsWith("//") || isGitProtocol(beforeColon)) {
+  if (afterColon.startsWith("//") || isGitProtocol(beforeColon + ":")) {
     return url;
   }
 
