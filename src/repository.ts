@@ -29,7 +29,9 @@ export class InvalidChangesUrlError extends Error {}
 
 export class InvalidRepositoryUrlError extends Error {}
 
-function normalizeRepositoryUrl(url: GitUrl): string {
+function normalizeRepositoryUrl(url: GitUrl): void {
+  url.username = "";
+  url.password = "";
   url.hash = "";
   url.search = "";
 
@@ -40,12 +42,6 @@ function normalizeRepositoryUrl(url: GitUrl): string {
   if (url.pathname.endsWith(".git")) {
     url.pathname = url.pathname.slice(0, -4);
   }
-
-  if (url.href.length > 1000) {
-    throw new InvalidRepositoryUrlError(`Repository URL must not be longer than 1000 characters`);
-  }
-
-  return url.href;
 }
 
 export class GitHub implements Repository {
@@ -57,9 +53,16 @@ export class GitHub implements Repository {
     this.repo = repo;
   }
 
+  static hostMatches(url: GitUrl): boolean {
+    return url.hostname.endsWith("github.com");
+  }
+
   static fromUrl(url: GitUrl): GitHub {
-    const normalizedUrl = normalizeRepositoryUrl(url);
-    const match = normalizedUrl.match(/github\.com(?::[0-9]+)?(?:\/|:\/?)(?<owner>[^/]+)\/(?<repo>[^/]+)/);
+    normalizeRepositoryUrl(url);
+    if (!GitHub.hostMatches(url)) {
+      throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url.href} Host should be github.com`);
+    }
+    const match = url.pathname.match(/^\/(?<owner>[^/]+)\/(?<repo>[^/]+)/);
     if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url.href}`);
     }
@@ -117,9 +120,16 @@ export class Bitbucket implements Repository {
     this.repo = repo;
   }
 
+  static hostMatches(url: GitUrl): boolean {
+    return url.hostname.endsWith("bitbucket.org");
+  }
+
   static fromUrl(url: GitUrl): Bitbucket {
-    const normalizedUrl = normalizeRepositoryUrl(url);
-    const match = normalizedUrl.match(/bitbucket\.org(?::[0-9]+)?(?:\/|:\/?)(?<workspace>[^/]+)\/(?<repo>[^/]+)/);
+    normalizeRepositoryUrl(url);
+    if (!Bitbucket.hostMatches(url)) {
+      throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url.href} Host should be bitbucket.org`);
+    }
+    const match = url.pathname.match(/^\/(?<workspace>[^/]+)\/(?<repo>[^/]+)/);
     if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url.href}`);
     }
@@ -177,11 +187,16 @@ export class GitLab implements Repository {
     this.project = project;
   }
 
+  static hostMatches(url: GitUrl): boolean {
+    return url.hostname.endsWith("gitlab.com");
+  }
+
   static fromUrl(url: GitUrl): GitLab {
-    const normalizedUrl = normalizeRepositoryUrl(url);
-    const match = normalizedUrl.match(
-      /gitlab\.com(?::[0-9]+)?(?:\/|:\/?)(?<namespace>[^/-][^/]*(?:\/[^/-][^/]*)*)\/(?<project>[^/-][^/]*)/,
-    );
+    normalizeRepositoryUrl(url);
+    if (!GitLab.hostMatches(url)) {
+      throw new InvalidRepositoryUrlError(`Invalid GitLab URL: ${url.href} Host should be gitlab.com`);
+    }
+    const match = url.pathname.match(/^\/(?<namespace>[^/-][^/]*(?:\/[^/-][^/]*)*)\/(?<project>[^/-][^/]*)/);
     if (match === null) {
       throw new InvalidRepositoryUrlError(`Invalid GitLab URL: ${url.href}`);
     }
@@ -231,6 +246,15 @@ export class GitLab implements Repository {
 }
 
 export interface RepositoryUrlParser {
+  /** The name of the repository host parsed by the parser */
+  get name(): string;
+
+  /**
+   * Checks if the given url is from a host that this repository parser can parse.
+   * @returns `true` if the url is from a host that is supported by this parser.
+   */
+  hostMatches(url: GitUrl): boolean;
+
   /**
    * Builds a repository instance from a repository URL.
    * @returns A repository instance for the given URL if it is valid for the given repository host.
@@ -246,19 +270,16 @@ export function parseRepositoryUrl(url: string | GitUrl): Repository {
     try {
       url = parseGitUrl(url);
     } catch (error) {
-      throw new InvalidRepositoryUrlError(`Invalid git URL: ${String(url)}`, { cause: error });
+      throw new InvalidRepositoryUrlError(`Invalid git URL: "${String(url)}"`, { cause: error });
     }
   }
+
   for (const parser of repositoryUrlParsers) {
-    try {
+    if (parser.hostMatches(url)) {
       return parser.fromUrl(url);
-    } catch (error) {
-      if (error instanceof InvalidRepositoryUrlError) {
-        continue;
-      } else {
-        throw error;
-      }
     }
   }
-  throw new InvalidRepositoryUrlError(`Invalid repository URL: ${url.href}`);
+
+  const supportedHostNames = repositoryUrlParsers.map((parser) => parser.name).join(", ");
+  throw new InvalidRepositoryUrlError(`Invalid repository URL: "${url.href}" Supported hosts: ${supportedHostNames}`);
 }
