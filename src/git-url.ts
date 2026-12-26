@@ -23,7 +23,7 @@ export function parseGitUrl(url: string): GitUrl {
 }
 
 function normalizeGitPrefix(url: string): string {
-  if (/^git\+\w+:\/\//.test(url)) {
+  if (/^git\+\w+:\/\//i.test(url)) {
     return url.substring(4);
   }
   return url;

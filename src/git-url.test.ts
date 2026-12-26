@@ -47,6 +47,11 @@ describe("parseGitUrl", () => {
     expect(url).toStrictEqual(new URL("https://github.com/user/repo.git"));
   });
 
+  it("should allow URLs to use the HTTPS protocol with the git prefix in ALL CAPS", () => {
+    const url = parseGitUrl("GIT+HTTPS://GITHUB.COM/USER/REPO.GIT");
+    expect(url).toStrictEqual(new URL("https://github.com/USER/REPO.GIT"));
+  });
+
   it("should allow URLs to use the file protocol", () => {
     const url = parseGitUrl("file:///path/to/repo.git");
     expect(url).toStrictEqual(new URL("file:///path/to/repo.git"));
