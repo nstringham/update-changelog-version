@@ -101,7 +101,7 @@ describe("resolveOptions", () => {
 
   it("does not fall back to a changelog URL when a repository URL is provided", async () => {
     await expect(
-      resolveOptions("[Unreleased]: https://github.com/example/project/compare/v1.0.0..HEAD", {
+      resolveOptions("[unreleased]: https://github.com/example/project/compare/v1.0.0..HEAD", {
         newVersion: "1.2.3",
         newTag: "v1.2.3",
         repository: "https://github.com/other/repo",
@@ -114,7 +114,7 @@ describe("resolveOptions", () => {
   });
 
   it("uses the changelog URL when no repository option is provided", async () => {
-    const options = await resolveOptions("[Unreleased]: https://github.com/other/repo/compare/v1.0.0..HEAD", {
+    const options = await resolveOptions("[unreleased]: https://github.com/other/repo/compare/v1.0.0..HEAD", {
       newVersion: "1.2.3",
       newTag: "v1.2.3",
     });
@@ -228,7 +228,7 @@ describe("resolveOptions", () => {
   });
 
   it("keeps a provided previous tag instead of inferring it from the changelog URL", async () => {
-    const options = await resolveOptions("[Unreleased]: https://github.com/example/project/compare/v1.0.0..HEAD", {
+    const options = await resolveOptions("[unreleased]: https://github.com/example/project/compare/v1.0.0..HEAD", {
       newVersion: "1.2.3",
       newTag: "v1.2.3",
       previousTag: "custom-base",

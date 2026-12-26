@@ -33,11 +33,11 @@ function insertHeading(changelog: string, options: ResolvedOptions): string {
 async function updateCompareUrls(changelog: string, options: ResolvedOptions): Promise<string> {
   const { newVersion, newTag, previousTag, repository, lineEnding } = options;
 
-  const unreleasedUrl = "[Unreleased]: " + repository.getChangesUrl(newTag, null);
+  const unreleasedUrl = "[unreleased]: " + repository.getChangesUrl(newTag, null);
   const previousUrl = "[" + newVersion + "]: " + repository.getChangesUrl(previousTag, newTag);
 
-  if (changelog.match(/\[Unreleased\]:/)) {
-    return changelog.replace(/\[Unreleased\]:.*/, () => unreleasedUrl + lineEnding + previousUrl);
+  if (changelog.match(/\[unreleased\]:/i)) {
+    return changelog.replace(/\[unreleased\]:.*/i, () => unreleasedUrl + lineEnding + previousUrl);
   }
 
   if (!changelog.endsWith("\n")) {

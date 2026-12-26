@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `update-changelog-version` now throws an error if the new version matches the previous version
+- use lowercase for `[unreleased]` url to match Keep a Changelog
+
+### Fixed
+
+- make unreleased link detection case-insensitive
 
 ## [1.0.0][] - 2026-12-26
 
@@ -40,5 +45,5 @@ Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-ch
 
 - use precise comparisons URLs for GitHub and Gitlab
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
 [1.0.0]: https://github.com/nstringham/update-changelog-version/compare/v0.0.0..v1.0.0

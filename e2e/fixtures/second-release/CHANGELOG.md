@@ -8,5 +8,5 @@
 
 - Reticulated the splines
 
-[Unreleased]: https://github.com/e2e/second-release/compare/v1.0.0..HEAD
+[unreleased]: https://github.com/e2e/second-release/compare/v1.0.0..HEAD
 [1.0.0]: https://github.com/e2e/second-release/tree/v1.0.0
