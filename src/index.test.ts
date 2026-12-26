@@ -415,7 +415,7 @@ describe("Versioning Changelog", () => {
   });
 
   it("Fails if the changelog does not contain an Unreleased section", async () => {
-    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.0.0" });
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
     const changelog = `
 # Changelog
@@ -426,8 +426,8 @@ describe("Versioning Changelog", () => {
 ## [1.0.0][] - 2016-10-10
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..HEAD
-[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/$&1.0.0
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
     `.trim();
 
     await expect(updateChangelogVersion(changelog)).rejects.toThrow(
@@ -436,7 +436,7 @@ describe("Versioning Changelog", () => {
   });
 
   it("Fails if the changelog has multiple Unreleased sections", async () => {
-    vi.mocked(readPackageFile).mockResolvedValue({ version: "1.0.0" });
+    vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
     const changelog = `
 # Changelog
@@ -447,8 +447,8 @@ describe("Versioning Changelog", () => {
 ## [Unreleased][]
 - Bar
 
-[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/$&1.0.0..HEAD
-[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/$&1.0.0
+[Unreleased]: https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD
+[1.0.0]: https://github.com/nstringham/update-changelog-version/tree/v1.0.0
     `.trim();
 
     await expect(updateChangelogVersion(changelog)).rejects.toThrow(
