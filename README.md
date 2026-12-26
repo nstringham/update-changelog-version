@@ -22,7 +22,7 @@ Add this to your `package.json`:
 
 Now whenever you execute `npm version`, your `CHANGELOG.md` will be given the correct version info and added to the release commit.
 
-## Usage
+## Example Usage
 
 Given the following `./CHANGELOG.md`
 
@@ -36,20 +36,24 @@ Given the following `./CHANGELOG.md`
 ## [1.0.0][] - 2016-10-11
 
 - Reticulated the splines
+
+[Unreleased]: https://github.com/your/repository/compare/v1.0.0..HEAD
+[1.0.0]: https://github.com/your/repository/tree/v1.0.0
 ```
 
 And `package.json`
 
 ```json
 {
-  "version": "2.0.0"
+  "version": "2.0.0",
+  "repository": "git+https://github.com/your/repository.git"
 }
 ```
 
 Executing the versioning script
 
-```bash
-update-changelog-version ./CHANGELOG.md
+```sh
+npx update-changelog-version ./CHANGELOG.md
 ```
 
 Will return success (`0`) and update `CHANGELOG.md` to:
@@ -67,12 +71,12 @@ Will return success (`0`) and update `CHANGELOG.md` to:
 
 - Reticulated the splines
 
-[Unreleased]: <GitHub URL>/compare/v2.0.0..HEAD
-[2.0.0]: <GitHub URL>/compare/v1.0.0..v2.0.0
-[1.0.0]: <GitHub URL>/tree/v1.0.0
+[Unreleased]: https://github.com/your/repository/compare/v2.0.0..HEAD
+[2.0.0]: https://github.com/your/repository/compare/v1.0.0..v2.0.0
+[1.0.0]: https://github.com/your/repository/tree/v1.0.0
 ```
 
-See the [end-to-end tests](/e2e/fixtures) for more usage examples.
+See the [end-to-end tests](e2e/fixtures) for more usage examples.
 
 ## Changelog format
 
@@ -82,12 +86,12 @@ keeping in style with https://keepachangelog.com:
 ```markdown
 <some intro text>
 ## [Unreleased][]
-<optional unreleased notes>
+<unreleased notes>
 ## [<version number>][]
-<required release notes>
+<release notes>
 ```
 
-Where `<version number>` is the more recently previous release of this module.
+Where `<version number>` is the most recently previously released version of your package.
 
 ## CLI Usage
 
