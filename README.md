@@ -2,6 +2,14 @@
 
 Add a version & URL to your `CHANGELOG.md`.
 
+## Quick Start
+
+Install using npm or your favorite package manager
+
+```sh
+npm install --save-dev update-changelog-version
+```
+
 Add this to your `package.json`:
 
 ```json
