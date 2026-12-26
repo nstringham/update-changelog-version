@@ -75,6 +75,10 @@ export async function resolveOptions(
     }
   }
 
+  if (newTag === previousTag) {
+    throw new Error("The new version tag must not be the same as the previous version tag");
+  }
+
   date ??= new Date();
   date = normalizeDate(date);
 
