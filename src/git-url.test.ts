@@ -32,6 +32,11 @@ describe("parseGitUrl", () => {
     expect(url).toStrictEqual(new URL("ssh://git@github.com/user/repo.git"));
   });
 
+  it("should not treat a url like a SCP style URL when the host name is a valid protocol", () => {
+    const url = parseGitUrl("git:user/repo.git");
+    expect(url).toStrictEqual(new URL("git:user/repo.git"));
+  });
+
   it("should allow URLs to use the HTTPS protocol", () => {
     const url = parseGitUrl("https://github.com/user/repo.git");
     expect(url).toStrictEqual(new URL("https://github.com/user/repo.git"));
