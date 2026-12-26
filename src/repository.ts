@@ -1,3 +1,5 @@
+import { isGitUrl, parseGitUrl, type GitUrl } from "./git-url.js";
+
 export type BrowserUrl = `https://${string}`;
 
 export interface Repository {
@@ -27,32 +29,23 @@ export class InvalidChangesUrlError extends Error {}
 
 export class InvalidRepositoryUrlError extends Error {}
 
-function normalizeRepositoryUrl(url: string): string {
-  try {
-    const urlObject = new URL(url);
-    urlObject.hash = "";
-    urlObject.search = "";
-    url = urlObject.href;
-  } catch {
-    const fragmentStart = url.indexOf("#");
-    if (fragmentStart !== -1) {
-      url = url.slice(0, fragmentStart);
-    }
+function normalizeRepositoryUrl(url: GitUrl): string {
+  url.hash = "";
+  url.search = "";
+
+  if (url.pathname.endsWith("/")) {
+    url.pathname = url.pathname.slice(0, -1);
   }
 
-  if (url.endsWith("/")) {
-    url = url.slice(0, -1);
+  if (url.pathname.endsWith(".git")) {
+    url.pathname = url.pathname.slice(0, -4);
   }
 
-  if (url.endsWith(".git")) {
-    url = url.slice(0, -4);
-  }
-
-  if (url.length > 1000) {
+  if (url.href.length > 1000) {
     throw new InvalidRepositoryUrlError(`Repository URL must not be longer than 1000 characters`);
   }
 
-  return url;
+  return url.href;
 }
 
 export class GitHub implements Repository {
@@ -64,11 +57,11 @@ export class GitHub implements Repository {
     this.repo = repo;
   }
 
-  static fromUrl(url: string): GitHub {
+  static fromUrl(url: GitUrl): GitHub {
     const normalizedUrl = normalizeRepositoryUrl(url);
     const match = normalizedUrl.match(/github\.com(?::[0-9]+)?(?:\/|:\/?)(?<owner>[^/]+)\/(?<repo>[^/]+)/);
     if (match === null) {
-      throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url}`);
+      throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url.href}`);
     }
     return new GitHub(match.groups!.owner, match.groups!.repo);
   }
@@ -124,11 +117,11 @@ export class Bitbucket implements Repository {
     this.repo = repo;
   }
 
-  static fromUrl(url: string): Bitbucket {
+  static fromUrl(url: GitUrl): Bitbucket {
     const normalizedUrl = normalizeRepositoryUrl(url);
     const match = normalizedUrl.match(/bitbucket\.org(?::[0-9]+)?(?:\/|:\/?)(?<workspace>[^/]+)\/(?<repo>[^/]+)/);
     if (match === null) {
-      throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url}`);
+      throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url.href}`);
     }
     return new Bitbucket(match.groups!.workspace, match.groups!.repo);
   }
@@ -184,13 +177,13 @@ export class GitLab implements Repository {
     this.project = project;
   }
 
-  static fromUrl(url: string): GitLab {
+  static fromUrl(url: GitUrl): GitLab {
     const normalizedUrl = normalizeRepositoryUrl(url);
     const match = normalizedUrl.match(
       /gitlab\.com(?::[0-9]+)?(?:\/|:\/?)(?<namespace>[^/-][^/]*(?:\/[^/-][^/]*)*)\/(?<project>[^/-][^/]*)/,
     );
     if (match === null) {
-      throw new InvalidRepositoryUrlError(`Invalid GitLab URL: ${url}`);
+      throw new InvalidRepositoryUrlError(`Invalid GitLab URL: ${url.href}`);
     }
     return new GitLab(match.groups!.namespace, match.groups!.project);
   }
@@ -243,12 +236,19 @@ export interface RepositoryUrlParser {
    * @returns A repository instance for the given URL if it is valid for the given repository host.
    * @throws {InvalidRepositoryUrlError} If the URL is not valid for the given repository host.
    */
-  fromUrl(url: string): Repository;
+  fromUrl(url: GitUrl): Repository;
 }
 
 export const repositoryUrlParsers: RepositoryUrlParser[] = [GitHub, Bitbucket, GitLab];
 
-export function parseRepositoryUrl(url: string): Repository {
+export function parseRepositoryUrl(url: string | GitUrl): Repository {
+  if (!isGitUrl(url)) {
+    try {
+      url = parseGitUrl(url);
+    } catch (error) {
+      throw new InvalidRepositoryUrlError(`Invalid git URL: ${String(url)}`, { cause: error });
+    }
+  }
   for (const parser of repositoryUrlParsers) {
     try {
       return parser.fromUrl(url);
@@ -260,5 +260,5 @@ export function parseRepositoryUrl(url: string): Repository {
       }
     }
   }
-  throw new InvalidRepositoryUrlError(`Invalid repository URL: ${url}`);
+  throw new InvalidRepositoryUrlError(`Invalid repository URL: ${url.href}`);
 }

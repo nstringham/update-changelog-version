@@ -1,0 +1,57 @@
+import { describe, it, expect } from "vitest";
+import { parseGitUrl } from "./git-url.js";
+
+describe("parseGitUrl", () => {
+  it("should allow URLs to use the git protocol", () => {
+    const url = parseGitUrl("git://github.com/user/repo.git");
+    expect(url).toStrictEqual(new URL("git://github.com/user/repo.git"));
+  });
+
+  it("should allow URLs to use the SSH protocol", () => {
+    const url = parseGitUrl("ssh://github.com/user/repo.git");
+    expect(url).toStrictEqual(new URL("ssh://github.com/user/repo.git"));
+  });
+
+  it("should allow URLs to use the SSH protocol with the git prefix", () => {
+    const url = parseGitUrl("git+ssh://github.com/user/repo.git");
+    expect(url).toStrictEqual(new URL("ssh://github.com/user/repo.git"));
+  });
+
+  it("should allow SCP style URLs", () => {
+    const url = parseGitUrl("git@github.com:user/repo.git");
+    expect(url).toStrictEqual(new URL("ssh://git@github.com/user/repo.git"));
+  });
+
+  it("should allow SCP style URLs with leading slashes", () => {
+    const url = parseGitUrl("git@github.com:/user/repo.git");
+    expect(url).toStrictEqual(new URL("ssh://git@github.com/user/repo.git"));
+  });
+
+  it("should allow URLs to use the HTTPS protocol", () => {
+    const url = parseGitUrl("https://github.com/user/repo.git");
+    expect(url).toStrictEqual(new URL("https://github.com/user/repo.git"));
+  });
+
+  it("should allow URLs to use the HTTPS protocol with the git prefix", () => {
+    const url = parseGitUrl("git+https://github.com/user/repo.git");
+    expect(url).toStrictEqual(new URL("https://github.com/user/repo.git"));
+  });
+
+  it("should allow URLs to use the file protocol", () => {
+    const url = parseGitUrl("file:///path/to/repo.git");
+    expect(url).toStrictEqual(new URL("file:///path/to/repo.git"));
+  });
+
+  it("should allow file paths", () => {
+    const url = parseGitUrl("/path/to/repo.git");
+    expect(url).toStrictEqual(new URL("file:///path/to/repo.git"));
+  });
+
+  it("should not allow URLs to use the FTP protocol", () => {
+    expect(() => parseGitUrl("ftp://github.com/user/repo.git")).toThrow();
+  });
+
+  it("should not allow URLs without a protocol", () => {
+    expect(() => parseGitUrl("github.com/user/repo.git")).toThrow();
+  });
+});
