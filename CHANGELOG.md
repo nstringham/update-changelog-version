@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased][]
 
+### Changed
+
+- `update-changelog-version` now throws an error if the new version matches the previous version
+
 ## [1.0.0][] - 2026-12-26
 
 Forked [jesstelford/version-changelog](https://github.com/jesstelford/version-changelog)

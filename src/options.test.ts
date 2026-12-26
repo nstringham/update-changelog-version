@@ -285,6 +285,21 @@ describe("resolveOptions", () => {
     expect(getVersionPrefix).not.toHaveBeenCalled();
   });
 
+  it("rejects a new tag that is the same as the previous tag", async () => {
+    await expect(
+      resolveOptions("", {
+        newVersion: "1.2.3",
+        newTag: "v1.2.3",
+        previousTag: "v1.2.3",
+        repository: "https://github.com/example/project",
+      }),
+    ).rejects.toThrow("The new version tag must not be the same as the previous version tag");
+    expect(readPackageFile).not.toHaveBeenCalled();
+    expect(getOriginRemoteUrl).not.toHaveBeenCalled();
+    expect(detectPackageManager).not.toHaveBeenCalled();
+    expect(getVersionPrefix).not.toHaveBeenCalled();
+  });
+
   it("does not detect a package manager when a new tag is provided without a prefix", async () => {
     const options = await resolveOptions("", {
       newVersion: "1.2.3",

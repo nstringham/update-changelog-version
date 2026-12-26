@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
+import packageJson from "../package.json" with { type: "json" };
 import { detectPackageManager } from "../src/package-manager.js";
 import { runCommand } from "../src/run-command.js";
-import { resolveOptions } from "../src/options.js";
-import { tmpdir } from "node:os";
 
 const projectRoot = join(import.meta.dirname, "..");
 
@@ -61,9 +61,7 @@ describe("end to end", async () => {
 
     await runCommand(`npm install --save-dev "${packagedTarball}"`, cwd);
 
-    const { previousTag } = await resolveOptions(await readFile(join(projectRoot, "CHANGELOG.md"), "utf8"), {});
-
-    expect(await runCommand(`npx update-changelog-version --version`, cwd)).toBe(previousTag);
+    expect(await runCommand(`npx update-changelog-version --version`, cwd)).toBe(`v${packageJson.version}`);
   });
 
   it("should print the help menu when --help is passed", async () => {
