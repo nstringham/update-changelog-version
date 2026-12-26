@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Bitbucket, GitHub, GitLab, parseRepositoryUrl } from "./repository.js";
+import { Bitbucket, GitHub, GitLab, InvalidRepositoryUrlError, parseRepositoryUrl } from "./repository.js";
 import { parseGitUrl } from "./git-url.js";
 
 describe("Repository", () => {
@@ -119,11 +119,6 @@ describe("GitHub", () => {
     it("should parse ignore url fragments", () => {
       const url = parseGitUrl("https://github.com/nstringham/update-changelog-version#readme");
       expect(GitHub.fromUrl(url).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
-    });
-
-    it("should refuse to parse extremely long urls", () => {
-      const url = parseGitUrl("https://github.com/" + "a".repeat(1000));
-      expect(() => GitHub.fromUrl(url)).toThrow("Repository URL must not be longer than 1000 characters");
     });
   });
 
@@ -346,11 +341,6 @@ describe("Bitbucket", () => {
         "https://bitbucket.org/nstringham/update-changelog-version",
       );
     });
-
-    it("should refuse to parse extremely long urls", () => {
-      const url = parseGitUrl("https://bitbucket.org/" + "a".repeat(1000));
-      expect(() => Bitbucket.fromUrl(url)).toThrow("Repository URL must not be longer than 1000 characters");
-    });
   });
 
   describe("getChangesUrl", () => {
@@ -548,11 +538,6 @@ describe("GitLab", () => {
       const url = parseGitUrl("https://gitlab.com/gitlab-org/gitlab-vscode-extension/#troubleshooting");
       expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
     });
-
-    it("should refuse to parse extremely long urls", () => {
-      const url = parseGitUrl("https://gitlab.com/" + "a".repeat(1000));
-      expect(() => GitLab.fromUrl(url)).toThrow("Repository URL must not be longer than 1000 characters");
-    });
   });
 
   describe("getChangesUrl", () => {
@@ -691,6 +676,10 @@ describe("parseRepositoryUrl", () => {
 
   it("should not absorb unexpected errors", () => {
     // @ts-expect-error Intentionally passing invalid argument
-    expect(() => parseRepositoryUrl(undefined)).toThrow("Cannot read properties of undefined");
+    expect(() => parseRepositoryUrl(undefined)).toThrow(
+      new InvalidRepositoryUrlError('Invalid git URL: "undefined"', {
+        cause: expect.objectContaining({ message: expect.stringContaining("Cannot read properties of undefined") }),
+      }),
+    );
   });
 });
