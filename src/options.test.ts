@@ -4,6 +4,7 @@ import { resolveOptions } from "./options.js";
 import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { readPackageFile } from "./package-metadata.js";
 import { GitHub } from "./repository.js";
+import { parseGitUrl } from "./git-url.js";
 
 vi.mock(import("./git-remote.js"), () => ({
   getOriginRemoteUrl: vi.fn(),
@@ -22,7 +23,7 @@ describe("resolveOptions", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2027, 7, 9, 11));
-    vi.mocked(getOriginRemoteUrl).mockReset().mockResolvedValue("https://github.com/example/project.git");
+    vi.mocked(getOriginRemoteUrl).mockReset().mockResolvedValue(parseGitUrl("https://github.com/example/project.git"));
     vi.mocked(detectPackageManager).mockReset().mockResolvedValue("npm");
     vi.mocked(getVersionPrefix).mockReset().mockResolvedValue("v");
     vi.mocked(readPackageFile).mockReset().mockResolvedValue({
