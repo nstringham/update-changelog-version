@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `update-changelog-version` now throws an error if the new version matches the previous version
+- `npm_config_user_agent` is now used to detect what package manager was used to run the version script
 - remove `[]` at the end of version heading to match Keep a Changelog
 - use lowercase for `[unreleased]` url to match Keep a Changelog
 

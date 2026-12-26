@@ -131,7 +131,7 @@ update-changelog-version --help # Displays this help message
 #### `--package-manager <npm|yarn|pnpm>`
 
 - **Description:** The package manager to use
-- **Default:** Auto-detected from package.json or lock files
+- **Default:** Auto-detected from user agent, package.json, or lock files
 
 #### `--repository <url>`
 
