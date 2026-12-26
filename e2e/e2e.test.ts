@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { cp, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { detectPackageManager } from "../src/package-manager.js";
 import { runCommand } from "../src/run-command.js";
@@ -73,5 +73,18 @@ describe("end to end", async () => {
     await runCommand(`npm install --save-dev "${packagedTarball}"`, cwd);
 
     expect(await runCommand(`npx update-changelog-version --help`, cwd)).toContain("Usage");
+  });
+
+  it("should display error message when invalid repository is provided", async () => {
+    const cwd = join(tempDirectory, "invalid-repository");
+    await mkdir(cwd);
+
+    await writeFile(join(cwd, "CHANGELOG.md"), "");
+
+    await runCommand(`npm install --save-dev "${packagedTarball}"`, cwd);
+
+    await expect(
+      runCommand(`npx update-changelog-version --repository ftp://github.com/user/repo.git`, cwd),
+    ).rejects.toThrow('Invalid git URL: "ftp://github.com/user/repo.git"\n  Invalid Git protocol: ftp:');
   });
 });
