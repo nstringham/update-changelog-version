@@ -104,7 +104,7 @@ async function getRepository(
   const { repository, homepage } = await packageMetadata;
   if (repository !== undefined) {
     if (/^(?:\w+:)?[\w.-]+\/[\w.-]+$/.test(repository)) {
-      throw new Error("Repository shorthands are not supported please run 'npm pkg fix' to normalize it");
+      throw new Error("Repository shorthands are not supported. Please run 'npm pkg fix' to normalize it");
     }
     return parseRepositoryUrl(repository);
   }

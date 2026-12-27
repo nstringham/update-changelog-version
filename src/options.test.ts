@@ -147,7 +147,7 @@ describe("resolveOptions", () => {
   });
 
   it("throws an error when package.json contains a repository shorthand", async () => {
-    const expectedErrorMessage = "Repository shorthands are not supported please run 'npm pkg fix' to normalize it";
+    const expectedErrorMessage = "Repository shorthands are not supported. Please run 'npm pkg fix' to normalize it";
 
     vi.mocked(readPackageFile).mockResolvedValue({ version: "1.2.3", repository: "user/repo" });
     await expect(resolveOptions("", {})).rejects.toThrow(expectedErrorMessage);
