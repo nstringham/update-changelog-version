@@ -7,21 +7,25 @@ export function isGitProtocol(protocol: string): protocol is GitProtocol {
   return (GIT_PROTOCOLS as readonly string[]).includes(protocol);
 }
 
-export type GitUrl = URL & { protocol: GitProtocol };
+export class GitUrl extends URL {
+  declare protocol: GitProtocol;
 
-export function isGitUrl(url: unknown): url is GitUrl {
-  return url instanceof URL && isGitProtocol(url.protocol);
-}
-
-export function parseGitUrl(url: string): GitUrl {
-  url = normalizeGitPrefix(url);
-  url = normalizeScpUrl(url);
-  url = normalizeFileUrl(url);
-  const gitUrl = new URL(url);
-  if (!isGitUrl(gitUrl)) {
-    throw new Error(`Invalid Git protocol: ${gitUrl.protocol}`);
+  constructor(url: string | URL) {
+    if (!(url instanceof GitUrl)) {
+      url = GitUrl.normalize(String(url));
+    }
+    super(url);
+    if (!isGitProtocol(this.protocol)) {
+      throw new Error(`Invalid Git protocol: ${this.protocol as string}`);
+    }
   }
-  return gitUrl;
+
+  static normalize(url: string): string {
+    url = normalizeGitPrefix(url);
+    url = normalizeScpUrl(url);
+    url = normalizeFileUrl(url);
+    return url;
+  }
 }
 
 function normalizeGitPrefix(url: string): string {

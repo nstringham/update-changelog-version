@@ -4,7 +4,7 @@ import { formatDate } from "./format-date.js";
 import { getOriginRemoteUrl } from "./git-remote.js";
 import { readPackageFile } from "./package-metadata.js";
 import updateChangelogVersion from "./index.js";
-import { parseGitUrl } from "./git-url.js";
+import { GitUrl } from "./git-url.js";
 
 vi.mock(import("./git-remote.js"), () => ({ getOriginRemoteUrl: vi.fn() }));
 
@@ -18,7 +18,7 @@ describe("Versioning Changelog", () => {
   beforeEach(() => {
     vi.mocked(getOriginRemoteUrl).mockClear();
     vi.mocked(getOriginRemoteUrl).mockResolvedValue(
-      parseGitUrl("git@github.com:nstringham/update-changelog-version.git"),
+      new GitUrl("git@github.com:nstringham/update-changelog-version.git"),
     );
     vi.mocked(readPackageFile).mockClear();
     vi.mocked(readPackageFile).mockResolvedValue({ version: "1.0.0" });
@@ -123,7 +123,7 @@ describe("Versioning Changelog", () => {
   describe("gitlab", () => {
     it("Correctly adds a new gitlab version", async () => {
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
-        parseGitUrl("git@gitlab.com:nstringham/update-changelog-version.git"),
+        new GitUrl("git@gitlab.com:nstringham/update-changelog-version.git"),
       );
       const data = await updateChangelogVersion(
         `
@@ -153,7 +153,7 @@ describe("Versioning Changelog", () => {
       vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
-        parseGitUrl("git@gitlab.com:nstringham/update-changelog-version.git"),
+        new GitUrl("git@gitlab.com:nstringham/update-changelog-version.git"),
       );
       const data = await updateChangelogVersion(
         `
@@ -193,7 +193,7 @@ describe("Versioning Changelog", () => {
   describe("bitbucket", () => {
     it("Correctly adds a new bitbucket version", async () => {
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
-        parseGitUrl("git@bitbucket.org:nstringham/update-changelog-version.git"),
+        new GitUrl("git@bitbucket.org:nstringham/update-changelog-version.git"),
       );
       const data = await updateChangelogVersion(
         `
@@ -223,7 +223,7 @@ describe("Versioning Changelog", () => {
       vi.mocked(readPackageFile).mockResolvedValue({ version: "2.0.0" });
 
       vi.mocked(getOriginRemoteUrl).mockResolvedValue(
-        parseGitUrl("git@bitbucket.org:nstringham/update-changelog-version.git"),
+        new GitUrl("git@bitbucket.org:nstringham/update-changelog-version.git"),
       );
       const data = await updateChangelogVersion(
         `

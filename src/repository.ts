@@ -1,4 +1,4 @@
-import { isGitUrl, parseGitUrl, type GitUrl } from "./git-url.js";
+import { GitUrl } from "./git-url.js";
 
 export type BrowserUrl = `https://${string}`;
 
@@ -29,19 +29,23 @@ export class InvalidChangesUrlError extends Error {}
 
 export class InvalidRepositoryUrlError extends Error {}
 
-function normalizeRepositoryUrl(url: GitUrl): void {
-  url.username = "";
-  url.password = "";
-  url.hash = "";
-  url.search = "";
+function normalizeRepositoryUrl(url: string | URL): GitUrl {
+  const gitUrl = new GitUrl(url);
 
-  if (url.pathname.endsWith("/")) {
-    url.pathname = url.pathname.slice(0, -1);
+  gitUrl.username = "";
+  gitUrl.password = "";
+  gitUrl.hash = "";
+  gitUrl.search = "";
+
+  if (gitUrl.pathname.endsWith("/")) {
+    gitUrl.pathname = gitUrl.pathname.slice(0, -1);
   }
 
-  if (url.pathname.endsWith(".git")) {
-    url.pathname = url.pathname.slice(0, -4);
+  if (gitUrl.pathname.endsWith(".git")) {
+    gitUrl.pathname = gitUrl.pathname.slice(0, -4);
   }
+
+  return gitUrl;
 }
 
 export class GitHub implements Repository {
@@ -58,7 +62,7 @@ export class GitHub implements Repository {
   }
 
   static fromUrl(url: GitUrl): GitHub {
-    normalizeRepositoryUrl(url);
+    url = normalizeRepositoryUrl(url);
     if (!GitHub.hostMatches(url)) {
       throw new InvalidRepositoryUrlError(`Invalid GitHub URL: ${url.href} Host should be github.com`);
     }
@@ -129,7 +133,7 @@ export class Bitbucket implements Repository {
   }
 
   static fromUrl(url: GitUrl): Bitbucket {
-    normalizeRepositoryUrl(url);
+    url = normalizeRepositoryUrl(url);
     if (!Bitbucket.hostMatches(url)) {
       throw new InvalidRepositoryUrlError(`Invalid Bitbucket URL: ${url.href} Host should be bitbucket.org`);
     }
@@ -196,7 +200,7 @@ export class GitLab implements Repository {
   }
 
   static fromUrl(url: GitUrl): GitLab {
-    normalizeRepositoryUrl(url);
+    url = normalizeRepositoryUrl(url);
     if (!GitLab.hostMatches(url)) {
       throw new InvalidRepositoryUrlError(`Invalid GitLab URL: ${url.href} Host should be gitlab.com`);
     }
@@ -269,21 +273,26 @@ export interface RepositoryUrlParser {
 
 export const repositoryUrlParsers: RepositoryUrlParser[] = [GitHub, Bitbucket, GitLab];
 
-export function parseRepositoryUrl(url: string | GitUrl): Repository {
-  if (!isGitUrl(url)) {
+export function parseRepositoryUrl(url: string | URL): Repository {
+  let gitUrl: GitUrl;
+  if (url instanceof GitUrl) {
+    gitUrl = url;
+  } else {
     try {
-      url = parseGitUrl(url);
+      gitUrl = new GitUrl(url);
     } catch (error) {
       throw new InvalidRepositoryUrlError(`Invalid git URL: "${String(url)}"`, { cause: error });
     }
   }
 
   for (const parser of repositoryUrlParsers) {
-    if (parser.hostMatches(url)) {
-      return parser.fromUrl(url);
+    if (parser.hostMatches(gitUrl)) {
+      return parser.fromUrl(gitUrl);
     }
   }
 
   const supportedHostNames = repositoryUrlParsers.map((parser) => parser.name).join(", ");
-  throw new InvalidRepositoryUrlError(`Invalid repository URL: "${url.href}" Supported hosts: ${supportedHostNames}`);
+  throw new InvalidRepositoryUrlError(
+    `Invalid repository URL: "${String(url)}" Supported hosts: ${supportedHostNames}`,
+  );
 }
