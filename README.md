@@ -91,7 +91,7 @@ keeping in style with https://keepachangelog.com:
 <release notes>
 ```
 
-Where `<version number>` is the most recently previously released version of your package.
+Where `<version number>` is the most recent previously released version of your package.
 
 ## CLI Usage
 
