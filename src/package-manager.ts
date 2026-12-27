@@ -2,6 +2,7 @@ import { access } from "node:fs/promises";
 import { join } from "node:path";
 import { runCommand } from "./run-command.js";
 import { readPackageFile, type PackageMetadata } from "./package-metadata.js";
+import type { MaybePromise } from "./lazy-promise.js";
 
 const PACKAGE_MANAGERS = ["npm", "yarn", "pnpm"] as const;
 
@@ -30,7 +31,10 @@ async function exists(path: string): Promise<boolean> {
  * Detects which package manager is being used
  * @param cwd - The directory to check for the package manager
  */
-export async function detectPackageManager(cwd: string, packageMetadata?: PackageMetadata): Promise<PackageManager> {
+export async function detectPackageManager(
+  cwd: string,
+  packageMetadata?: MaybePromise<PackageMetadata>,
+): Promise<PackageManager> {
   if (process.env.npm_config_user_agent) {
     const match = process.env.npm_config_user_agent.match(/^(\w+)/);
     if (match != null) {
@@ -41,7 +45,7 @@ export async function detectPackageManager(cwd: string, packageMetadata?: Packag
     }
   }
 
-  const { packageManager } = packageMetadata ?? (await readPackageFile(cwd));
+  const { packageManager } = await (packageMetadata ?? readPackageFile(cwd));
   if (packageManager !== undefined) {
     if (isPackageManager(packageManager)) {
       return packageManager;

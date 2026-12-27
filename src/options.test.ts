@@ -5,6 +5,7 @@ import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { readPackageFile } from "./package-metadata.js";
 import { GitHub } from "./repository.js";
 import { parseGitUrl } from "./git-url.js";
+import { LazyPromise } from "./lazy-promise.js";
 
 vi.mock(import("./git-remote.js"), () => ({
   getOriginRemoteUrl: vi.fn(),
@@ -47,7 +48,8 @@ describe("resolveOptions", () => {
       date: "2027-08-09",
       lineEnding: "\n",
     });
-    expect(detectPackageManager).toHaveBeenCalledExactlyOnceWith("project", {
+    expect(detectPackageManager).toHaveBeenCalledExactlyOnceWith("project", expect.any(LazyPromise));
+    await expect(vi.mocked(detectPackageManager).mock.calls[0][1]).resolves.toStrictEqual({
       version: "1.2.3",
       repository: "https://github.com/example/project",
     });

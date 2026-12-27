@@ -3,6 +3,7 @@ import { detectPackageManager, getVersionPrefix } from "./package-manager.js";
 import { access } from "node:fs/promises";
 import { readPackageFile } from "./package-metadata.js";
 import { runCommand } from "./run-command.js";
+import { LazyPromise } from "./lazy-promise.js";
 
 vi.mock(import("node:fs/promises"), () => ({
   access: vi.fn(),
@@ -84,6 +85,17 @@ describe("detectPackageManager", () => {
 
   it("does not read package file when package metadata is provided", async () => {
     expect(await detectPackageManager("cwd", { version: "1.0.0", packageManager: "yarn" })).toBe("yarn");
+    expect(readPackageFile).not.toHaveBeenCalled();
+  });
+
+  it("does not read package file or package metadata when user agent is valid", async () => {
+    vi.stubEnv("npm_config_user_agent", "yarn/1.22.22 npm/? node/v22.1.0 linux x64");
+
+    const packageMetadataWork = vi.fn(async () => ({ version: "1.0.0" }));
+    const packageMetadata = new LazyPromise(packageMetadataWork);
+
+    expect(await detectPackageManager("cwd", packageMetadata)).toBe("yarn");
+    expect(packageMetadataWork).not.toHaveBeenCalled();
     expect(readPackageFile).not.toHaveBeenCalled();
   });
 

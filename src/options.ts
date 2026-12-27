@@ -132,7 +132,7 @@ async function getNewVersionTag(
 
   if (newTag === undefined) {
     if (versionPrefix === undefined) {
-      packageManager ??= await detectPackageManager(packageDirectory, await packageMetadata);
+      packageManager ??= await detectPackageManager(packageDirectory, packageMetadata);
       versionPrefix = await getVersionPrefix(packageManager, packageDirectory);
     }
     newTag = versionPrefix + newVersion;
