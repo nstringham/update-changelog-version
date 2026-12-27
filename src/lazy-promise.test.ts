@@ -20,10 +20,10 @@ describe("LazyPromise", () => {
     expect(work).toHaveBeenCalledOnce();
   });
 
-  it("should fulfill with the work result", async () => {
+  it("should resolve with the work result", async () => {
     const lazyPromise = new LazyPromise(async () => "result");
 
-    await expect(Promise.resolve(lazyPromise)).resolves.toBe("result");
+    await expect(lazyPromise).resolves.toBe("result");
   });
 
   it("should reject with the work error", async () => {
@@ -32,6 +32,6 @@ describe("LazyPromise", () => {
       throw error;
     });
 
-    await expect(Promise.resolve(lazyPromise)).rejects.toBe(error);
+    await expect(lazyPromise).rejects.toBe(error);
   });
 });
