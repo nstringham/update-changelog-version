@@ -1,4 +1,4 @@
-import { parseGitUrl, type GitUrl } from "./git-url.js";
+import { GitUrl } from "./git-url.js";
 import { runCommand } from "./run-command.js";
 
 /**
@@ -15,5 +15,5 @@ export async function getOriginRemoteUrl(cwd: string): Promise<GitUrl> {
     );
   }
 
-  return parseGitUrl(remoteUrl);
+  return new GitUrl(remoteUrl);
 }
