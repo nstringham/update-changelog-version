@@ -63,7 +63,7 @@ Will return success (`0`) and update `CHANGELOG.md` to:
 
 ## [Unreleased]
 
-## [2.0.0] - <today's date>
+## [2.0.0] - <​today's date>
 
 - These aren’t the droids you’re looking for
 
@@ -83,12 +83,16 @@ See the [end-to-end tests](e2e/fixtures) for more usage examples.
 This tool assumes a particular format for your changelog,
 keeping in style with https://keepachangelog.com:
 
-```markdown
-<some intro text>
+```md
+<​some intro text>
+
 ## [Unreleased]
-<unreleased notes>
-## [<version number>]
-<release notes>
+
+<​unreleased notes>
+
+## [<​version number>]
+
+<​release notes>
 ```
 
 Where `<version number>` is the most recent previously released version of your package.
